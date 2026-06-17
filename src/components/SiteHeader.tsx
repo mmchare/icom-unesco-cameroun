@@ -5,6 +5,7 @@ const navItems: Array<{ to: string; key: string; accent?: boolean }> = [
   { to: "/musees", key: "nav.museums" },
   { to: "/oeuvres", key: "nav.artworks" },
   { to: "/actualites", key: "nav.news" },
+  { to: "/a-propos", key: "nav.about" },
   { to: "/verification", key: "nav.verify", accent: true },
 ];
 
