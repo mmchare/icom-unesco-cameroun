@@ -14,13 +14,240 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      artworks: {
+        Row: {
+          artist: string | null
+          created_at: string
+          description_en: string | null
+          description_fr: string | null
+          id: string
+          image_url: string | null
+          inventory_number: string | null
+          material: string | null
+          museum_id: string | null
+          origin_region: string | null
+          period: string | null
+          slug: string
+          title: string
+          updated_at: string
+          year_created: string | null
+        }
+        Insert: {
+          artist?: string | null
+          created_at?: string
+          description_en?: string | null
+          description_fr?: string | null
+          id?: string
+          image_url?: string | null
+          inventory_number?: string | null
+          material?: string | null
+          museum_id?: string | null
+          origin_region?: string | null
+          period?: string | null
+          slug: string
+          title: string
+          updated_at?: string
+          year_created?: string | null
+        }
+        Update: {
+          artist?: string | null
+          created_at?: string
+          description_en?: string | null
+          description_fr?: string | null
+          id?: string
+          image_url?: string | null
+          inventory_number?: string | null
+          material?: string | null
+          museum_id?: string | null
+          origin_region?: string | null
+          period?: string | null
+          slug?: string
+          title?: string
+          updated_at?: string
+          year_created?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "artworks_museum_id_fkey"
+            columns: ["museum_id"]
+            isOneToOne: false
+            referencedRelation: "museums"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      museums: {
+        Row: {
+          address: string | null
+          city: string | null
+          contact_email: string | null
+          contact_phone: string | null
+          cover_image_url: string | null
+          created_at: string
+          description_en: string | null
+          description_fr: string | null
+          founded_year: number | null
+          history_en: string | null
+          history_fr: string | null
+          id: string
+          name: string
+          region: string | null
+          slug: string
+          updated_at: string
+          website_url: string | null
+        }
+        Insert: {
+          address?: string | null
+          city?: string | null
+          contact_email?: string | null
+          contact_phone?: string | null
+          cover_image_url?: string | null
+          created_at?: string
+          description_en?: string | null
+          description_fr?: string | null
+          founded_year?: number | null
+          history_en?: string | null
+          history_fr?: string | null
+          id?: string
+          name: string
+          region?: string | null
+          slug: string
+          updated_at?: string
+          website_url?: string | null
+        }
+        Update: {
+          address?: string | null
+          city?: string | null
+          contact_email?: string | null
+          contact_phone?: string | null
+          cover_image_url?: string | null
+          created_at?: string
+          description_en?: string | null
+          description_fr?: string | null
+          founded_year?: number | null
+          history_en?: string | null
+          history_fr?: string | null
+          id?: string
+          name?: string
+          region?: string | null
+          slug?: string
+          updated_at?: string
+          website_url?: string | null
+        }
+        Relationships: []
+      }
+      news: {
+        Row: {
+          body_en: string | null
+          body_fr: string | null
+          cover_image_url: string | null
+          created_at: string
+          excerpt_en: string | null
+          excerpt_fr: string | null
+          id: string
+          published_at: string
+          slug: string
+          source: string | null
+          title_en: string | null
+          title_fr: string
+        }
+        Insert: {
+          body_en?: string | null
+          body_fr?: string | null
+          cover_image_url?: string | null
+          created_at?: string
+          excerpt_en?: string | null
+          excerpt_fr?: string | null
+          id?: string
+          published_at?: string
+          slug: string
+          source?: string | null
+          title_en?: string | null
+          title_fr: string
+        }
+        Update: {
+          body_en?: string | null
+          body_fr?: string | null
+          cover_image_url?: string | null
+          created_at?: string
+          excerpt_en?: string | null
+          excerpt_fr?: string | null
+          id?: string
+          published_at?: string
+          slug?: string
+          source?: string | null
+          title_en?: string | null
+          title_fr?: string
+        }
+        Relationships: []
+      }
+      secured_documents: {
+        Row: {
+          artwork_id: string | null
+          created_at: string
+          document_type: string
+          id: string
+          issued_at: string | null
+          issuer: string | null
+          notes: string | null
+          reference: string
+          storage_path: string
+          updated_at: string
+        }
+        Insert: {
+          artwork_id?: string | null
+          created_at?: string
+          document_type: string
+          id?: string
+          issued_at?: string | null
+          issuer?: string | null
+          notes?: string | null
+          reference: string
+          storage_path: string
+          updated_at?: string
+        }
+        Update: {
+          artwork_id?: string | null
+          created_at?: string
+          document_type?: string
+          id?: string
+          issued_at?: string | null
+          issuer?: string | null
+          notes?: string | null
+          reference?: string
+          storage_path?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "secured_documents_artwork_id_fkey"
+            columns: ["artwork_id"]
+            isOneToOne: false
+            referencedRelation: "artworks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      verify_document: {
+        Args: { _reference: string }
+        Returns: {
+          artwork_artist: string
+          artwork_image_url: string
+          artwork_slug: string
+          artwork_title: string
+          document_type: string
+          issued_at: string
+          issuer: string
+          museum_name: string
+          museum_slug: string
+          reference: string
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never
