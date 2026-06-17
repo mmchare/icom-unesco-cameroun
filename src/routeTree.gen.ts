@@ -9,38 +9,166 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as VerificationRouteImport } from './routes/verification'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as OeuvresRouteImport } from './routes/oeuvres'
+import { Route as MuseesRouteImport } from './routes/musees'
+import { Route as ActualitesRouteImport } from './routes/actualites'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as OeuvresSlugRouteImport } from './routes/oeuvres.$slug'
+import { Route as MuseesSlugRouteImport } from './routes/musees.$slug'
 
+const VerificationRoute = VerificationRouteImport.update({
+  id: '/verification',
+  path: '/verification',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OeuvresRoute = OeuvresRouteImport.update({
+  id: '/oeuvres',
+  path: '/oeuvres',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MuseesRoute = MuseesRouteImport.update({
+  id: '/musees',
+  path: '/musees',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActualitesRoute = ActualitesRouteImport.update({
+  id: '/actualites',
+  path: '/actualites',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OeuvresSlugRoute = OeuvresSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => OeuvresRoute,
+} as any)
+const MuseesSlugRoute = MuseesSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => MuseesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/actualites': typeof ActualitesRoute
+  '/musees': typeof MuseesRouteWithChildren
+  '/oeuvres': typeof OeuvresRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/verification': typeof VerificationRoute
+  '/musees/$slug': typeof MuseesSlugRoute
+  '/oeuvres/$slug': typeof OeuvresSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/actualites': typeof ActualitesRoute
+  '/musees': typeof MuseesRouteWithChildren
+  '/oeuvres': typeof OeuvresRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/verification': typeof VerificationRoute
+  '/musees/$slug': typeof MuseesSlugRoute
+  '/oeuvres/$slug': typeof OeuvresSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/actualites': typeof ActualitesRoute
+  '/musees': typeof MuseesRouteWithChildren
+  '/oeuvres': typeof OeuvresRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/verification': typeof VerificationRoute
+  '/musees/$slug': typeof MuseesSlugRoute
+  '/oeuvres/$slug': typeof OeuvresSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/actualites'
+    | '/musees'
+    | '/oeuvres'
+    | '/sitemap.xml'
+    | '/verification'
+    | '/musees/$slug'
+    | '/oeuvres/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/actualites'
+    | '/musees'
+    | '/oeuvres'
+    | '/sitemap.xml'
+    | '/verification'
+    | '/musees/$slug'
+    | '/oeuvres/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/actualites'
+    | '/musees'
+    | '/oeuvres'
+    | '/sitemap.xml'
+    | '/verification'
+    | '/musees/$slug'
+    | '/oeuvres/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ActualitesRoute: typeof ActualitesRoute
+  MuseesRoute: typeof MuseesRouteWithChildren
+  OeuvresRoute: typeof OeuvresRouteWithChildren
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  VerificationRoute: typeof VerificationRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/verification': {
+      id: '/verification'
+      path: '/verification'
+      fullPath: '/verification'
+      preLoaderRoute: typeof VerificationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oeuvres': {
+      id: '/oeuvres'
+      path: '/oeuvres'
+      fullPath: '/oeuvres'
+      preLoaderRoute: typeof OeuvresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/musees': {
+      id: '/musees'
+      path: '/musees'
+      fullPath: '/musees'
+      preLoaderRoute: typeof MuseesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/actualites': {
+      id: '/actualites'
+      path: '/actualites'
+      fullPath: '/actualites'
+      preLoaderRoute: typeof ActualitesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,22 +176,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/oeuvres/$slug': {
+      id: '/oeuvres/$slug'
+      path: '/$slug'
+      fullPath: '/oeuvres/$slug'
+      preLoaderRoute: typeof OeuvresSlugRouteImport
+      parentRoute: typeof OeuvresRoute
+    }
+    '/musees/$slug': {
+      id: '/musees/$slug'
+      path: '/$slug'
+      fullPath: '/musees/$slug'
+      preLoaderRoute: typeof MuseesSlugRouteImport
+      parentRoute: typeof MuseesRoute
+    }
   }
 }
 
+interface MuseesRouteChildren {
+  MuseesSlugRoute: typeof MuseesSlugRoute
+}
+
+const MuseesRouteChildren: MuseesRouteChildren = {
+  MuseesSlugRoute: MuseesSlugRoute,
+}
+
+const MuseesRouteWithChildren =
+  MuseesRoute._addFileChildren(MuseesRouteChildren)
+
+interface OeuvresRouteChildren {
+  OeuvresSlugRoute: typeof OeuvresSlugRoute
+}
+
+const OeuvresRouteChildren: OeuvresRouteChildren = {
+  OeuvresSlugRoute: OeuvresSlugRoute,
+}
+
+const OeuvresRouteWithChildren =
+  OeuvresRoute._addFileChildren(OeuvresRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ActualitesRoute: ActualitesRoute,
+  MuseesRoute: MuseesRouteWithChildren,
+  OeuvresRoute: OeuvresRouteWithChildren,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  VerificationRoute: VerificationRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
