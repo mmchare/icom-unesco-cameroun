@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import {
   listAllAdminData,
   saveMuseum,
@@ -592,7 +592,3 @@ function SubmitBar({ pending, error }: { pending: boolean; error: string | null 
     </div>
   );
 }
-
-// Unused but ensures the types stay imported even after future refactors.
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-function _typeKeeper() { return useMemo(() => null, []); }
