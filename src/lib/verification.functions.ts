@@ -79,22 +79,16 @@ export const verifyDocument = createServerFn({ method: "POST" })
     // even though the bucket is private and the caller is anonymous.
     let signedUrl: string | null = null;
     const expiresInSeconds = 300; // 5 min, per cahier des charges
-    try {
-      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      // Need the storage_path — fetch it admin-side (never returned to client).
-      const { data: doc } = await supabaseAdmin
-        .from("secured_documents")
-        .select("storage_path")
-        .eq("reference", data.reference)
-        .maybeSingle();
-      if (doc?.storage_path) {
+    if (row.storage_path) {
+      try {
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         const { data: signed } = await supabaseAdmin.storage
           .from("secured-documents")
-          .createSignedUrl(doc.storage_path, expiresInSeconds);
+          .createSignedUrl(row.storage_path, expiresInSeconds);
         signedUrl = signed?.signedUrl ?? null;
+      } catch (e) {
+        console.error("[verifyDocument] sign error", e);
       }
-    } catch (e) {
-      console.error("[verifyDocument] sign error", e);
     }
 
     return {
