@@ -23,6 +23,8 @@ export type VerificationResult =
       document_type: string;
       issued_at: string | null;
       issuer: string | null;
+      description_fr: string | null;
+      description_en: string | null;
       artwork: {
         title: string | null;
         slug: string | null;
@@ -101,6 +103,8 @@ export const verifyDocument = createServerFn({ method: "POST" })
       document_type: row.document_type,
       issued_at: row.issued_at,
       issuer: row.issuer,
+      description_fr: row.description_fr,
+      description_en: row.description_en,
       artwork: {
         title: row.artwork_title,
         slug: row.artwork_slug,

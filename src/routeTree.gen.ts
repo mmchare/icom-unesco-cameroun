@@ -18,6 +18,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ActualitesRouteImport } from './routes/actualites'
 import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as OeuvresSlugRouteImport } from './routes/oeuvres.$slug'
 import { Route as MuseesSlugRouteImport } from './routes/musees.$slug'
 
@@ -66,6 +67,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
 const OeuvresSlugRoute = OeuvresSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -81,7 +87,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/actualites': typeof ActualitesRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/admin-connexion': typeof AdminConnexionRoute
   '/musees': typeof MuseesRouteWithChildren
   '/oeuvres': typeof OeuvresRouteWithChildren
@@ -89,12 +95,12 @@ export interface FileRoutesByFullPath {
   '/verification': typeof VerificationRoute
   '/musees/$slug': typeof MuseesSlugRoute
   '/oeuvres/$slug': typeof OeuvresSlugRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/actualites': typeof ActualitesRoute
-  '/admin': typeof AdminRoute
   '/admin-connexion': typeof AdminConnexionRoute
   '/musees': typeof MuseesRouteWithChildren
   '/oeuvres': typeof OeuvresRouteWithChildren
@@ -102,13 +108,14 @@ export interface FileRoutesByTo {
   '/verification': typeof VerificationRoute
   '/musees/$slug': typeof MuseesSlugRoute
   '/oeuvres/$slug': typeof OeuvresSlugRoute
+  '/admin': typeof AdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/actualites': typeof ActualitesRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/admin-connexion': typeof AdminConnexionRoute
   '/musees': typeof MuseesRouteWithChildren
   '/oeuvres': typeof OeuvresRouteWithChildren
@@ -116,6 +123,7 @@ export interface FileRoutesById {
   '/verification': typeof VerificationRoute
   '/musees/$slug': typeof MuseesSlugRoute
   '/oeuvres/$slug': typeof OeuvresSlugRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -131,12 +139,12 @@ export interface FileRouteTypes {
     | '/verification'
     | '/musees/$slug'
     | '/oeuvres/$slug'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/a-propos'
     | '/actualites'
-    | '/admin'
     | '/admin-connexion'
     | '/musees'
     | '/oeuvres'
@@ -144,6 +152,7 @@ export interface FileRouteTypes {
     | '/verification'
     | '/musees/$slug'
     | '/oeuvres/$slug'
+    | '/admin'
   id:
     | '__root__'
     | '/'
@@ -157,13 +166,14 @@ export interface FileRouteTypes {
     | '/verification'
     | '/musees/$slug'
     | '/oeuvres/$slug'
+    | '/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AProposRoute: typeof AProposRoute
   ActualitesRoute: typeof ActualitesRoute
-  AdminRoute: typeof AdminRoute
+  AdminRoute: typeof AdminRouteWithChildren
   AdminConnexionRoute: typeof AdminConnexionRoute
   MuseesRoute: typeof MuseesRouteWithChildren
   OeuvresRoute: typeof OeuvresRouteWithChildren
@@ -236,6 +246,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/oeuvres/$slug': {
       id: '/oeuvres/$slug'
       path: '/$slug'
@@ -252,6 +269,16 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface AdminRouteChildren {
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface MuseesRouteChildren {
   MuseesSlugRoute: typeof MuseesSlugRoute
@@ -279,7 +306,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AProposRoute: AProposRoute,
   ActualitesRoute: ActualitesRoute,
-  AdminRoute: AdminRoute,
+  AdminRoute: AdminRouteWithChildren,
   AdminConnexionRoute: AdminConnexionRoute,
   MuseesRoute: MuseesRouteWithChildren,
   OeuvresRoute: OeuvresRouteWithChildren,
