@@ -185,6 +185,8 @@ export type Database = {
         Row: {
           artwork_id: string | null
           created_at: string
+          description_en: string | null
+          description_fr: string | null
           document_type: string
           id: string
           issued_at: string | null
@@ -197,6 +199,8 @@ export type Database = {
         Insert: {
           artwork_id?: string | null
           created_at?: string
+          description_en?: string | null
+          description_fr?: string | null
           document_type: string
           id?: string
           issued_at?: string | null
@@ -209,6 +213,8 @@ export type Database = {
         Update: {
           artwork_id?: string | null
           created_at?: string
+          description_en?: string | null
+          description_fr?: string | null
           document_type?: string
           id?: string
           issued_at?: string | null
@@ -240,12 +246,15 @@ export type Database = {
           artwork_image_url: string
           artwork_slug: string
           artwork_title: string
+          description_en: string
+          description_fr: string
           document_type: string
           issued_at: string
           issuer: string
           museum_name: string
           museum_slug: string
           reference: string
+          storage_path: string
         }[]
       }
     }
