@@ -117,22 +117,46 @@ function ResultCard({
           )}
           {result.museum.name && <Field label={t("verify.field.museum")} value={result.museum.name} />}
 
+          {(lang === "fr" ? result.description_fr : result.description_en) && (
+            <div>
+              <p className="eyebrow">{t("verify.field.description")}</p>
+              <p className="mt-2 text-sm leading-relaxed whitespace-pre-line">
+                {(lang === "fr"
+                  ? result.description_fr
+                  : result.description_en) ?? ""}
+              </p>
+            </div>
+          )}
+
           <div className="pt-4 border-t border-border">
             {result.signedUrl ? (
-              <a
-                href={result.signedUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block px-5 py-3 bg-accent text-accent-foreground uppercase tracking-wider text-xs hover:bg-foreground hover:text-background transition-colors"
-              >
-                ↗ {t("verify.openDoc")}
-              </a>
+              <div className="space-y-3">
+                <a
+                  href={result.signedUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block px-5 py-3 bg-accent text-accent-foreground uppercase tracking-wider text-xs hover:bg-foreground hover:text-background transition-colors"
+                >
+                  ↗ {t("verify.openDoc")}
+                </a>
+              </div>
             ) : (
               <p className="text-xs text-muted-foreground italic">{t("verify.noFile")}</p>
             )}
           </div>
         </div>
       </div>
+
+      {result.signedUrl && (
+        <div className="border-t border-foreground">
+          <p className="px-6 py-3 eyebrow bg-muted">{t("verify.field.viewer")}</p>
+          <iframe
+            src={result.signedUrl}
+            title={`PDF ${result.reference}`}
+            className="w-full h-[80vh] bg-muted"
+          />
+        </div>
+      )}
     </article>
   );
 }
