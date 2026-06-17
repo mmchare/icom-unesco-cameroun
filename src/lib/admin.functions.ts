@@ -223,8 +223,7 @@ export const saveSecuredDocument = createServerFn({ method: "POST" })
 
     if (meta.id) {
       const { id, ...rest } = meta;
-      const patch: Record<string, unknown> = { ...rest };
-      if (storage_path) patch.storage_path = storage_path;
+      const patch = storage_path ? { ...rest, storage_path } : { ...rest };
       const { error } = await supabaseAdmin
         .from("secured_documents")
         .update(patch)
