@@ -9,6 +9,23 @@ const dict: Dict = {
   "nav.artworks": { fr: "Œuvres", en: "Artworks" },
   "nav.news": { fr: "Actualités", en: "News" },
   "nav.verify": { fr: "Vérification", en: "Verification" },
+  "nav.about": { fr: "À propos", en: "About" },
+  "about.eyebrow": { fr: "Institution", en: "Institution" },
+  "about.title": { fr: "À propos de la plateforme", en: "About the platform" },
+  "about.sub": {
+    fr: "ICOM UNESCO Cameroun fédère les institutions muséales, les chercheurs et les autorités culturelles autour d'un même objectif : préserver, valoriser et tracer le patrimoine culturel camerounais.",
+    en: "ICOM UNESCO Cameroon unites museum institutions, researchers and cultural authorities around a single goal: preserving, promoting and tracing Cameroon's cultural heritage.",
+  },
+  "about.mission.title": { fr: "Mission", en: "Mission" },
+  "about.mission.body": {
+    fr: "Offrir un portail unifié de référence pour les collections muséales du Cameroun et garantir la traçabilité documentaire des œuvres conservées ou en circulation.",
+    en: "Provide a unified reference portal for Cameroon's museum collections and guarantee documentary traceability for works held or in circulation.",
+  },
+  "about.team.title": { fr: "Promoteurs du projet", en: "Project promoters" },
+  "about.team.placeholder": {
+    fr: "Les portraits et biographies des promoteurs seront publiés prochainement.",
+    en: "Portraits and biographies of the promoters will be published soon.",
+  },
   "site.title": { fr: "ICOM UNESCO Cameroun", en: "ICOM UNESCO Cameroon" },
   "site.tagline": {
     fr: "Patrimoine — Musées — Traçabilité",
