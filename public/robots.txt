@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /verification
+Disallow: /admin
+Disallow: /admin-connexion

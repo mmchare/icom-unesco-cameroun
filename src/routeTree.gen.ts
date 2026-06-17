@@ -13,9 +13,12 @@ import { Route as VerificationRouteImport } from './routes/verification'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as OeuvresRouteImport } from './routes/oeuvres'
 import { Route as MuseesRouteImport } from './routes/musees'
+import { Route as AdminConnexionRouteImport } from './routes/admin-connexion'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ActualitesRouteImport } from './routes/actualites'
 import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as OeuvresSlugRouteImport } from './routes/oeuvres.$slug'
 import { Route as MuseesSlugRouteImport } from './routes/musees.$slug'
 
@@ -39,6 +42,16 @@ const MuseesRoute = MuseesRouteImport.update({
   path: '/musees',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminConnexionRoute = AdminConnexionRouteImport.update({
+  id: '/admin-connexion',
+  path: '/admin-connexion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ActualitesRoute = ActualitesRouteImport.update({
   id: '/actualites',
   path: '/actualites',
@@ -53,6 +66,11 @@ const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
 } as any)
 const OeuvresSlugRoute = OeuvresSlugRouteImport.update({
   id: '/$slug',
@@ -69,35 +87,43 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/actualites': typeof ActualitesRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/admin-connexion': typeof AdminConnexionRoute
   '/musees': typeof MuseesRouteWithChildren
   '/oeuvres': typeof OeuvresRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/verification': typeof VerificationRoute
   '/musees/$slug': typeof MuseesSlugRoute
   '/oeuvres/$slug': typeof OeuvresSlugRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/actualites': typeof ActualitesRoute
+  '/admin-connexion': typeof AdminConnexionRoute
   '/musees': typeof MuseesRouteWithChildren
   '/oeuvres': typeof OeuvresRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/verification': typeof VerificationRoute
   '/musees/$slug': typeof MuseesSlugRoute
   '/oeuvres/$slug': typeof OeuvresSlugRoute
+  '/admin': typeof AdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/actualites': typeof ActualitesRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/admin-connexion': typeof AdminConnexionRoute
   '/musees': typeof MuseesRouteWithChildren
   '/oeuvres': typeof OeuvresRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/verification': typeof VerificationRoute
   '/musees/$slug': typeof MuseesSlugRoute
   '/oeuvres/$slug': typeof OeuvresSlugRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -105,40 +131,50 @@ export interface FileRouteTypes {
     | '/'
     | '/a-propos'
     | '/actualites'
+    | '/admin'
+    | '/admin-connexion'
     | '/musees'
     | '/oeuvres'
     | '/sitemap.xml'
     | '/verification'
     | '/musees/$slug'
     | '/oeuvres/$slug'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/a-propos'
     | '/actualites'
+    | '/admin-connexion'
     | '/musees'
     | '/oeuvres'
     | '/sitemap.xml'
     | '/verification'
     | '/musees/$slug'
     | '/oeuvres/$slug'
+    | '/admin'
   id:
     | '__root__'
     | '/'
     | '/a-propos'
     | '/actualites'
+    | '/admin'
+    | '/admin-connexion'
     | '/musees'
     | '/oeuvres'
     | '/sitemap.xml'
     | '/verification'
     | '/musees/$slug'
     | '/oeuvres/$slug'
+    | '/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AProposRoute: typeof AProposRoute
   ActualitesRoute: typeof ActualitesRoute
+  AdminRoute: typeof AdminRouteWithChildren
+  AdminConnexionRoute: typeof AdminConnexionRoute
   MuseesRoute: typeof MuseesRouteWithChildren
   OeuvresRoute: typeof OeuvresRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -175,6 +211,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MuseesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin-connexion': {
+      id: '/admin-connexion'
+      path: '/admin-connexion'
+      fullPath: '/admin-connexion'
+      preLoaderRoute: typeof AdminConnexionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/actualites': {
       id: '/actualites'
       path: '/actualites'
@@ -196,6 +246,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/oeuvres/$slug': {
       id: '/oeuvres/$slug'
       path: '/$slug'
@@ -212,6 +269,16 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface AdminRouteChildren {
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface MuseesRouteChildren {
   MuseesSlugRoute: typeof MuseesSlugRoute
@@ -239,6 +306,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AProposRoute: AProposRoute,
   ActualitesRoute: ActualitesRoute,
+  AdminRoute: AdminRouteWithChildren,
+  AdminConnexionRoute: AdminConnexionRoute,
   MuseesRoute: MuseesRouteWithChildren,
   OeuvresRoute: OeuvresRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

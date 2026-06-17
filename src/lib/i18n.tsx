@@ -91,6 +91,8 @@ const dict: Dict = {
   "verify.field.issuer": { fr: "Émetteur", en: "Issuer" },
   "verify.field.artwork": { fr: "Œuvre associée", en: "Associated artwork" },
   "verify.field.museum": { fr: "Musée de résidence", en: "Holding museum" },
+  "verify.field.description": { fr: "Notice", en: "Notice" },
+  "verify.field.viewer": { fr: "Aperçu du document", en: "Document preview" },
   "verify.demo": {
     fr: "Références de démonstration : ICOM-CM-2024-001 · UNESCO-CERT-7842",
     en: "Demo references: ICOM-CM-2024-001 · UNESCO-CERT-7842",
