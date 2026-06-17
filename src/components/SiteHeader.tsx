@@ -1,12 +1,12 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useI18n } from "@/lib/i18n";
 
-const navItems = [
+const navItems: Array<{ to: string; key: string; accent?: boolean }> = [
   { to: "/musees", key: "nav.museums" },
   { to: "/oeuvres", key: "nav.artworks" },
   { to: "/actualites", key: "nav.news" },
   { to: "/verification", key: "nav.verify", accent: true },
-] as const;
+];
 
 export function SiteHeader() {
   const { t, lang, setLang } = useI18n();
@@ -28,7 +28,7 @@ export function SiteHeader() {
             return (
               <Link
                 key={item.to}
-                to={item.to}
+                to={item.to as "/musees"}
                 className={[
                   "uppercase tracking-wider text-xs transition-colors",
                   item.accent
