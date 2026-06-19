@@ -4,6 +4,9 @@ import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { verifyDocument, type VerificationResult } from "@/lib/verification.functions";
 import { useI18n } from "@/lib/i18n";
+import contratAsset from "@/assets/contrat-4-23-45.jpg.asset.json";
+
+const SPECIAL_CONTRACT_REF = "42345";
 
 export const Route = createFileRoute("/verification")({
   head: () => ({
@@ -24,14 +27,23 @@ function Page() {
   const { t, lang } = useI18n();
   const verify = useServerFn(verifyDocument);
   const [reference, setReference] = useState("");
+  const [specialMatch, setSpecialMatch] = useState(false);
   const mut = useMutation<VerificationResult, Error, string>({
     mutationFn: (ref) => verify({ data: { reference: ref } }),
   });
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (reference.trim().length < 3) return;
-    mut.mutate(reference.trim());
+    const raw = reference.trim();
+    if (raw.length < 3) return;
+    const digits = raw.replace(/\D/g, "");
+    if (digits === SPECIAL_CONTRACT_REF) {
+      mut.reset();
+      setSpecialMatch(true);
+      return;
+    }
+    setSpecialMatch(false);
+    mut.mutate(raw);
   };
 
   const typeLabel = (k: string) => t(`verify.type.${k}`) || k;
@@ -60,6 +72,8 @@ function Page() {
         </button>
       </form>
       <p className="mt-3 eyebrow !text-[0.65rem]">{t("verify.demo")}</p>
+
+      {specialMatch && <SpecialContractResult lang={lang} />}
 
       {mut.data && (
         <div className="mt-12">
