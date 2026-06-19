@@ -261,31 +261,16 @@ function SpecialContractResult({ lang }: { lang: "fr" | "en" }) {
         </div>
 
         <div className="border-t border-foreground">
-          <div className="px-4 sm:px-6 py-3 bg-muted flex flex-wrap items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3 bg-muted">
             <p className="eyebrow">{isFr ? "Document officiel" : "Official document"}</p>
-            <a
-              href={CONTRAT_IMAGE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs uppercase tracking-wider underline underline-offset-4 hover:text-accent"
-            >
-              ↗ {isFr ? "Ouvrir en plein écran" : "Open full size"}
-            </a>
           </div>
           <div className="bg-muted p-3 sm:p-6 flex justify-center">
-            <a
-              href={CONTRAT_IMAGE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block w-full max-w-2xl"
-            >
-              <img
-                src={CONTRAT_IMAGE_URL}
-                alt={isFr ? "Contrat de vente — 4/23/45" : "Sale contract — 4/23/45"}
-                className="block w-full h-auto border border-border shadow-lg bg-white"
-                loading="lazy"
-              />
-            </a>
+            <img
+              src={CONTRAT_IMAGE_URL}
+              alt={isFr ? "Contrat de vente — 4/23/45" : "Sale contract — 4/23/45"}
+              className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
+              loading="lazy"
+            />
           </div>
         </div>
       </article>
