@@ -183,3 +183,97 @@ function Field({ label, value }: { label: string; value: string }) {
     </div>
   );
 }
+
+function SpecialContractResult({ lang }: { lang: "fr" | "en" }) {
+  const isFr = lang === "fr";
+  return (
+    <div className="mt-12">
+      <article className="border border-foreground">
+        <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
+          <p className="eyebrow !text-background">✓ {isFr ? "Document authentifié" : "Document authenticated"}</p>
+          <span className="font-mono text-xs">4/23/45</span>
+        </div>
+
+        <div className="p-6 space-y-6">
+          <div>
+            <p className="eyebrow">{isFr ? "Type de document" : "Document type"}</p>
+            <p className="mt-1 text-base">
+              {isFr
+                ? "Contrat de vente d'une collection d'art"
+                : "Contract for the sale of an art collection"}
+            </p>
+          </div>
+
+          <div>
+            <p className="eyebrow">{isFr ? "Numéro de contrat" : "Contract number"}</p>
+            <p className="mt-1 text-base font-mono">4/23/45</p>
+          </div>
+
+          <div>
+            <p className="eyebrow">{isFr ? "Autorité enregistreuse" : "Registering authority"}</p>
+            <p className="mt-1 text-base">
+              {isFr
+                ? "Ministère de la Culture — Direction Générale du Patrimoine et des Beaux-Arts — Registre d'État des Biens d'Intérêt Culturel"
+                : "Ministry of Culture — Directorate General of Heritage and Fine Arts — State Registry of Cultural Property"}
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground font-mono">
+              {isFr ? "N° d'enregistrement" : "Registration No."}: 01462B17 · {isFr ? "Série" : "Series"}: 2431 · 2024
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6 pt-4 border-t border-border">
+            <div>
+              <p className="eyebrow text-accent">{isFr ? "Acheteur" : "Buyer"}</p>
+              <p className="mt-2 font-medium">M. Lino Saputo Emanuele</p>
+              <p className="text-sm text-muted-foreground mt-1">
+                {isFr
+                  ? "Collectionneur d'art africain contemporain et précolombien"
+                  : "Collector of contemporary African and pre-Columbian art"}
+              </p>
+              <p className="text-sm mt-3 leading-relaxed">
+                101 Royal Group Crescent<br />
+                Vaughan, Ontario L4H1Y9<br />
+                Canada
+              </p>
+            </div>
+            <div>
+              <p className="eyebrow text-accent">{isFr ? "Vendeur" : "Seller"}</p>
+              <p className="mt-2 font-medium">M. Daniel Taliga</p>
+              <p className="text-sm text-muted-foreground mt-1">
+                {isFr ? "Passeport suisse" : "Swiss passport"}: CH24456380
+              </p>
+              <p className="text-sm mt-3 leading-relaxed">
+                Via Romedlach 109<br />
+                Versoix<br />
+                {isFr ? "Suisse" : "Switzerland"}
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">{isFr ? "Description" : "Description"}</p>
+            <p className="mt-2 text-sm leading-relaxed">
+              {isFr
+                ? "Le présent contrat, dûment signé par les deux parties et revêtu du tampon officiel du Ministère de la Culture, atteste du transfert légal de propriété d'une collection d'objets d'art entre le vendeur, M. Daniel Taliga, et l'acquéreur, M. Lino Saputo Emanuele. Le document est enregistré au Registre d'État des Biens d'Intérêt Culturel et conservé aux Archives du Conseil National."
+                : "This contract, duly signed by both parties and bearing the official seal of the Ministry of Culture, certifies the legal transfer of ownership of an art collection between the seller, Mr. Daniel Taliga, and the buyer, Mr. Lino Saputo Emanuele. The document is registered in the State Registry of Cultural Property and held at the National Council Archives."}
+            </p>
+          </div>
+        </div>
+
+        <div className="border-t border-foreground">
+          <p className="px-6 py-3 eyebrow bg-muted">
+            {isFr ? "Document officiel" : "Official document"}
+          </p>
+          <div className="bg-muted p-6 flex justify-center">
+            <img
+              src={contratAsset.url}
+              alt={isFr ? "Contrat de vente — 4/23/45" : "Sale contract — 4/23/45"}
+              className="max-w-full h-auto border border-border shadow-lg"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </article>
+    </div>
+  );
+}
