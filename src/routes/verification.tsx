@@ -4,7 +4,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { verifyDocument, type VerificationResult } from "@/lib/verification.functions";
 import { useI18n } from "@/lib/i18n";
-import contratAsset from "@/assets/contrat-4-23-45.jpg.asset.json";
+const CONTRAT_IMAGE_URL = "/documents/contrat-4-23-45.jpg";
 
 const SPECIAL_CONTRACT_REF = "42345";
 
@@ -264,7 +264,7 @@ function SpecialContractResult({ lang }: { lang: "fr" | "en" }) {
           <div className="px-4 sm:px-6 py-3 bg-muted flex flex-wrap items-center justify-between gap-3">
             <p className="eyebrow">{isFr ? "Document officiel" : "Official document"}</p>
             <a
-              href={contratAsset.url}
+              href={CONTRAT_IMAGE_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs uppercase tracking-wider underline underline-offset-4 hover:text-accent"
@@ -274,13 +274,13 @@ function SpecialContractResult({ lang }: { lang: "fr" | "en" }) {
           </div>
           <div className="bg-muted p-3 sm:p-6 flex justify-center">
             <a
-              href={contratAsset.url}
+              href={CONTRAT_IMAGE_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="block w-full max-w-2xl"
             >
               <img
-                src={contratAsset.url}
+                src={CONTRAT_IMAGE_URL}
                 alt={isFr ? "Contrat de vente — 4/23/45" : "Sale contract — 4/23/45"}
                 className="block w-full h-auto border border-border shadow-lg bg-white"
                 loading="lazy"
