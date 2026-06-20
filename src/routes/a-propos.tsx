@@ -4,20 +4,21 @@ import { useI18n } from "@/lib/i18n";
 export const Route = createFileRoute("/a-propos")({
   head: () => ({
     meta: [
-      { title: "À propos — ICOM UNESCO Cameroun" },
+      { title: "À propos — ICOM Cameroun, comité national UNESCO" },
       {
         name: "description",
         content:
-          "Présentation de la plateforme ICOM UNESCO Cameroun et de ses promoteurs : mission, gouvernance, équipe.",
+          "Mission, gouvernance et équipe du comité national ICOM UNESCO Cameroun, présidé par Christian Nana Tchuisseu, conservateur du Musée La Blackitude à Yaoundé.",
       },
+      { name: "keywords", content: "ICOM Cameroun, comité national ICOM, Christian Nana Tchuisseu, La Blackitude, UNESCO Cameroun, gouvernance musées Cameroun, Blue Shield Cameroun" },
       { property: "og:title", content: "À propos — ICOM UNESCO Cameroun" },
       {
         property: "og:description",
-        content: "Mission institutionnelle et promoteurs de la plateforme.",
+        content: "Mission institutionnelle et promoteurs du comité national ICOM Cameroun.",
       },
-      { property: "og:url", content: "/a-propos" },
+      { property: "og:url", content: "https://icom-unesco-cameroun.lovable.app/a-propos" },
     ],
-    links: [{ rel: "canonical", href: "/a-propos" }],
+    links: [{ rel: "canonical", href: "https://icom-unesco-cameroun.lovable.app/a-propos" }],
   }),
   component: Page,
 });
