@@ -23,6 +23,14 @@ export function SiteFooter() {
         <div className="text-xs text-muted-foreground space-y-2 font-mono">
           <p>© {new Date().getFullYear()} ICOM UNESCO Cameroun</p>
           <p>Yaoundé · Cameroun</p>
+          <div className="flex items-center gap-1.5">
+            <Phone className="w-3 h-3" />
+            <a href="tel:+24104479126" className="hover:text-accent transition-colors">+241 04 47 91 26</a>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <Phone className="w-3 h-3" />
+            <a href="tel:+237694379437" className="hover:text-accent transition-colors">+237 6 94 37 94 37</a>
+          </div>
         </div>
       </div>
     </footer>
