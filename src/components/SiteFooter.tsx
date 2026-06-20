@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { Phone } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 
 export function SiteFooter() {
