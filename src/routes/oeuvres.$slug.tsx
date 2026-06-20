@@ -25,14 +25,33 @@ export const Route = createFileRoute("/oeuvres/$slug")({
   head: ({ loaderData, params }) => ({
     meta: [
       { title: `${loaderData?.title ?? "Œuvre"} — ICOM UNESCO Cameroun` },
-      { name: "description", content: loaderData?.description_fr ?? "" },
+      { name: "description", content: (loaderData?.description_fr ?? `${loaderData?.title ?? "Œuvre"} — œuvre du patrimoine camerounais répertoriée par l'ICOM UNESCO Cameroun.`).slice(0, 300) },
+      { name: "keywords", content: `${loaderData?.title ?? ""}, art camerounais, art africain, ${loaderData?.museums?.name ?? "musée Cameroun"}, ICOM UNESCO Cameroun` },
       { property: "og:title", content: loaderData?.title ?? "" },
-      { property: "og:description", content: loaderData?.description_fr ?? "" },
+      { property: "og:description", content: (loaderData?.description_fr ?? "").slice(0, 300) },
       { property: "og:type", content: "article" },
-      { property: "og:url", content: `/oeuvres/${params.slug}` },
+      { property: "og:url", content: `https://icom-unesco-cameroun.lovable.app/oeuvres/${params.slug}` },
       ...(loaderData?.image_url ? [{ property: "og:image", content: loaderData.image_url }] : []),
     ],
-    links: [{ rel: "canonical", href: `/oeuvres/${params.slug}` }],
+    links: [{ rel: "canonical", href: `https://icom-unesco-cameroun.lovable.app/oeuvres/${params.slug}` }],
+    scripts: loaderData
+      ? [
+          {
+            type: "application/ld+json",
+            children: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "VisualArtwork",
+              name: loaderData.title,
+              description: loaderData.description_fr ?? undefined,
+              image: loaderData.image_url ?? undefined,
+              url: `https://icom-unesco-cameroun.lovable.app/oeuvres/${params.slug}`,
+              ...(loaderData.museums?.name
+                ? { locationCreated: { "@type": "Museum", name: loaderData.museums.name } }
+                : {}),
+            }),
+          },
+        ]
+      : [],
   }),
   component: Page,
   notFoundComponent: () => (
