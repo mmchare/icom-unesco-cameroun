@@ -15,13 +15,14 @@ export const Route = createFileRoute("/musees")({
   loader: ({ context }) => context.queryClient.ensureQueryData(museumsQuery),
   head: () => ({
     meta: [
-      { title: "Musées du Cameroun — ICOM UNESCO" },
-      { name: "description", content: "Annuaire des institutions muséales camerounaises répertoriées par l'ICOM et l'UNESCO." },
-      { property: "og:title", content: "Musées du Cameroun" },
-      { property: "og:description", content: "Annuaire institutionnel des musées camerounais." },
-      { property: "og:url", content: "/musees" },
+      { title: "Musées du Cameroun — Annuaire officiel ICOM UNESCO" },
+      { name: "description", content: "Découvrez l'annuaire officiel des musées du Cameroun répertoriés par l'ICOM et l'UNESCO : Yaoundé, Douala, Foumban, La Blackitude et autres institutions muséales camerounaises." },
+      { name: "keywords", content: "musées Cameroun, musée Yaoundé, musée Douala, musée Foumban, La Blackitude, ICOM Cameroun, UNESCO Cameroun, patrimoine camerounais" },
+      { property: "og:title", content: "Musées du Cameroun — Annuaire ICOM UNESCO" },
+      { property: "og:description", content: "Annuaire institutionnel des musées camerounais répertoriés par l'ICOM et l'UNESCO." },
+      { property: "og:url", content: "https://icom-unesco-cameroun.lovable.app/musees" },
     ],
-    links: [{ rel: "canonical", href: "/musees" }],
+    links: [{ rel: "canonical", href: "https://icom-unesco-cameroun.lovable.app/musees" }],
   }),
   component: Page,
 });
