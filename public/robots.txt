@@ -3,3 +3,5 @@ Allow: /
 Disallow: /verification
 Disallow: /admin
 Disallow: /admin-connexion
+
+Sitemap: https://icom-unesco-cameroun.lovable.app/sitemap.xml
