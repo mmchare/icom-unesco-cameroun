@@ -15,13 +15,14 @@ export const Route = createFileRoute("/actualites")({
   loader: ({ context }) => context.queryClient.ensureQueryData(newsQuery),
   head: () => ({
     meta: [
-      { title: "Actualités — ICOM UNESCO Cameroun" },
-      { name: "description", content: "Communications officielles de l'ICOM, de l'UNESCO et des institutions muséales camerounaises." },
+      { title: "Actualités du patrimoine camerounais — ICOM UNESCO Cameroun" },
+      { name: "description", content: "Communications officielles de l'ICOM, de l'UNESCO et des institutions muséales camerounaises : expositions, restitutions, événements, restauration et acquisitions." },
+      { name: "keywords", content: "actualités musées Cameroun, ICOM Cameroun, restitution œuvres Cameroun, expositions Yaoundé Douala, patrimoine culturel africain" },
       { property: "og:title", content: "Actualités ICOM UNESCO Cameroun" },
       { property: "og:description", content: "Suivez les communications officielles sur le patrimoine culturel camerounais." },
-      { property: "og:url", content: "/actualites" },
+      { property: "og:url", content: "https://icom-unesco-cameroun.lovable.app/actualites" },
     ],
-    links: [{ rel: "canonical", href: "/actualites" }],
+    links: [{ rel: "canonical", href: "https://icom-unesco-cameroun.lovable.app/actualites" }],
   }),
   component: Page,
 });

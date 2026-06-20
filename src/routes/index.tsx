@@ -23,13 +23,14 @@ export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(homeQuery),
   head: () => ({
     meta: [
-      { title: "ICOM UNESCO Cameroun — Patrimoine, musées & vérification" },
-      { name: "description", content: "Portail institutionnel des musées camerounais et service de vérification documentaire pour les œuvres d'art." },
-      { property: "og:title", content: "ICOM UNESCO Cameroun" },
-      { property: "og:description", content: "Explorez les musées du Cameroun et authentifiez les documents officiels rattachés aux œuvres." },
-      { property: "og:url", content: "/" },
+      { title: "ICOM UNESCO Cameroun — Musées, patrimoine & vérification des œuvres d'art" },
+      { name: "description", content: "Portail officiel de l'ICOM UNESCO Cameroun : annuaire des musées camerounais, catalogue des œuvres d'art et service de vérification documentaire (contrats, certificats, actes de provenance)." },
+      { name: "keywords", content: "ICOM UNESCO Cameroun, ICOM Cameroun, musées du Cameroun, patrimoine camerounais, art africain Cameroun, vérification œuvres d'art, authentification certificat, musée Yaoundé, musée Douala" },
+      { property: "og:title", content: "ICOM UNESCO Cameroun — Musées & patrimoine" },
+      { property: "og:description", content: "Explorez les musées du Cameroun, le catalogue des œuvres et authentifiez les documents officiels rattachés au patrimoine." },
+      { property: "og:url", content: "https://icom-unesco-cameroun.lovable.app/" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: "https://icom-unesco-cameroun.lovable.app/" }],
   }),
   component: Home,
 });

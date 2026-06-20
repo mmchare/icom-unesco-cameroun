@@ -83,9 +83,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "ICOM UNESCO Cameroun — Patrimoine & Vérification" },
       { name: "description", content: "Plateforme institutionnelle des musées camerounais et service de vérification documentaire des œuvres d'art ICOM UNESCO CAMEROUN." },
       { name: "author", content: "ICOM UNESCO Cameroun" },
+      { name: "keywords", content: "ICOM Cameroun, UNESCO Cameroun, ICOM UNESCO Cameroun, musées Cameroun, patrimoine camerounais, art africain, vérification œuvres d'art, authentification œuvres d'art, certificat de provenance, musée Yaoundé, musée Douala, Blackitude, conseil international des musées" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { name: "googlebot", content: "index, follow, max-image-preview:large" },
+      { httpEquiv: "content-language", content: "fr" },
       { property: "og:title", content: "ICOM UNESCO Cameroun — Patrimoine & Vérification" },
       { property: "og:description", content: "Plateforme institutionnelle des musées camerounais et service de vérification documentaire des œuvres d'art ICOM UNESCO CAMEROUN." },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "fr_FR" },
       { property: "og:site_name", content: "ICOM UNESCO Cameroun" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "ICOM UNESCO Cameroun — Patrimoine & Vérification" },
@@ -105,6 +110,43 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap",
       },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://icom-unesco-cameroun.lovable.app/#organization",
+              name: "ICOM UNESCO Cameroun",
+              alternateName: ["ICOM Cameroun", "Comité national ICOM Cameroun"],
+              url: "https://icom-unesco-cameroun.lovable.app",
+              logo: "https://icom-unesco-cameroun.lovable.app/favicon.ico",
+              description: "Comité national du Conseil International des Musées (ICOM) au Cameroun, sous l'égide de l'UNESCO. Plateforme institutionnelle des musées camerounais et service de vérification documentaire des œuvres d'art.",
+              areaServed: { "@type": "Country", name: "Cameroun" },
+              contactPoint: [
+                { "@type": "ContactPoint", telephone: "+241044791 26", contactType: "customer service", areaServed: "GA" },
+                { "@type": "ContactPoint", telephone: "+237694379437", contactType: "customer service", areaServed: "CM" },
+              ],
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://icom-unesco-cameroun.lovable.app/#website",
+              url: "https://icom-unesco-cameroun.lovable.app",
+              name: "ICOM UNESCO Cameroun",
+              inLanguage: "fr-FR",
+              publisher: { "@id": "https://icom-unesco-cameroun.lovable.app/#organization" },
+              potentialAction: {
+                "@type": "SearchAction",
+                target: "https://icom-unesco-cameroun.lovable.app/verification?ref={search_term_string}",
+                "query-input": "required name=search_term_string",
+              },
+            },
+          ],
+        }),
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -114,7 +156,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="fr">
       <head>
         <HeadContent />
       </head>

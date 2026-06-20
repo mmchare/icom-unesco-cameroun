@@ -15,10 +15,10 @@ export const Route = createFileRoute("/verification")({
       { name: "description", content: "Authentifiez les contrats, certificats et actes de provenance liés aux œuvres du patrimoine camerounais." },
       { property: "og:title", content: "Vérification documentaire" },
       { property: "og:description", content: "Service public d'authentification des documents officiels liés aux œuvres d'art." },
-      { property: "og:url", content: "/verification" },
+      { property: "og:url", content: "https://icom-unesco-cameroun.lovable.app/verification" },
       { name: "robots", content: "noindex" },
     ],
-    links: [{ rel: "canonical", href: "/verification" }],
+    links: [{ rel: "canonical", href: "https://icom-unesco-cameroun.lovable.app/verification" }],
   }),
   component: Page,
 });

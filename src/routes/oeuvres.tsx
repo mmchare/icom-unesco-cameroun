@@ -19,13 +19,14 @@ export const Route = createFileRoute("/oeuvres")({
   loader: ({ context }) => context.queryClient.ensureQueryData(artworksQuery),
   head: () => ({
     meta: [
-      { title: "Œuvres d'art — Catalogue ICOM UNESCO Cameroun" },
-      { name: "description", content: "Catalogue numérique des œuvres conservées dans les musées camerounais partenaires." },
-      { property: "og:title", content: "Catalogue des œuvres" },
+      { title: "Œuvres d'art camerounaises — Catalogue ICOM UNESCO Cameroun" },
+      { name: "description", content: "Catalogue numérique des œuvres d'art conservées dans les musées camerounais partenaires de l'ICOM UNESCO : sculptures, masques, textiles, peintures et art contemporain africain." },
+      { name: "keywords", content: "œuvres d'art Cameroun, art africain, masques camerounais, sculptures bamoun, catalogue musée, art contemporain Cameroun, patrimoine camerounais" },
+      { property: "og:title", content: "Œuvres d'art — Catalogue ICOM UNESCO Cameroun" },
       { property: "og:description", content: "Galerie numérique des œuvres d'art du patrimoine camerounais." },
-      { property: "og:url", content: "/oeuvres" },
+      { property: "og:url", content: "https://icom-unesco-cameroun.lovable.app/oeuvres" },
     ],
-    links: [{ rel: "canonical", href: "/oeuvres" }],
+    links: [{ rel: "canonical", href: "https://icom-unesco-cameroun.lovable.app/oeuvres" }],
   }),
   component: Page,
 });

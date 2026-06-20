@@ -23,16 +23,38 @@ export const Route = createFileRoute("/musees/$slug")({
   head: ({ loaderData, params }) => ({
     meta: [
       { title: `${loaderData?.museum.name ?? "Musée"} — ICOM UNESCO Cameroun` },
-      { name: "description", content: loaderData?.museum.description_fr ?? "" },
+      { name: "description", content: (loaderData?.museum.description_fr ?? `${loaderData?.museum.name ?? "Musée"} — institution muséale camerounaise répertoriée par l'ICOM UNESCO Cameroun.`).slice(0, 300) },
+      { name: "keywords", content: `${loaderData?.museum.name ?? ""}, musée ${loaderData?.museum.city ?? "Cameroun"}, musées Cameroun, ICOM UNESCO Cameroun, patrimoine camerounais` },
       { property: "og:title", content: loaderData?.museum.name ?? "" },
-      { property: "og:description", content: loaderData?.museum.description_fr ?? "" },
+      { property: "og:description", content: (loaderData?.museum.description_fr ?? "").slice(0, 300) },
       { property: "og:type", content: "article" },
-      { property: "og:url", content: `/musees/${params.slug}` },
+      { property: "og:url", content: `https://icom-unesco-cameroun.lovable.app/musees/${params.slug}` },
       ...(loaderData?.museum.cover_image_url
         ? [{ property: "og:image", content: loaderData.museum.cover_image_url }]
         : []),
     ],
-    links: [{ rel: "canonical", href: `/musees/${params.slug}` }],
+    links: [{ rel: "canonical", href: `https://icom-unesco-cameroun.lovable.app/musees/${params.slug}` }],
+    scripts: loaderData
+      ? [
+          {
+            type: "application/ld+json",
+            children: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Museum",
+              name: loaderData.museum.name,
+              description: loaderData.museum.description_fr ?? undefined,
+              image: loaderData.museum.cover_image_url ?? undefined,
+              url: `https://icom-unesco-cameroun.lovable.app/musees/${params.slug}`,
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: loaderData.museum.city,
+                addressRegion: loaderData.museum.region,
+                addressCountry: "CM",
+              },
+            }),
+          },
+        ]
+      : [],
   }),
   component: Page,
   notFoundComponent: () => (
