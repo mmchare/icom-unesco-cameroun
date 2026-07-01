@@ -6,9 +6,11 @@ import { verifyDocument, type VerificationResult } from "@/lib/verification.func
 import { useI18n } from "@/lib/i18n";
 const CONTRAT_IMAGE_URL = "/documents/contrat-4-23-45.jpg";
 const CERTIFICAT_IMAGE_URL = "/documents/certificat-09-35-00489.webp";
+const CERTIFICAT_NGAMBE_IMAGE_URL = "/documents/certificat-09-35-00346.jpg";
 
 const SPECIAL_CONTRACT_REF = "42345";
 const SPECIAL_CERTIFICAT_REF = "093500489";
+const SPECIAL_CERTIFICAT_NGAMBE_REF = "093500346";
 
 export const Route = createFileRoute("/verification")({
   head: () => ({
@@ -29,7 +31,7 @@ function Page() {
   const { t, lang } = useI18n();
   const verify = useServerFn(verifyDocument);
   const [reference, setReference] = useState("");
-  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat">(null);
+  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe">(null);
   const mut = useMutation<VerificationResult, Error, string>({
     mutationFn: (ref) => verify({ data: { reference: ref } }),
   });
@@ -47,6 +49,11 @@ function Page() {
     if (digits === SPECIAL_CERTIFICAT_REF) {
       mut.reset();
       setSpecialMatch("certificat");
+      return;
+    }
+    if (digits === SPECIAL_CERTIFICAT_NGAMBE_REF) {
+      mut.reset();
+      setSpecialMatch("certificat_ngambe");
       return;
     }
     setSpecialMatch(null);
@@ -82,6 +89,7 @@ function Page() {
 
       {specialMatch === "contract" && <SpecialContractResult lang={lang} />}
       {specialMatch === "certificat" && <SpecialCertificatResult lang={lang} />}
+      {specialMatch === "certificat_ngambe" && <SpecialCertificatNgambeResult lang={lang} />}
 
       {mut.data && (
         <div className="mt-12">
@@ -379,6 +387,103 @@ function SpecialCertificatResult({ lang }: { lang: "fr" | "en" }) {
             <img
               src={CERTIFICAT_IMAGE_URL}
               alt={isFr ? "Certificat d'authenticité UNESCO — 09/35/00489" : "UNESCO certificate of authenticity — 09/35/00489"}
+              className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </article>
+    </div>
+  );
+}
+function SpecialCertificatNgambeResult({ lang }: { lang: "fr" | "en" }) {
+  const isFr = lang === "fr";
+  return (
+    <div className="mt-12">
+      <article className="border border-foreground">
+        <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
+          <p className="eyebrow !text-background">✓ {isFr ? "Certificat authentifié" : "Certificate authenticated"}</p>
+          <span className="font-mono text-xs">09/35/00346/C-AUTHH</span>
+        </div>
+
+        <div className="p-6 space-y-6">
+          <div>
+            <p className="eyebrow">{isFr ? "Type de document" : "Document type"}</p>
+            <p className="mt-1 text-base">
+              {isFr
+                ? "Certificat d'authenticité — Collection de poteaux cérémoniels"
+                : "Certificate of authenticity — Ceremonial poles collection"}
+            </p>
+          </div>
+
+          <div>
+            <p className="eyebrow">{isFr ? "Numéro d'enregistrement UNESCO" : "UNESCO registration number"}</p>
+            <p className="mt-1 text-base font-mono">09/35/00346/C-AUTHH</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {isFr
+                ? "UNESCO-KOUSANTAIN — Enregistré auprès de l'UNESCO depuis 1991"
+                : "UNESCO-KOUSANTAIN — Registered with UNESCO since 1991"}
+            </p>
+          </div>
+
+          <div>
+            <p className="eyebrow">{isFr ? "Origine" : "Origin"}</p>
+            <p className="mt-1 text-base">
+              {isFr
+                ? "Peuple NGAMBE TIKAR — Chefferies du peuple Tikar, Région du Nord-Ouest, Cameroun"
+                : "NGAMBE TIKAR people — Tikar chiefdoms, North-West Region, Cameroon"}
+            </p>
+          </div>
+
+          <div>
+            <p className="eyebrow">{isFr ? "Date d'établissement" : "Date of issue"}</p>
+            <p className="mt-1 text-base">20/05/1815</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6 pt-4 border-t border-border">
+            <div>
+              <p className="eyebrow text-accent">{isFr ? "Village Nord-Ouest" : "North-West Village"}</p>
+              <p className="mt-2 font-medium">Mayou Nangou Agudou</p>
+              <p className="text-sm text-muted-foreground mt-1">
+                {isFr ? "Autorité coutumière — communauté Ngambé Tikar" : "Customary authority — Ngambe Tikar community"}
+              </p>
+            </div>
+            <div>
+              <p className="eyebrow text-accent">{isFr ? "Expert certificateur" : "Certifying expert"}</p>
+              <p className="mt-2 font-medium">René Moncaff</p>
+              <p className="text-sm text-muted-foreground mt-1">
+                {isFr ? "Historien et expert en art africain" : "Historian and expert in African art"}
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">{isFr ? "Collection certifiée" : "Certified collection"}</p>
+            <ul className="mt-2 text-sm leading-relaxed grid sm:grid-cols-2 gap-x-6 gap-y-1 list-disc pl-5">
+              <li>{isFr ? "2 Poteaux HORON" : "2 HORON poles"}</li>
+              <li>{isFr ? "2 Poteaux QUOELLE" : "2 QUOELLE poles"}</li>
+              <li>{isFr ? "2 Poteaux SOGO" : "2 SOGO poles"}</li>
+            </ul>
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">{isFr ? "Description" : "Description"}</p>
+            <p className="mt-2 text-sm leading-relaxed">
+              {isFr
+                ? "Établi le 20 mai 1815 à la suite du retentissement du peuple NGAMBE TIKAR et d'une enquête sur les chefferies du peuple Tikar, ce certificat atteste de l'authenticité d'une collection de poteaux cérémoniels (Horon, Quoelle et Sogo). Ces pièces furent acquises historiquement par échange de marchandises lors de la pacification des guerres tribales. Signé par Mayou Nangou Agudou, autorité coutumière du village Nord-Ouest, et contresigné par l'expert René Moncaff, historien et spécialiste de l'art africain, le document porte le tampon officiel UNESCO — UNICOM Cameroon. Il est enregistré auprès de l'UNESCO depuis 1991 sous la référence 09/35/00346/C-AUTHH et fait foi de l'origine et du transfert coutumier des pièces listées."
+                : "Issued on 20 May 1815 following the resonance of the NGAMBE TIKAR people and an inquiry into the chiefdoms of the Tikar people, this certificate attests to the authenticity of a collection of ceremonial poles (Horon, Quoelle and Sogo). These pieces were historically acquired through the exchange of goods during the pacification of tribal wars. Signed by Mayou Nangou Agudou, customary authority of the North-West village, and countersigned by expert René Moncaff, historian and specialist in African art, the document bears the official UNESCO — UNICOM Cameroon seal. It has been registered with UNESCO since 1991 under reference 09/35/00346/C-AUTHH and evidences the origin and customary transfer of the listed pieces."}
+            </p>
+          </div>
+        </div>
+
+        <div className="border-t border-foreground">
+          <div className="px-4 sm:px-6 py-3 bg-muted">
+            <p className="eyebrow">{isFr ? "Document officiel" : "Official document"}</p>
+          </div>
+          <div className="bg-muted p-3 sm:p-6 flex justify-center">
+            <img
+              src={CERTIFICAT_NGAMBE_IMAGE_URL}
+              alt={isFr ? "Certificat d'authenticité UNESCO — 09/35/00346" : "UNESCO certificate of authenticity — 09/35/00346"}
               className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
               loading="lazy"
             />
