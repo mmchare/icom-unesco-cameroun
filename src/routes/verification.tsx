@@ -6,9 +6,11 @@ import { verifyDocument, type VerificationResult } from "@/lib/verification.func
 import { useI18n } from "@/lib/i18n";
 const CONTRAT_IMAGE_URL = "/documents/contrat-4-23-45.jpg";
 const CERTIFICAT_IMAGE_URL = "/documents/certificat-09-35-00489.webp";
+const CERTIFICAT_NGAMBE_IMAGE_URL = "/documents/certificat-09-35-00346.jpg";
 
 const SPECIAL_CONTRACT_REF = "42345";
 const SPECIAL_CERTIFICAT_REF = "093500489";
+const SPECIAL_CERTIFICAT_NGAMBE_REF = "093500346";
 
 export const Route = createFileRoute("/verification")({
   head: () => ({
@@ -29,7 +31,7 @@ function Page() {
   const { t, lang } = useI18n();
   const verify = useServerFn(verifyDocument);
   const [reference, setReference] = useState("");
-  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat">(null);
+  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe">(null);
   const mut = useMutation<VerificationResult, Error, string>({
     mutationFn: (ref) => verify({ data: { reference: ref } }),
   });
@@ -47,6 +49,11 @@ function Page() {
     if (digits === SPECIAL_CERTIFICAT_REF) {
       mut.reset();
       setSpecialMatch("certificat");
+      return;
+    }
+    if (digits === SPECIAL_CERTIFICAT_NGAMBE_REF) {
+      mut.reset();
+      setSpecialMatch("certificat_ngambe");
       return;
     }
     setSpecialMatch(null);
@@ -82,6 +89,7 @@ function Page() {
 
       {specialMatch === "contract" && <SpecialContractResult lang={lang} />}
       {specialMatch === "certificat" && <SpecialCertificatResult lang={lang} />}
+      {specialMatch === "certificat_ngambe" && <SpecialCertificatNgambeResult lang={lang} />}
 
       {mut.data && (
         <div className="mt-12">
