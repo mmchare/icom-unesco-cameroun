@@ -5,8 +5,10 @@ import { useState } from "react";
 import { verifyDocument, type VerificationResult } from "@/lib/verification.functions";
 import { useI18n } from "@/lib/i18n";
 const CONTRAT_IMAGE_URL = "/documents/contrat-4-23-45.jpg";
+const CERTIFICAT_IMAGE_URL = "/documents/certificat-09-35-00489.webp";
 
 const SPECIAL_CONTRACT_REF = "42345";
+const SPECIAL_CERTIFICAT_REF = "093500489";
 
 export const Route = createFileRoute("/verification")({
   head: () => ({
@@ -27,7 +29,7 @@ function Page() {
   const { t, lang } = useI18n();
   const verify = useServerFn(verifyDocument);
   const [reference, setReference] = useState("");
-  const [specialMatch, setSpecialMatch] = useState(false);
+  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat">(null);
   const mut = useMutation<VerificationResult, Error, string>({
     mutationFn: (ref) => verify({ data: { reference: ref } }),
   });
@@ -39,10 +41,15 @@ function Page() {
     const digits = raw.replace(/\D/g, "");
     if (digits === SPECIAL_CONTRACT_REF) {
       mut.reset();
-      setSpecialMatch(true);
+      setSpecialMatch("contract");
       return;
     }
-    setSpecialMatch(false);
+    if (digits === SPECIAL_CERTIFICAT_REF) {
+      mut.reset();
+      setSpecialMatch("certificat");
+      return;
+    }
+    setSpecialMatch(null);
     mut.mutate(raw);
   };
 
@@ -73,7 +80,8 @@ function Page() {
       </form>
       <p className="mt-3 eyebrow !text-[0.65rem]">{t("verify.demo")}</p>
 
-      {specialMatch && <SpecialContractResult lang={lang} />}
+      {specialMatch === "contract" && <SpecialContractResult lang={lang} />}
+      {specialMatch === "certificat" && <SpecialCertificatResult lang={lang} />}
 
       {mut.data && (
         <div className="mt-12">
@@ -268,6 +276,109 @@ function SpecialContractResult({ lang }: { lang: "fr" | "en" }) {
             <img
               src={CONTRAT_IMAGE_URL}
               alt={isFr ? "Contrat de vente — 4/23/45" : "Sale contract — 4/23/45"}
+              className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </article>
+    </div>
+  );
+}
+
+function SpecialCertificatResult({ lang }: { lang: "fr" | "en" }) {
+  const isFr = lang === "fr";
+  return (
+    <div className="mt-12">
+      <article className="border border-foreground">
+        <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
+          <p className="eyebrow !text-background">✓ {isFr ? "Certificat authentifié" : "Certificate authenticated"}</p>
+          <span className="font-mono text-xs">09/35/00489/C-AUTH</span>
+        </div>
+
+        <div className="p-6 space-y-6">
+          <div>
+            <p className="eyebrow">{isFr ? "Type de document" : "Document type"}</p>
+            <p className="mt-1 text-base">
+              {isFr
+                ? "Certificat d'authenticité d'une collection d'objets d'art"
+                : "Certificate of authenticity for an art collection"}
+            </p>
+          </div>
+
+          <div>
+            <p className="eyebrow">{isFr ? "Numéro d'enregistrement UNESCO" : "UNESCO registration number"}</p>
+            <p className="mt-1 text-base font-mono">09/35/00489/C-AUTH</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {isFr
+                ? "Enregistré auprès de l'UNESCO depuis 1991 — UNICOM Cameroon"
+                : "Registered with UNESCO since 1991 — UNICOM Cameroon"}
+            </p>
+          </div>
+
+          <div>
+            <p className="eyebrow">{isFr ? "Origine" : "Origin"}</p>
+            <p className="mt-1 text-base">
+              {isFr
+                ? "Région du Nord-Ouest, Cameroun — Chefferies du peuple Tikar"
+                : "North-West Region, Cameroon — Chiefdoms of the Tikar people"}
+            </p>
+          </div>
+
+          <div>
+            <p className="eyebrow">{isFr ? "Date d'établissement" : "Date of issue"}</p>
+            <p className="mt-1 text-base">10/05/1808</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6 pt-4 border-t border-border">
+            <div>
+              <p className="eyebrow text-accent">{isFr ? "Chef du village" : "Village chief"}</p>
+              <p className="mt-2 font-medium">Mayou Karchi Aoudou</p>
+              <p className="text-sm text-muted-foreground mt-1">
+                {isFr ? "Autorité coutumière — Nord-Ouest" : "Customary authority — North-West"}
+              </p>
+            </div>
+            <div>
+              <p className="eyebrow text-accent">{isFr ? "Expert certificateur" : "Certifying expert"}</p>
+              <p className="mt-2 font-medium">Rémy Mongaff</p>
+              <p className="text-sm text-muted-foreground mt-1">
+                {isFr ? "Historien et expert en art africain" : "Historian and expert in African art"}
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">{isFr ? "Collection certifiée" : "Certified collection"}</p>
+            <ul className="mt-2 text-sm leading-relaxed grid sm:grid-cols-2 gap-x-6 gap-y-1 list-disc pl-5">
+              <li>Reliquaire Kota</li>
+              <li>{isFr ? "Deux pots Vaudour" : "Two Vaudour pots"}</li>
+              <li>{isFr ? "Un pot singe" : "A monkey pot"}</li>
+              <li>{isFr ? "Une statuette singe" : "A monkey statuette"}</li>
+              <li>{isFr ? "Un tabouret Bamoun" : "A Bamoun stool"}</li>
+              <li>{isFr ? "Une statuette Bamoun" : "A Bamoun statuette"}</li>
+              <li>{isFr ? "Deux trompettes" : "Two trumpets"}</li>
+              <li>{isFr ? "Une tête de danse Bamoun" : "A Bamoun dance head"}</li>
+            </ul>
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">{isFr ? "Description" : "Description"}</p>
+            <p className="mt-2 text-sm leading-relaxed">
+              {isFr
+                ? "Ce certificat d'authenticité, établi à l'issue d'une enquête ethnographique dans la région du Nord-Ouest du Cameroun, atteste l'origine et l'authenticité d'une collection d'objets rituels et cérémoniels issue des chefferies du peuple Tikar. Signé par le Chef du village Mayou Karchi Aoudou et contresigné par l'expert Rémy Mongaff, historien et spécialiste de l'art africain, il porte le tampon officiel UNESCO — UNICOM Cameroon. Le document est enregistré auprès de l'UNESCO depuis 1991 sous la référence 09/35/00489/C-AUTH et fait foi du transfert coutumier des pièces listées, acquises historiquement par échange de marchandises lors de la pacification des guerres tribales."
+                : "This certificate of authenticity, issued following an ethnographic survey in the North-West Region of Cameroon, attests to the origin and authenticity of a collection of ritual and ceremonial objects from the chiefdoms of the Tikar people. Signed by the Village Chief Mayou Karchi Aoudou and countersigned by expert Rémy Mongaff, historian and specialist in African art, it bears the official UNESCO — UNICOM Cameroon seal. The document has been registered with UNESCO since 1991 under reference 09/35/00489/C-AUTH and evidences the customary transfer of the listed pieces, historically acquired through the exchange of goods during the pacification of tribal wars."}
+            </p>
+          </div>
+        </div>
+
+        <div className="border-t border-foreground">
+          <div className="px-4 sm:px-6 py-3 bg-muted">
+            <p className="eyebrow">{isFr ? "Document officiel" : "Official document"}</p>
+          </div>
+          <div className="bg-muted p-3 sm:p-6 flex justify-center">
+            <img
+              src={CERTIFICAT_IMAGE_URL}
+              alt={isFr ? "Certificat d'authenticité UNESCO — 09/35/00489" : "UNESCO certificate of authenticity — 09/35/00489"}
               className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
               loading="lazy"
             />
