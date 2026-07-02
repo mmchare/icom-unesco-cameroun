@@ -7,6 +7,8 @@ import { useI18n } from "@/lib/i18n";
 const CONTRAT_IMAGE_URL = "/documents/contrat-4-23-45.jpg";
 const CERTIFICAT_IMAGE_URL = "/documents/certificat-09-35-00489.webp";
 const CERTIFICAT_NGAMBE_IMAGE_URL = "/documents/certificat-09-35-00346.jpg";
+const CERTIFICAT_NGAMBE_ORIGINAL_URL = "/documents/certificat-09-35-00346-original.jpg";
+const HISTORIQUE_NGAMBE_URL = "/documents/historique-ngambe-tikar.jpg";
 
 const SPECIAL_CONTRACT_REF = "42345";
 const SPECIAL_CERTIFICAT_REF = "093500489";
