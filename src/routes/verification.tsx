@@ -302,7 +302,7 @@ function SpecialCertificatResult({ lang }: { lang: "fr" | "en" }) {
     <div className="mt-12">
       <article className="border border-foreground">
         <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
-          <p className="eyebrow !text-background">✓ {isFr ? "Certificat authentifié" : "Certificate authenticated"}</p>
+          <p className="eyebrow !text-background">✓ {isFr ? "Transcription certifiée" : "Certified transcription"}</p>
           <span className="font-mono text-xs">09/35/00489/C-AUTH</span>
         </div>
 
@@ -383,12 +383,86 @@ function SpecialCertificatResult({ lang }: { lang: "fr" | "en" }) {
 
         <div className="border-t border-foreground">
           <div className="px-4 sm:px-6 py-3 bg-muted">
-            <p className="eyebrow">{isFr ? "Document officiel" : "Official document"}</p>
+            <p className="eyebrow">{isFr ? "Transcription — document officiel" : "Transcription — official document"}</p>
           </div>
           <div className="bg-muted p-3 sm:p-6 flex justify-center">
             <img
               src={CERTIFICAT_IMAGE_URL}
               alt={isFr ? "Certificat d'authenticité UNESCO — 09/35/00489" : "UNESCO certificate of authenticity — 09/35/00489"}
+              className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </article>
+
+      <article className="border border-foreground mt-8">
+        <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
+          <p className="eyebrow !text-background">✓ {isFr ? "Acte d'authenticité original (1808)" : "Original certificate of authenticity (1808)"}</p>
+          <span className="font-mono text-xs">09/35/00489 — {isFr ? "manuscrit d'origine" : "original manuscript"}</span>
+        </div>
+        <div className="p-6 space-y-4">
+          <p className="text-sm leading-relaxed">
+            {isFr
+              ? "Manuscrit original de l'acte d'authenticité, rédigé et signé en 1808 sur parchemin ancien par le Chef du village ACHOU YARA et l'Expert d'Art NJI BOYA (NGOM), à l'issue de l'enquête ethnographique menée dans la région du Nord-Ouest du Cameroun auprès des Chefferies du peuple Tikar. Ce document fondateur atteste l'origine coutumière de la collection et sert de source primaire à la transcription certifiée ci-dessus."
+              : "Original manuscript of the certificate of authenticity, drafted and signed in 1808 on antique parchment by Village Chief ACHOU YARA and Art Expert NJI BOYA (NGOM), following the ethnographic survey conducted in the North-West Region of Cameroon among the Tikar chiefdoms. This founding document attests to the customary origin of the collection and serves as the primary source for the certified transcription above."}
+          </p>
+          <p className="text-xs text-muted-foreground">
+            {isFr
+              ? "Reconnu et enregistré auprès de l'UNESCO depuis 1991 — UNICOM Cameroon."
+              : "Recognised and registered with UNESCO since 1991 — UNICOM Cameroon."}
+          </p>
+        </div>
+        <div className="border-t border-foreground">
+          <div className="px-4 sm:px-6 py-3 bg-muted">
+            <p className="eyebrow">{isFr ? "Manuscrit original — parchemin d'époque" : "Original manuscript — period parchment"}</p>
+          </div>
+          <div className="bg-muted p-3 sm:p-6 flex justify-center">
+            <img
+              src="/documents/certificat-09-35-00489-original.jpg"
+              alt={isFr ? "Acte d'authenticité original de 1808 — collection MBAW YAKUM" : "Original 1808 certificate of authenticity — MBAW YAKUM collection"}
+              className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </article>
+
+      <article className="border border-foreground mt-8">
+        <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
+          <p className="eyebrow !text-background">✓ {isFr ? "Historique ethnographique — Collection MBAW YAKUM" : "Ethnographic history — MBAW YAKUM collection"}</p>
+          <span className="font-mono text-xs">123-12-02-2016-CM</span>
+        </div>
+        <div className="p-6 space-y-4 text-sm leading-relaxed">
+          <p>
+            {isFr
+              ? "Notice historique n° 123-12-02-2016-CM relative à la collection MBAW YAKUM, composée de 06 piquets et poteaux en bois — Poteaux Tikar, groupe culturel Ouest Cameroun WALBA, chefferie Tikar, langue Shu Meum, datant du début du 20ᵉ siècle (bois et patine, H = 32 cm à 195 cm, L = 30 à 45 cm)."
+              : "Historical notice no. 123-12-02-2016-CM concerning the MBAW YAKUM collection, comprising 06 wooden stakes and posts — Tikar posts, West Cameroon WALBA cultural group, Tikar chiefdom, Shu Meum language, dating from the early 20th century (wood and patina, H = 32 cm to 195 cm, W = 30 to 45 cm)."}
+          </p>
+          <p>
+            {isFr
+              ? "Le reliquaire WAMBA (Byéri ou Bieri) est un chef-d'œuvre de l'art traditionnel du royaume Tikar : un panier cylindrique en écorce contenant les ossements sacrés des ancêtres, surmonté d'une statue en bois sculpté (Eyema Byéri) chargée de protéger les reliques. Les figures Byéri agissaient comme intermédiaires entre les vivants et les morts, consultées lors des grandes décisions du clan."
+              : "The WAMBA reliquary (Byéri or Bieri) is a masterpiece of Tikar traditional art: a cylindrical bark basket holding the sacred bones of the ancestors, surmounted by a carved wooden statue (Eyema Byéri) meant to protect the relics. Byéri figures acted as intermediaries between the living and the dead, consulted for the clan's major decisions."}
+          </p>
+          <p>
+            {isFr
+              ? "Le document est signé et paraphé par le Chef du village Tikar et les notables NJI KOUMJOUO, MBAW YAKUM et BAGOURAIN (empreintes digitales à l'encre rouge), garantissant l'authenticité coutumière de la collection."
+              : "The document is signed and initialled by the Tikar village chief and notables NJI KOUMJOUO, MBAW YAKUM and BAGOURAIN (red-ink fingerprints), guaranteeing the customary authenticity of the collection."}
+          </p>
+          <p className="text-xs text-muted-foreground">
+            {isFr
+              ? "Collection reconnue et enregistrée auprès de l'UNESCO depuis 1991 — UNICOM Cameroon."
+              : "Collection recognised and registered with UNESCO since 1991 — UNICOM Cameroon."}
+          </p>
+        </div>
+        <div className="border-t border-foreground">
+          <div className="px-4 sm:px-6 py-3 bg-muted">
+            <p className="eyebrow">{isFr ? "Notice historique officielle" : "Official historical notice"}</p>
+          </div>
+          <div className="bg-muted p-3 sm:p-6 flex justify-center">
+            <img
+              src="/documents/historique-mbaw-yakum-00489.jpg"
+              alt={isFr ? "Historique de la collection MBAW YAKUM — République du Cameroun" : "MBAW YAKUM collection history — Republic of Cameroon"}
               className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
               loading="lazy"
             />
