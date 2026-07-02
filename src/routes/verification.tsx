@@ -480,12 +480,55 @@ function SpecialCertificatNgambeResult({ lang }: { lang: "fr" | "en" }) {
 
         <div className="border-t border-foreground">
           <div className="px-4 sm:px-6 py-3 bg-muted">
-            <p className="eyebrow">{isFr ? "Document officiel" : "Official document"}</p>
+            <p className="eyebrow">{isFr ? "Document officiel — Transcription certifiée" : "Official document — Certified transcription"}</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {isFr
+                ? "Transcription officielle du certificat d'authenticité, reconnue par l'UNESCO."
+                : "Official transcription of the certificate of authenticity, recognized by UNESCO."}
+            </p>
           </div>
           <div className="bg-muted p-3 sm:p-6 flex justify-center">
             <img
               src={CERTIFICAT_NGAMBE_IMAGE_URL}
               alt={isFr ? "Certificat d'authenticité UNESCO — 09/35/00346" : "UNESCO certificate of authenticity — 09/35/00346"}
+              className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div className="border-t border-foreground">
+          <div className="px-4 sm:px-6 py-3 bg-muted">
+            <p className="eyebrow">{isFr ? "Acte d'authenticité original (1815)" : "Original deed of authenticity (1815)"}</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {isFr
+                ? "Manuscrit original de la République Fédérale du Cameroun établi lors du séjour dans la chefferie de l'Ouest, attestant l'entrée des objets dans la collection. Document reconnu et enregistré auprès de l'UNESCO depuis 1991."
+                : "Original manuscript of the Federal Republic of Cameroon, drawn up during the stay in the Western chiefdom, attesting the inclusion of the objects in the collection. Document recognized and registered with UNESCO since 1991."}
+            </p>
+          </div>
+          <div className="bg-muted p-3 sm:p-6 flex justify-center">
+            <img
+              src={CERTIFICAT_NGAMBE_ORIGINAL_URL}
+              alt={isFr ? "Acte d'authenticité original — Chefferie de l'Ouest" : "Original deed of authenticity — Western chiefdom"}
+              className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div className="border-t border-foreground">
+          <div className="px-4 sm:px-6 py-3 bg-muted">
+            <p className="eyebrow">{isFr ? "Historique ethnographique — Collection MBAW YAKUM" : "Ethnographic history — MBAW YAKUM collection"}</p>
+            <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+              {isFr
+                ? "Document historique n° 123-12-02-2016-CM détaillant la collection MBAW YAKUM : six piquets et poteaux en bois patiné (Poteaux NGAMBE TIKAR, groupe culturel Ouest Cameroun, langue SHU MEUM, début du XXᵉ siècle, H. 175–195 cm, L. 40 cm). Ces piliers sculptés soutiennent le toit de la YAKUM, case à palabres sacrée où les hommes du village se rassemblent pour régler les conflits. Le nombre 6 symbolise les 6 lignées ancestrales dans la cosmogonie Yakum. Notice reconnue par l'UNESCO au titre du patrimoine culturel."
+                : "Historical document No. 123-12-02-2016-CM detailing the MBAW YAKUM collection: six wooden posts and pillars with patina (NGAMBE TIKAR poles, Western Cameroon cultural group, SHU MEUM language, early 20th century, H. 175–195 cm, W. 40 cm). These carved pillars support the roof of the YAKUM, the sacred palaver house where the village elders gather to settle disputes. The number 6 symbolizes the 6 ancestral lineages in Yakum cosmogony. Notice recognized by UNESCO as cultural heritage."}
+            </p>
+          </div>
+          <div className="bg-muted p-3 sm:p-6 flex justify-center">
+            <img
+              src={HISTORIQUE_NGAMBE_URL}
+              alt={isFr ? "Historique de la collection MBAW YAKUM — Poteaux Ngambe Tikar" : "History of the MBAW YAKUM collection — Ngambe Tikar poles"}
               className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
               loading="lazy"
             />
