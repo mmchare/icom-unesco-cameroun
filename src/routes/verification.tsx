@@ -10,11 +10,13 @@ const CERTIFICAT_NGAMBE_IMAGE_URL = "/documents/certificat-09-35-00346.jpg";
 const CERTIFICAT_NGAMBE_ORIGINAL_URL = "/documents/certificat-09-35-00346-original.jpg";
 const HISTORIQUE_NGAMBE_URL = "/documents/historique-ngambe-tikar.jpg";
 const CERTIFICAT_YAMBOYA_URL = "/documents/certificat-02-19-00755.jpg";
+const CERTIFICAT_MANFUT_URL = "/documents/certificat-05-12-00421.jpg";
 
 const SPECIAL_CONTRACT_REF = "42345";
 const SPECIAL_CERTIFICAT_REF = "093500489";
 const SPECIAL_CERTIFICAT_NGAMBE_REF = "093500346";
 const SPECIAL_CERTIFICAT_YAMBOYA_REF = "021900755";
+const SPECIAL_CERTIFICAT_MANFUT_REF = "051200421";
 
 export const Route = createFileRoute("/verification")({
   head: () => ({
@@ -35,7 +37,7 @@ function Page() {
   const { t, lang } = useI18n();
   const verify = useServerFn(verifyDocument);
   const [reference, setReference] = useState("");
-  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya">(null);
+  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut">(null);
   const mut = useMutation<VerificationResult, Error, string>({
     mutationFn: (ref) => verify({ data: { reference: ref } }),
   });
@@ -63,6 +65,11 @@ function Page() {
     if (digits === SPECIAL_CERTIFICAT_YAMBOYA_REF) {
       mut.reset();
       setSpecialMatch("certificat_yamboya");
+      return;
+    }
+    if (digits === SPECIAL_CERTIFICAT_MANFUT_REF) {
+      mut.reset();
+      setSpecialMatch("certificat_manfut");
       return;
     }
     setSpecialMatch(null);
@@ -100,6 +107,7 @@ function Page() {
       {specialMatch === "certificat" && <SpecialCertificatResult lang={lang} />}
       {specialMatch === "certificat_ngambe" && <SpecialCertificatNgambeResult lang={lang} />}
       {specialMatch === "certificat_yamboya" && <SpecialCertificatYamboyaResult lang={lang} />}
+      {specialMatch === "certificat_manfut" && <SpecialCertificatManfutResult lang={lang} />}
 
       {mut.data && (
         <div className="mt-12">
@@ -716,6 +724,109 @@ function SpecialCertificatNgambeResult({ lang }: { lang: "fr" | "en" }) {
             <img
               src={HISTORIQUE_NGAMBE_URL}
               alt={isFr ? "Historique de la collection MBAW YAKUM — Poteaux Ngambe Tikar" : "History of the MBAW YAKUM collection — Ngambe Tikar poles"}
+              className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </article>
+    </div>
+  );
+}
+
+function SpecialCertificatManfutResult({ lang }: { lang: "fr" | "en" }) {
+  const isFr = lang === "fr";
+  return (
+    <div className="mt-12">
+      <article className="border border-foreground">
+        <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
+          <p className="eyebrow !text-background">✓ {isFr ? "Certificat authentifié" : "Certificate authenticated"}</p>
+          <span className="font-mono text-xs">05/12/00421/C-AUTH</span>
+        </div>
+
+        <div className="p-6 space-y-6">
+          <div>
+            <p className="eyebrow">{isFr ? "Type de document" : "Document type"}</p>
+            <p className="mt-1 text-base">
+              {isFr
+                ? "Certificat d'authenticité — Collection de pierres tombales du Village Manfut"
+                : "Certificate of authenticity — Manfut Village tombstones collection"}
+            </p>
+          </div>
+
+          <div>
+            <p className="eyebrow">{isFr ? "Numéro d'enregistrement UNESCO" : "UNESCO registration number"}</p>
+            <p className="mt-1 text-base font-mono">05/12/00421/C-AUTH</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {isFr
+                ? "Enregistré auprès de l'UNESCO depuis 1991 — UNICOM Cameroon"
+                : "Registered with UNESCO since 1991 — UNICOM Cameroon"}
+            </p>
+          </div>
+
+          <div>
+            <p className="eyebrow">{isFr ? "Origine" : "Origin"}</p>
+            <p className="mt-1 text-base">
+              {isFr
+                ? "Village Manfut — Autorités coutumières, Cameroun"
+                : "Manfut Village — Customary authorities, Cameroon"}
+            </p>
+          </div>
+
+          <div>
+            <p className="eyebrow">{isFr ? "Date d'établissement" : "Date of issue"}</p>
+            <p className="mt-1 text-base">
+              {isFr ? "14 brumaire An XIII (5 novembre 1805)" : "14 Brumaire Year XIII (5 November 1805)"}
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6 pt-4 border-t border-border">
+            <div>
+              <p className="eyebrow text-accent">{isFr ? "Chef du village" : "Village chief"}</p>
+              <p className="mt-2 font-medium">MARIOUM Inoussa</p>
+              <p className="text-sm text-muted-foreground mt-1">
+                {isFr ? "Autorité coutumière — Village Manfut" : "Customary authority — Manfut Village"}
+              </p>
+            </div>
+            <div>
+              <p className="eyebrow text-accent">{isFr ? "Expert certificateur" : "Certifying expert"}</p>
+              <p className="mt-2 font-medium">MOUNGABE FEDERIC</p>
+              <p className="text-sm text-muted-foreground mt-1">
+                {isFr ? "Historien et expert en art africain" : "Historian and expert in African art"}
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">{isFr ? "Collection certifiée" : "Certified collection"}</p>
+            <ul className="mt-2 text-sm leading-relaxed list-disc pl-5">
+              <li>{isFr ? "Huit (08) pierres tombales sculptées à la main" : "Eight (08) hand-carved tombstones"}</li>
+            </ul>
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">{isFr ? "Description" : "Description"}</p>
+            <p className="mt-2 text-sm leading-relaxed">
+              {isFr
+                ? "Établi le 14 brumaire An XIII (5 novembre 1805) à la suite d'une enquête approfondie menée à la demande des autorités coutumières du Village Manfut, ce certificat atteste de l'authenticité d'une collection de huit (08) pierres tombales. Taillées à la main dans des matériaux locaux, ces pierres portent les signes et symboles traditionnels propres aux ancêtres du peuple du Village Manfut. Elles témoignent des pratiques funéraires, du respect des défunts et de la mémoire collective transmise de génération en génération. Ces objets constituent un patrimoine culturel matériel et spirituel de grande valeur historique, identitaire et sociale pour le peuple du Village Manfut. Signé par le Chef du village MARIOUM Inoussa et contresigné par l'expert MOUNGABE FEDERIC, le document porte le tampon officiel UNESCO — UNICOM Cameroon et est enregistré auprès de l'UNESCO depuis 1991 sous la référence 05/12/00421/C-AUTH."
+                : "Issued on 14 Brumaire Year XIII (5 November 1805) following an in-depth survey conducted at the request of the customary authorities of Manfut Village, this certificate attests to the authenticity of a collection of eight (08) tombstones. Hand-carved from local materials, these stones bear the traditional signs and symbols specific to the ancestors of the Manfut Village people. They bear witness to funerary practices, respect for the deceased, and the collective memory passed down from generation to generation. These objects constitute a material and spiritual cultural heritage of great historical, identity, and social value for the people of Manfut Village. Signed by Village Chief MARIOUM Inoussa and countersigned by expert MOUNGABE FEDERIC, the document bears the official UNESCO — UNICOM Cameroon seal and has been registered with UNESCO since 1991 under reference 05/12/00421/C-AUTH."}
+            </p>
+          </div>
+        </div>
+
+        <div className="border-t border-foreground">
+          <div className="px-4 sm:px-6 py-3 bg-muted">
+            <p className="eyebrow">{isFr ? "Document officiel" : "Official document"}</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {isFr
+                ? "Certificat d'authenticité original reconnu et enregistré auprès de l'UNESCO depuis 1991."
+                : "Original certificate of authenticity recognised and registered with UNESCO since 1991."}
+            </p>
+          </div>
+          <div className="bg-muted p-3 sm:p-6 flex justify-center">
+            <img
+              src={CERTIFICAT_MANFUT_URL}
+              alt={isFr ? "Certificat d'authenticité UNESCO — 05/12/00421 — Village Manfut" : "UNESCO certificate of authenticity — 05/12/00421 — Manfut Village"}
               className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
               loading="lazy"
             />
