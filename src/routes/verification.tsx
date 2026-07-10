@@ -11,7 +11,10 @@ const CERTIFICAT_NGAMBE_ORIGINAL_URL = "/documents/certificat-09-35-00346-origin
 const HISTORIQUE_NGAMBE_URL = "/documents/historique-ngambe-tikar.jpg";
 const CERTIFICAT_YAMBOYA_URL = "/documents/certificat-02-19-00755.jpg";
 const CERTIFICAT_MANFUT_URL = "/documents/certificat-05-12-00421.jpg";
+const CERTIFICAT_NGAMBUR_URL = "/documents/certificat-04-13-00329.jpg";
 
+
+const SPECIAL_CERTIFICAT_NGAMBUR_REF = "041300329";
 const SPECIAL_CONTRACT_REF = "42345";
 const SPECIAL_CERTIFICAT_REF = "093500489";
 const SPECIAL_CERTIFICAT_NGAMBE_REF = "093500346";
@@ -37,7 +40,7 @@ function Page() {
   const { t, lang } = useI18n();
   const verify = useServerFn(verifyDocument);
   const [reference, setReference] = useState("");
-  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut">(null);
+  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_manfut">(null);
   const mut = useMutation<VerificationResult, Error, string>({
     mutationFn: (ref) => verify({ data: { reference: ref } }),
   });
@@ -70,6 +73,11 @@ function Page() {
     if (digits === SPECIAL_CERTIFICAT_MANFUT_REF) {
       mut.reset();
       setSpecialMatch("certificat_manfut");
+      return;
+    }
+    if (digits === SPECIAL_CERTIFICAT_NGAMBUR_REF) {
+      mut.reset();
+      setSpecialMatch("certificat_ngambur");
       return;
     }
     setSpecialMatch(null);
@@ -108,6 +116,7 @@ function Page() {
       {specialMatch === "certificat_ngambe" && <SpecialCertificatNgambeResult lang={lang} />}
       {specialMatch === "certificat_yamboya" && <SpecialCertificatYamboyaResult lang={lang} />}
       {specialMatch === "certificat_manfut" && <SpecialCertificatManfutResult lang={lang} />}
+      {specialMatch === "certificat_ngambur" && <SpecialCertificatNgamburResult lang={lang} />}
 
       {mut.data && (
         <div className="mt-12">
@@ -306,6 +315,160 @@ function SpecialContractResult({ lang }: { lang: "fr" | "en" }) {
               loading="lazy"
             />
           </div>
+        </div>
+      </article>
+    </div>
+  );
+}
+
+function SpecialCertificatNgamburResult({
+  lang,
+}: {
+  lang: "fr" | "en";
+}) {
+  const isFr = lang === "fr";
+
+  return (
+    <div className="mt-12">
+      <article className="border border-foreground">
+        <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
+          <p className="eyebrow !text-background">
+            ✓ {isFr ? "Certificat authentifié" : "Certificate authenticated"}
+          </p>
+
+          <span className="font-mono text-xs">
+            04/13/00329/C-AUTH
+          </span>
+        </div>
+
+        <div className="p-6 space-y-6">
+
+          <div>
+            <p className="eyebrow">
+              {isFr ? "Type de document" : "Document type"}
+            </p>
+
+            <p className="mt-1">
+              {isFr
+                ? "Certificat d'authenticité — Collection de pierres tombales du Village Ngambur"
+                : "Certificate of authenticity — Ngambur Village tombstones collection"}
+            </p>
+          </div>
+
+          <div>
+            <p className="eyebrow">
+              {isFr
+                ? "Numéro d'enregistrement UNESCO"
+                : "UNESCO registration number"}
+            </p>
+
+            <p className="font-mono mt-1">
+              04/13/00329/C-AUTH
+            </p>
+
+            <p className="text-xs text-muted-foreground mt-1">
+              {isFr
+                ? "Enregistré auprès de l'UNESCO depuis 1991 — UNICOM Cameroon"
+                : "Registered with UNESCO since 1991 — UNICOM Cameroon"}
+            </p>
+          </div>
+
+          <div>
+            <p className="eyebrow">
+              {isFr ? "Origine" : "Origin"}
+            </p>
+
+            <p className="mt-1">
+              {isFr
+                ? "Village Ngambur — Autorités coutumières du Cameroun"
+                : "Ngambur Village — Customary authorities of Cameroon"}
+            </p>
+          </div>
+
+          <div>
+            <p className="eyebrow">
+              {isFr ? "Date d'établissement" : "Date of issue"}
+            </p>
+
+            <p className="mt-1">
+              {isFr
+                ? "13 avril 1802"
+                : "13 April 1802"}
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6 pt-4 border-t border-border">
+
+            <div>
+              <p className="eyebrow text-accent">
+                {isFr ? "Chef du village" : "Village chief"}
+              </p>
+
+              <p className="mt-2 font-medium">
+                NGANJU MOISE
+              </p>
+
+              <p className="text-sm text-muted-foreground">
+                {isFr
+                  ? "Autorité coutumière — Village Ngambur"
+                  : "Customary authority — Ngambur Village"}
+              </p>
+            </div>
+
+            <div>
+              <p className="eyebrow text-accent">
+                {isFr ? "Expert certificateur" : "Certifying expert"}
+              </p>
+
+              <p className="mt-2 font-medium">
+                NTANJI LOIC
+              </p>
+
+              <p className="text-sm text-muted-foreground">
+                {isFr
+                  ? "Historien et expert en art africain"
+                  : "Historian and African art expert"}
+              </p>
+            </div>
+
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">
+              {isFr
+                ? "Collection certifiée"
+                : "Certified collection"}
+            </p>
+
+            <ul className="mt-2 list-disc pl-5 text-sm">
+              <li>
+                {isFr
+                  ? "Six (06) pierres tombales traditionnelles"
+                  : "Six (06) traditional tombstones"}
+              </li>
+            </ul>
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">
+              {isFr ? "Description" : "Description"}
+            </p>
+
+            <p className="mt-2 text-sm leading-relaxed">
+              {isFr
+                ? "Établi le 13 avril 1802, ce certificat atteste de l'authenticité d'une collection de six (06) pierres tombales traditionnelles provenant du Village Ngambur. Conservées comme témoins des pratiques funéraires anciennes de la communauté, ces pièces présentent un intérêt historique, culturel et patrimonial majeur. Leur étude a permis de documenter les traditions locales ainsi que les savoir-faire associés à leur réalisation. Cette collection est enregistrée auprès de l'UNESCO depuis 1991 sous la référence 04/13/00329/C-AUTH. Le présent document constitue l'attestation officielle de cette authentification et de son inscription dans les archives patrimoniales."
+                : "Issued on 13 April 1802, this certificate attests to the authenticity of a collection of six (06) traditional tombstones originating from Ngambur Village. Preserved as witnesses to the community's ancestral funerary traditions, these objects possess significant historical and cultural value. The collection has been registered with UNESCO since 1991 under reference 04/13/00329/C-AUTH."}
+            </p>
+          </div>
+
+          <div className="pt-6 border-t border-border">
+            <img
+              src={CERTIFICAT_NGAMBUR_URL}
+              alt="Certificat Village Ngambur"
+              className="w-full rounded border"
+            />
+          </div>
+
         </div>
       </article>
     </div>
