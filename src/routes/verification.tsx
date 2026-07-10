@@ -463,7 +463,7 @@ function SpecialCertificatNgamburResult({
 
           <div className="pt-6 border-t border-border">
             <img
-              src={CERTIFICAT_NGAMBUR_URL}
+              src={CERTIFICAT_MANFUT_URL}
               alt="Certificat Village Ngambur"
               className="w-full rounded border"
             />
