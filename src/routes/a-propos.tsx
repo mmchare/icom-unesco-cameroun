@@ -36,7 +36,7 @@ const leadership: Member = {
   role: "Président — ICOM Cameroun",
   bio:
     "Président du comité national d'ICOM Cameroun, directeur et conservateur du Musée La Blackitude à Yaoundé, et président de Blue Shield Cameroun. Expert reconnu dans les domaines du patrimoine, de la muséologie et de l'art contemporain, il cumule plus de 23 ans d'expérience au service de la valorisation des collections camerounaises et africaines, et représente l'ICOM dans plusieurs instances internationales (CIMAM, réseau régional Afrique).",
-  email: "christian.nana.tchuisseu@icom-unesco-cameroun.org",
+  email: "nanatchuisseu@icomunescocameroun.com",
   photo:
     "https://static.wixstatic.com/media/76db71_cd3487013a4246f0aa50c2bb73626c6e~mv2.png/v1/fill/w_420,h_409,al_c,lg_1,q_85,enc_avif,quality_auto/Christian-300x300.png",
 };
@@ -46,7 +46,7 @@ const team: Member[] = [
     name: "Hilaire Mputu",
     role: "Directeur régional UNESCO — Afrique centrale",
     bio: "Représentant de l'UNESCO pour l'Afrique centrale, basé au Cameroun.",
-    email: "hilaire.mputu@icom-unesco-cameroun.org",
+    email: "hilairemputu@icomunescocameroun.com",
     photo:
       "https://static.wixstatic.com/media/76db71_617a593b98fa4e1a9de01ded866d3e59~mv2.jpg/v1/fill/w_361,h_351,al_c,lg_1,q_80,enc_avif,quality_auto/1747935523929%20(1)_edited.jpg",
   },
@@ -54,7 +54,7 @@ const team: Member[] = [
     name: "Appolinaire Kaji",
     role: "Secrétaire aux adhésions — Conservateur principal, Musée La Blackitude",
     bio: "Secrétariat des membres et conservation principale au Musée La Blackitude, Avenue Hamadou Ahidjo, Yaoundé.",
-    email: "appolinairekaji@icom-unesco-cameroun.org",
+    email: "appolinairekaji@icomunescocameroun.com",
     photo:
       "https://static.wixstatic.com/media/76db71_5c45e5f164cc40d194487290649d8e13~mv2.jpg/v1/fill/w_443,h_431,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/apolinaire.jpg",
   },
@@ -62,7 +62,7 @@ const team: Member[] = [
     name: "Maître Tchamo Pierre",
     role: "Conseil juridique — Droit des affaires",
     bio: "Avocat-conseil pour les contrats internationaux, le droit des sociétés, le contentieux et la régularisation documentaire des collections patrimoniales.",
-    email: "maitre-tchamo@icom-unesco-cameroun.org",
+    email: "maitretchamo@icomunescocameroun.com",
     photo:
       "https://static.wixstatic.com/media/76db71_4a81717f9d494f96852408dc9f667f7d~mv2.jpg/v1/fill/w_281,h_274,al_c,lg_1,q_80,enc_avif,quality_auto/avocat_edited.jpg",
   },
@@ -70,7 +70,7 @@ const team: Member[] = [
     name: "Achaleke Taku Charles",
     role: "Responsable inscription & documentation — Conseiller technique",
     bio: "Pilote l'inscription des biens culturels et la documentation patrimoniale. Rue 1794, Bastos — Yaoundé.",
-    email: "achaleketc@icom-unesco-cameroun.org",
+    email: "achaleketc@icomunescocameroun.com",
     photo:
       "https://static.wixstatic.com/media/76db71_78d28bfde28143669250effd924c9609~mv2.jpg/v1/fill/w_262,h_255,al_c,lg_1,q_80,enc_avif,quality_auto/achaleck.jpg",
   },
@@ -78,7 +78,7 @@ const team: Member[] = [
     name: "Minko George",
     role: "Trésorier",
     bio: "Gestion financière du comité national. BP 799 Yaoundé.",
-    email: "minko@icom-unesco-cameroun.org",
+    email: "minko@icomunescocameroun.com",
     photo:
       "https://static.wixstatic.com/media/76db71_7cf079f569ef41fdbd75278cdf16b8ed~mv2.jpg/v1/fill/w_272,h_264,al_c,lg_1,q_80,enc_avif,quality_auto/tresort%20essomba.jpg",
   },
@@ -93,7 +93,7 @@ const team: Member[] = [
     name: "Audrey Azoulay",
     role: "Directrice générale de l'UNESCO",
     bio: "Partenaire institutionnel — Directrice générale de l'UNESCO.",
-    email: "audrey-azoulay@icom-unesco-cameroun.org",
+    email: "audreyazoulay@icomunescocameroun.com",
     photo:
       "https://static.wixstatic.com/media/76db71_51b0cbbb541e4ccd8c39dfd3a865f6e5~mv2.jpg/v1/fill/w_443,h_431,al_c,lg_1,q_80,enc_avif,quality_auto/TW_AAzoulay_Reelection_edited.jpg",
   },
