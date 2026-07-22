@@ -20,6 +20,18 @@ const SPECIAL_CERTIFICAT_REF = "093500489";
 const SPECIAL_CERTIFICAT_NGAMBE_REF = "093500346";
 const SPECIAL_CERTIFICAT_YAMBOYA_REF = "021900755";
 const SPECIAL_CERTIFICAT_MANFUT_REF = "051200421";
+const SPECIAL_TITRE_LUYCX_REF = "98722024";
+
+const LUYCX_ASSETS = {
+  finpar: "/documents/luycx-9872/finpar-titre-propriete.jpg",
+  ordonnance: "/documents/luycx-9872/ordonnance-plus-values.jpg",
+  dgi: "/documents/luycx-9872/dgi-pieces-a-fournir.jpg",
+  unedoc: "/documents/luycx-9872/unedoc-unesco.jpg",
+  carteCollectionneur: "/documents/luycx-9872/carte-collectionneur-unesco.jpg",
+  carteIcom: "/documents/luycx-9872/carte-membre-icom.jpg",
+  carteIcomModele: "/documents/luycx-9872/carte-membre-icom-modele.jpg",
+  carteMnc: "/documents/luycx-9872/carte-icom-mnc.jpg",
+};
 
 export const Route = createFileRoute("/verification")({
   head: () => ({
