@@ -52,7 +52,7 @@ function Page() {
   const { t, lang } = useI18n();
   const verify = useServerFn(verifyDocument);
   const [reference, setReference] = useState("");
-  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_ngambur">(null);
+  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_ngambur" | "titre_luycx">(null);
   const mut = useMutation<VerificationResult, Error, string>({
     mutationFn: (ref) => verify({ data: { reference: ref } }),
   });
@@ -92,6 +92,11 @@ function Page() {
       setSpecialMatch("certificat_ngambur");
       return;
     }
+    if (digits === SPECIAL_TITRE_LUYCX_REF) {
+      mut.reset();
+      setSpecialMatch("titre_luycx");
+      return;
+    }
     setSpecialMatch(null);
     mut.mutate(raw);
   };
@@ -129,6 +134,7 @@ function Page() {
       {specialMatch === "certificat_yamboya" && <SpecialCertificatYamboyaResult lang={lang} />}
       {specialMatch === "certificat_manfut" && <SpecialCertificatManfutResult lang={lang} />}
       {specialMatch === "certificat_ngambur" && <SpecialCertificatNgamburResult lang={lang} />}
+      {specialMatch === "titre_luycx" && <SpecialTitreLuycxResult lang={lang} />}
 
       {mut.data && (
         <div className="mt-12">
