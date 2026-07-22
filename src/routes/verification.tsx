@@ -20,6 +20,18 @@ const SPECIAL_CERTIFICAT_REF = "093500489";
 const SPECIAL_CERTIFICAT_NGAMBE_REF = "093500346";
 const SPECIAL_CERTIFICAT_YAMBOYA_REF = "021900755";
 const SPECIAL_CERTIFICAT_MANFUT_REF = "051200421";
+const SPECIAL_TITRE_LUYCX_REF = "98722024";
+
+const LUYCX_ASSETS = {
+  finpar: "/documents/luycx-9872/finpar-titre-propriete.jpg",
+  ordonnance: "/documents/luycx-9872/ordonnance-plus-values.jpg",
+  dgi: "/documents/luycx-9872/dgi-pieces-a-fournir.jpg",
+  unedoc: "/documents/luycx-9872/unedoc-unesco.jpg",
+  carteCollectionneur: "/documents/luycx-9872/carte-collectionneur-unesco.jpg",
+  carteIcom: "/documents/luycx-9872/carte-membre-icom.jpg",
+  carteIcomModele: "/documents/luycx-9872/carte-membre-icom-modele.jpg",
+  carteMnc: "/documents/luycx-9872/carte-icom-mnc.jpg",
+};
 
 export const Route = createFileRoute("/verification")({
   head: () => ({
@@ -40,7 +52,7 @@ function Page() {
   const { t, lang } = useI18n();
   const verify = useServerFn(verifyDocument);
   const [reference, setReference] = useState("");
-  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_ngambur">(null);
+  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_ngambur" | "titre_luycx">(null);
   const mut = useMutation<VerificationResult, Error, string>({
     mutationFn: (ref) => verify({ data: { reference: ref } }),
   });
@@ -80,6 +92,11 @@ function Page() {
       setSpecialMatch("certificat_ngambur");
       return;
     }
+    if (digits === SPECIAL_TITRE_LUYCX_REF) {
+      mut.reset();
+      setSpecialMatch("titre_luycx");
+      return;
+    }
     setSpecialMatch(null);
     mut.mutate(raw);
   };
@@ -117,6 +134,7 @@ function Page() {
       {specialMatch === "certificat_yamboya" && <SpecialCertificatYamboyaResult lang={lang} />}
       {specialMatch === "certificat_manfut" && <SpecialCertificatManfutResult lang={lang} />}
       {specialMatch === "certificat_ngambur" && <SpecialCertificatNgamburResult lang={lang} />}
+      {specialMatch === "titre_luycx" && <SpecialTitreLuycxResult lang={lang} />}
 
       {mut.data && (
         <div className="mt-12">
@@ -996,6 +1014,234 @@ function SpecialCertificatManfutResult({ lang }: { lang: "fr" | "en" }) {
           </div>
         </div>
       </article>
+    </div>
+  );
+}
+
+function SpecialTitreLuycxResult({ lang }: { lang: "fr" | "en" }) {
+  const isFr = lang === "fr";
+  const DocBlock = ({
+    title,
+    src,
+    alt,
+    desc,
+    ref,
+  }: { title: string; src: string; alt: string; desc: string; ref?: string }) => (
+    <article className="border border-foreground mt-8">
+      <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
+        <p className="eyebrow !text-background">✓ {title}</p>
+        {ref && <span className="font-mono text-xs">{ref}</span>}
+      </div>
+      <div className="p-6">
+        <p className="text-sm leading-relaxed">{desc}</p>
+        <p className="mt-3 text-xs text-muted-foreground italic">
+          {isFr
+            ? "Pièce reconnue et enregistrée auprès de l'UNESCO — UNICOM Cameroon."
+            : "Item recognised and registered with UNESCO — UNICOM Cameroon."}
+        </p>
+      </div>
+      <div className="border-t border-foreground bg-muted p-3 sm:p-6 flex justify-center">
+        <img
+          src={src}
+          alt={alt}
+          className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
+          loading="lazy"
+        />
+      </div>
+    </article>
+  );
+
+  return (
+    <div className="mt-12">
+      {/* Main title block */}
+      <article className="border border-foreground">
+        <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
+          <p className="eyebrow !text-background">
+            ✓ {isFr ? "Titre de Propriété authentifié" : "Title deed authenticated"}
+          </p>
+          <span className="font-mono text-xs">N° 9872 / 2024</span>
+        </div>
+
+        <div className="p-6 space-y-6">
+          <div>
+            <p className="eyebrow">{isFr ? "Type de dossier" : "Case type"}</p>
+            <p className="mt-1 text-base">
+              {isFr
+                ? "Titre de Propriété — Collection de 21 pièces d'objets d'art ancestraux"
+                : "Title deed — Collection of 21 ancestral art pieces"}
+            </p>
+          </div>
+
+          <div>
+            <p className="eyebrow">{isFr ? "Références officielles" : "Official references"}</p>
+            <ul className="mt-1 text-sm font-mono space-y-1">
+              <li>FINPAR — {isFr ? "Titre de Propriété" : "Title deed"} N° 9872</li>
+              <li>{isFr ? "Dossier" : "File"}: EXT/AE/AC/ALC/CEI/24</li>
+              <li>{isFr ? "Série d'enregistrement" : "Registration series"}: N° 22/CVJ/CMR/220803/DICI</li>
+              <li>{isFr ? "Réf. archivage" : "Archive ref."}: SERIE 2011255545521111CMR255458854/JT-L88/IAPOJ/2024</li>
+            </ul>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {isFr
+                ? "Décret gouvernemental du 18 avril 1994 — Loi n° 08, Article 18 (Qualification Documentaire et Droits Internationaux)."
+                : "Government decree of 18 April 1994 — Law No. 08, Article 18 (Documentary Qualification and International Rights)."}
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6 pt-4 border-t border-border">
+            <div>
+              <p className="eyebrow text-accent">{isFr ? "Titulaire (Acquéreur)" : "Holder (Buyer)"}</p>
+              <p className="mt-2 font-medium">M. LUYCX PAUL HECTOR J.</p>
+              <p className="text-sm text-muted-foreground mt-1">
+                {isFr ? "Nationalité belge" : "Belgian national"}
+              </p>
+              <p className="text-sm mt-2 leading-relaxed">
+                Amerikalaan 20, 2440 Geel<br />
+                Antwerpen — {isFr ? "Belgique" : "Belgium"}
+              </p>
+              <p className="text-xs mt-2 font-mono text-muted-foreground">UNEDOC-34579567</p>
+            </div>
+            <div>
+              <p className="eyebrow text-accent">{isFr ? "Cédant (Vendeur)" : "Grantor (Seller)"}</p>
+              <p className="mt-2 font-medium">Sa Majesté NJI MOLUH DAIROU</p>
+              <p className="text-sm text-muted-foreground mt-1">
+                {isFr
+                  ? "Chef du Groupement BITAMG — Région de l'Ouest, Cameroun"
+                  : "Chief of the BITAMG Grouping — West Region, Cameroon"}
+              </p>
+              <p className="text-sm mt-2 leading-relaxed">
+                {isFr
+                  ? "Autorité coutumière habilitée à céder les objets ancestraux du groupement."
+                  : "Customary authority empowered to convey ancestral objects of the grouping."}
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">{isFr ? "Collection cédée — 21 pièces antiques" : "Collection conveyed — 21 antique pieces"}</p>
+            <ul className="mt-2 text-sm leading-relaxed list-disc pl-5 grid sm:grid-cols-2 gap-x-6">
+              <li>{isFr ? "05 statues de figure ancestrale" : "05 ancestral figure statues"}</li>
+              <li>{isFr ? "03 statues de figure ancestrale (série B)" : "03 ancestral figure statues (series B)"}</li>
+              <li>{isFr ? "05 statues en bois ancien" : "05 ancient wooden statues"}</li>
+              <li>{isFr ? "02 statues de NJI MOLUH (symbole d'intronisation)" : "02 NJI MOLUH statues (enthronement symbol)"}</li>
+              <li>{isFr ? "04 vases — symbole d'intronisation" : "04 vases — enthronement symbol"}</li>
+              <li>{isFr ? "01 crâne en terre cuite" : "01 terracotta skull"}</li>
+              <li>{isFr ? "01 document sur peau d'animal sauvage ancien" : "01 document on antique wild-animal hide"}</li>
+            </ul>
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">{isFr ? "Valorisation & fiscalité" : "Valuation & taxation"}</p>
+            <p className="mt-2 text-sm leading-relaxed">
+              {isFr
+                ? "Montant global de la cession : 1 200 000 000 FCFA (Un milliard deux cent millions). Taxation d'État sur les revenus (Ordonnance de plus-values, MINCULT — DGI, 08/10/2024) : 19,07 % soit 228 840 000 FCFA — répartis entre le Vendeur (10,05 % = 120 600 000 FCFA) et l'Acheteur (9,02 % = 108 240 000 FCFA)."
+                : "Total transfer value: 1,200,000,000 FCFA (One billion two hundred million). State income tax (Capital-gains order, MINCULT — DGI, 08/10/2024): 19.07% i.e. 228,840,000 FCFA — split between the Seller (10.05% = 120,600,000 FCFA) and the Buyer (9.02% = 108,240,000 FCFA)."}
+            </p>
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">{isFr ? "Description générale" : "General description"}</p>
+            <p className="mt-2 text-sm leading-relaxed">
+              {isFr
+                ? "Le présent Titre de Propriété — établi par la Fondation Internationale de Numérisation par Archivage et Rectification (FINPAR), Centre de Vérification Juridique de Yaoundé, sous la signature de M. ONGONO Séraphin — atteste de la cession légale et coutumière d'une collection de 21 objets d'art ancestraux au bénéfice de M. LUYCX PAUL HECTOR J. Le dossier consolide l'ensemble des pièces exigées par la réglementation camerounaise (Certificat d'Origine, Certificat d'Exportation, Déclaration des Eaux et Forêts, Approbation préfectorale, Rapport d'expertise générale, Autorisations de sortie, Circulaire phytosanitaire, Procès-verbal, Certificat de vente traditionnel, Carte ICOM, Carte de Collectionneur, Attestation UNESCO) ainsi que l'Ordonnance de plus-values du Ministère des Arts et de la Culture. L'ensemble est reconnu et archivé auprès de l'UNESCO — UNICOM Cameroon."
+                : "This title deed — issued by the International Foundation for Digitisation by Archiving and Rectification (FINPAR), Yaoundé Legal Verification Centre, under the signature of Mr. ONGONO Séraphin — certifies the lawful and customary conveyance of a collection of 21 ancestral art objects to Mr. LUYCX PAUL HECTOR J. The file consolidates every document required by Cameroonian regulations (Certificate of Origin, Export Certificate, Water & Forestry declaration, Prefectural approval, Expert report, Exit authorisations, Phytosanitary circular, Minutes, Traditional sale certificate, ICOM card, Collector card, UNESCO attestation) together with the capital-gains order of the Ministry of Arts and Culture. The whole is recognised and archived with UNESCO — UNICOM Cameroon."}
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <DocBlock
+        title={isFr ? "Titre de Propriété — FINPAR (Archivage international)" : "Title deed — FINPAR (International archiving)"}
+        ref="N° 9872 · EXT/AE/AC/ALC/CEI/24"
+        src={LUYCX_ASSETS.finpar}
+        alt={isFr ? "Titre de Propriété FINPAR n°9872 — LUYCX PAUL HECTOR J" : "FINPAR title deed n°9872 — LUYCX PAUL HECTOR J"}
+        desc={
+          isFr
+            ? "Attestation officielle d'archivage international délivrée par la Fondation Internationale de Numérisation par Archivage et Rectification (FINPAR), République du Cameroun. Le document, signé par M. ONGONO Séraphin (Directeur du Centre de Vérification Juridique de Yaoundé) et revêtu du tampon FINPAR, confirme l'inscription de la collection de 21 objets antiques sous la série n° 22/CVJ/CMR/220803/DICI — décret gouvernemental du 18 avril 1994, Loi n° 08, Article 18."
+            : "Official international archiving certificate issued by the International Foundation for Digitisation by Archiving and Rectification (FINPAR), Republic of Cameroon. Signed by Mr. ONGONO Séraphin (Director, Yaoundé Legal Verification Centre) and bearing the FINPAR seal, it confirms the inscription of the 21-piece collection under series 22/CVJ/CMR/220803/DICI — government decree of 18 April 1994, Law No. 08, Article 18."
+        }
+      />
+
+      <DocBlock
+        title={isFr ? "Ordonnance de plus-values — MINCULT / DGI" : "Capital-gains order — MINCULT / DGI"}
+        ref="N° 20125/MINCULT/26/22 — 08/10/2024"
+        src={LUYCX_ASSETS.ordonnance}
+        alt={isFr ? "Ordonnance de plus-values — Ministère des Arts et de la Culture" : "Capital-gains order — Ministry of Arts and Culture"}
+        desc={
+          isFr
+            ? "Ordonnance fiscale émise par le Ministère des Arts et de la Culture du Cameroun (Bureau des Affaires Fiscales — Direction Générale des Impôts) constatant la valeur de cession de 1 200 000 000 FCFA et fixant la taxation forfaitaire de 19,07 % (Vendeur 10,05 % — Acheteur 9,02 %), conformément à l'arrêté n° 00000001/MINFI/DGI du 3 janvier 2022. Fait à Yaoundé, le 08/10/2024."
+            : "Tax order issued by Cameroon's Ministry of Arts and Culture (Tax Affairs Bureau — Directorate-General of Taxation) recording the 1,200,000,000 FCFA transfer value and setting the 19.07% flat tax (Seller 10.05% — Buyer 9.02%), in accordance with order No. 00000001/MINFI/DGI of 3 January 2022. Issued at Yaoundé on 08/10/2024."
+        }
+      />
+
+      <DocBlock
+        title={isFr ? "Pièces à fournir — DGI (Facture n° 0211254)" : "Required documents — DGI (Invoice no. 0211254)"}
+        ref="N° 045/CMR/CE52 — 29/10/2024"
+        src={LUYCX_ASSETS.dgi}
+        alt={isFr ? "Liste des pièces à fournir — Direction Générale des Impôts" : "List of required documents — Directorate-General of Taxation"}
+        desc={
+          isFr
+            ? "Liste officielle des pièces à fournir par le titulaire, dressée par la Direction Générale des Impôts (Ministère des Finances) et signée par MM. Louis Paul Motaze et Ongono Séraphin : Certificat d'Origine, Certificat d'Exportation, Déclaration des Eaux et Forêts, Approbation de mise en vente préfectorale, Rapport d'expertise générale, Autorisations de sortie (bois et terre cuite), Circulaire phytosanitaire, Procès-verbal, Certificat de vente traditionnel, Carte ICOM, Carte de Collectionneur, Attestation UNESCO et TVA sur la vente."
+            : "Official list of documents to be provided by the holder, drawn up by the Directorate-General of Taxation (Ministry of Finance) and signed by Messrs. Louis Paul Motaze and Ongono Séraphin: Certificate of Origin, Export Certificate, Water & Forestry declaration, Prefectural sale approval, Expert report, Exit authorisations (wood and terracotta), Phytosanitary circular, Minutes, Traditional sale certificate, ICOM card, Collector card, UNESCO attestation and sales VAT."
+        }
+      />
+
+      <DocBlock
+        title={isFr ? "Carte UNEDOC UNESCO du titulaire" : "Holder's UNESCO UNEDOC card"}
+        ref="UNEDOC-34579567"
+        src={LUYCX_ASSETS.unedoc}
+        alt={isFr ? "Carte UNEDOC UNESCO — Paul Hector J. Luycx" : "UNESCO UNEDOC card — Paul Hector J. Luycx"}
+        desc={
+          isFr
+            ? "Carte d'identité numérique UNESCO (Organisation des Nations Unies pour l'Éducation, la Science et la Culture) au nom de PAUL HECTOR J. LUYCX, catégorie « A », style africain, matière SCT/BRZ. Délivrée le 28/10/2024 par l'autorité UNESCO — valide jusqu'au 28/10/2025. Porte signature numérique, QR code et code-barres d'authentification."
+            : "UNESCO digital identity card (United Nations Educational, Scientific and Cultural Organization) issued to PAUL HECTOR J. LUYCX, category 'A', African style, SCT/BRZ material. Issued on 28/10/2024 by the UNESCO authority — valid until 28/10/2025. Bears a digital signature, QR code and authentication barcode."
+        }
+      />
+
+      <DocBlock
+        title={isFr ? "Carte de Collectionneur — UNESCO World Heritage" : "Collector Card — UNESCO World Heritage"}
+        src={LUYCX_ASSETS.carteCollectionneur}
+        alt={isFr ? "Carte de Collectionneur UNESCO" : "UNESCO Collector Card"}
+        desc={
+          isFr
+            ? "Carte officielle « Carte de Collectionneur » émise sous la Convention du Patrimoine Mondial de l'UNESCO, portant code-barres et identifiant unique. Elle certifie la qualité de collectionneur habilité de son titulaire dans le cadre de la détention légale d'objets d'art patrimoniaux."
+            : "Official 'Collector Card' issued under the UNESCO World Heritage Convention, bearing a barcode and unique identifier. It certifies the holder's status as an authorised collector in connection with the lawful custody of heritage art objects."
+        }
+      />
+
+      <DocBlock
+        title={isFr ? "Carte de membre ICOM — International Council of Museums" : "ICOM membership card — International Council of Museums"}
+        ref="N° 389145 — BE"
+        src={LUYCX_ASSETS.carteIcom}
+        alt={isFr ? "Carte de membre ICOM — Paul Hector J. Luycx" : "ICOM membership card — Paul Hector J. Luycx"}
+        desc={
+          isFr
+            ? "Carte de membre individuelle du Conseil International des Musées (ICOM) au nom de PAUL HECTOR J. LUYCX, n° 389145, Belgique. Émise par le Secrétariat ICOM — Rue 1794, quartier Bastos — Mfoundi, BP 12909 Yaoundé-Cameroun. Cette carte, reconnue à l'échelle internationale, atteste la qualité de membre du réseau muséal mondial."
+            : "Individual membership card of the International Council of Museums (ICOM) issued to PAUL HECTOR J. LUYCX, no. 389145, Belgium. Issued by the ICOM Secretariat — Rue 1794, Bastos district — Mfoundi, PO Box 12909 Yaoundé-Cameroon. Internationally recognised, it attests membership of the worldwide museum network."
+        }
+      />
+
+      <DocBlock
+        title={isFr ? "Carte de membre ICOM — modèle sécurisé" : "ICOM membership card — secure template"}
+        src={LUYCX_ASSETS.carteIcomModele}
+        alt={isFr ? "Modèle sécurisé de carte de membre ICOM" : "Secure ICOM membership card template"}
+        desc={
+          isFr
+            ? "Support sécurisé (recto vierge personnalisable) du Conseil International des Musées, utilisé par les comités nationaux pour la production des cartes de membre officielles ICOM/UNESCO/Consejo Internacional de Museos."
+            : "Secure (blank personalisable front) template of the International Council of Museums, used by national committees to produce official ICOM/UNESCO/Consejo Internacional de Museos membership cards."
+        }
+      />
+
+      <DocBlock
+        title={isFr ? "Identifiant Musée National — ICOM · UNESCO · MNC" : "National Museum identifier — ICOM · UNESCO · MNC"}
+        ref="ID: PP12145.2024/PL/IT.YBO157332 — CAT: D"
+        src={LUYCX_ASSETS.carteMnc}
+        alt={isFr ? "Identifiant Musée National — collection LUYCX" : "National Museum identifier — LUYCX collection"}
+        desc={
+          isFr
+            ? "Identifiant officiel émis conjointement par ICOM, UNESCO et le Musée National du Cameroun (MNC) associant la collection au dossier PP12145.2024/PL/IT.YBO157332 (catégorie D). Porte le code-barres ICOM-UNESCO-MNC PP145.2024/PL/IT.YBO157332 permettant la traçabilité muséale de chaque pièce."
+            : "Official identifier jointly issued by ICOM, UNESCO and the National Museum of Cameroon (MNC) linking the collection to file PP12145.2024/PL/IT.YBO157332 (category D). Bears the ICOM-UNESCO-MNC PP145.2024/PL/IT.YBO157332 barcode ensuring museum-level traceability of every piece."
+        }
+      />
     </div>
   );
 }
