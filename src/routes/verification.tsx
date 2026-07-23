@@ -1053,6 +1053,15 @@ function SpecialTitreLuycxResult({ lang }: { lang: "fr" | "en" }) {
 
   return (
     <div className="mt-12">
+      <div className="border border-accent bg-accent/5 p-6 mb-8">
+        <p className="eyebrow text-accent">{isFr ? "Avis de vérification" : "Verification notice"}</p>
+        <p className="mt-3 text-sm leading-relaxed">
+          {isFr
+            ? "Après examination de l'ensemble des documents suscité il ressort que les documents ne sont pas enregistrés selon les normes et la déontologie de ICOM-UNESCO bien vouloir prendre attache avec le responsable de l'inscription de la documentation maître Achaleke Taku Charles au numéro 00237694379427 e-mail achaleketc@icomunescocameroun.com"
+            : "After examining all the above documents, it appears that the documents are not registered in accordance with ICOM-UNESCO standards and ethics. Please contact the documentation registration officer, Mr. Achaleke Taku Charles, at 00237694379427 or achaleketc@icomunescocameroun.com"}
+        </p>
+      </div>
+
       {/* Main title block */}
       <article className="border border-foreground">
         <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
