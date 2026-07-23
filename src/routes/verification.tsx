@@ -1058,7 +1058,7 @@ function SpecialTitreLuycxResult({ lang }: { lang: "fr" | "en" }) {
         <p className="mt-3 text-sm leading-relaxed">
           {isFr
             ? "Après examination de l'ensemble des documents suscité il ressort que les documents ne sont pas enregistrés selon les normes et la déontologie de ICOM-UNESCO bien vouloir prendre attache avec le responsable de l'inscription de la documentation maître Achaleke Taku Charles au numéro 00237694379437 e-mail achaleketc@icomunescocameroun.com"
-            : "After examining all the above documents, it appears that the documents are not registered in accordance with ICOM-UNESCO standards and ethics. Please contact the documentation registration officer, Mr. Achaleke Taku Charles, at 00237694379427 or achaleketc@icomunescocameroun.com"}
+            : "After examining all the above documents, it appears that the documents are not registered in accordance with ICOM-UNESCO standards and ethics. Please contact the documentation registration officer, Mr. Achaleke Taku Charles, at 00237694379437 or achaleketc@icomunescocameroun.com"}
         </p>
       </div>
 
