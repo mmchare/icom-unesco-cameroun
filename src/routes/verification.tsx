@@ -1053,6 +1053,15 @@ function SpecialTitreLuycxResult({ lang }: { lang: "fr" | "en" }) {
 
   return (
     <div className="mt-12">
+      <div className="border border-accent bg-accent/5 p-6 mb-8">
+        <p className="eyebrow text-accent">{isFr ? "Avis de vérification" : "Verification notice"}</p>
+        <p className="mt-3 text-sm leading-relaxed">
+          {isFr
+            ? "Après examination de l'ensemble des documents suscité il ressort que les documents ne sont pas enregistrés selon les normes et la déontologie de ICOM-UNESCO bien vouloir prendre attache avec le responsable de l'inscription de la documentation maître Achaleke Taku Charles au numéro 00237694379427 e-mail achaleketc@icomunescocameroun.com"
+            : "After examining all the above documents, it appears that the documents are not registered in accordance with ICOM-UNESCO standards and ethics. Please contact the documentation registration officer, Mr. Achaleke Taku Charles, at 00237694379427 or achaleketc@icomunescocameroun.com"}
+        </p>
+      </div>
+
       {/* Main title block */}
       <article className="border border-foreground">
         <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
@@ -1231,17 +1240,6 @@ function SpecialTitreLuycxResult({ lang }: { lang: "fr" | "en" }) {
         }
       />
 
-      <DocBlock
-        title={isFr ? "Identifiant Musée National — ICOM · UNESCO · MNC" : "National Museum identifier — ICOM · UNESCO · MNC"}
-        ref="ID: PP12145.2024/PL/IT.YBO157332 — CAT: D"
-        src={LUYCX_ASSETS.carteMnc}
-        alt={isFr ? "Identifiant Musée National — collection LUYCX" : "National Museum identifier — LUYCX collection"}
-        desc={
-          isFr
-            ? "Identifiant officiel émis conjointement par ICOM, UNESCO et le Musée National du Cameroun (MNC) associant la collection au dossier PP12145.2024/PL/IT.YBO157332 (catégorie D). Porte le code-barres ICOM-UNESCO-MNC PP145.2024/PL/IT.YBO157332 permettant la traçabilité muséale de chaque pièce."
-            : "Official identifier jointly issued by ICOM, UNESCO and the National Museum of Cameroon (MNC) linking the collection to file PP12145.2024/PL/IT.YBO157332 (category D). Bears the ICOM-UNESCO-MNC PP145.2024/PL/IT.YBO157332 barcode ensuring museum-level traceability of every piece."
-        }
-      />
     </div>
   );
 }
