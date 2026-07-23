@@ -1126,8 +1126,8 @@ function SpecialTitreLuycxResult({ lang }: { lang: "fr" | "en" }) {
               />
               <figcaption className="text-xs text-muted-foreground italic p-3 border-t border-border">
                 {isFr
-                  ? "Lot n°2 — Ensemble d'apparat en bronze : trône royal, dignitaires et gardiens léopards, de facture composite d'inspiration Bamoun/Bénin."
-                  : "Lot no. 2 — Bronze ceremonial set: royal throne, dignitaries and leopard guardians, of composite Bamoun/Benin-inspired workmanship."}
+                  ? "Lot n°2 — Ensemble d'apparat en bronze : Trône Ife  d’origine Nigeria dans yoruba."
+                  : "Lot no. 2 — Bronze ceremonial set: royal Royal Ife throne from the Yoruba people of Nigeria."}
               </figcaption>
             </figure>
           </div>
