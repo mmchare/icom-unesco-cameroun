@@ -1094,8 +1094,8 @@ function SpecialTitreLuycxResult({ lang }: { lang: "fr" | "en" }) {
             </li>
             <li>
               {isFr
-                ? "Trône royal et gardiens léopards en bronze de style Bamoun/Bénin — pièces d'apparat de facture composite."
-                : "Royal throne and leopard guardians in bronze, Bamoun/Benin style — composite ceremonial pieces."}
+                ? "Trône IFE d'origine Nigeria Yoruba — pièces d'apparat de facture composite."
+                : "Royal Ife throne from the Yoruba people of Nigeria. style — composite ceremonial pieces."}
             </li>
           </ul>
           <p className="text-sm leading-relaxed">
@@ -1120,7 +1120,7 @@ function SpecialTitreLuycxResult({ lang }: { lang: "fr" | "en" }) {
             <figure className="border border-border bg-white">
               <img
                 src="/documents/luycx-9872/collection-2.jpg"
-                alt={isFr ? "Trône royal en bronze entouré de figures et de gardiens léopards" : "Royal bronze throne surrounded by figures and leopard guardians"}
+                alt={isFr ? "Trône IFE d'origine Nigeria Yoruba" : "Royal Ife throne from the Yoruba people of Nigeria."}
                 className="block w-full h-auto"
                 loading="lazy"
               />
