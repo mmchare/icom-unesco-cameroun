@@ -1092,11 +1092,6 @@ function SpecialTitreLuycxResult({ lang }: { lang: "fr" | "en" }) {
                 ? "Maternités et pots à garde Yoruba (Nigeria) — terres cuites votives originaires du sud-ouest nigérian."
                 : "Yoruba maternity figures and guardian pots (Nigeria) — votive terracottas from south-western Nigeria."}
             </li>
-            <li>
-              {isFr
-                ? "Trône IFE d'origine Nigeria Yoruba — pièces d'apparat de facture composite."
-                : "Royal Ife throne from the Yoruba people of Nigeria. style — composite ceremonial pieces."}
-            </li>
           </ul>
           <p className="text-sm leading-relaxed">
             {isFr
@@ -1113,21 +1108,8 @@ function SpecialTitreLuycxResult({ lang }: { lang: "fr" | "en" }) {
               />
               <figcaption className="text-xs text-muted-foreground italic p-3 border-t border-border">
                 {isFr
-                  ? "Lot n°1 — Alignement mixte : statuaire Bangwa (Ouest Cameroun), fétiches Songye et Nkishi (RDC), maternités et pots à garde Yoruba (Nigeria) en terre cuite."
-                  : "Lot no. 1 — Mixed alignment: Bangwa statuary (West Cameroon), Songye and Nkishi power figures (DRC), Yoruba terracotta maternity figures and guardian pots (Nigeria)."}
-              </figcaption>
-            </figure>
-            <figure className="border border-border bg-white">
-              <img
-                src="/documents/luycx-9872/collection-2.jpg"
-                alt={isFr ? "Trône IFE d'origine Nigeria Yoruba" : "Royal Ife throne from the Yoruba people of Nigeria."}
-                className="block w-full h-auto"
-                loading="lazy"
-              />
-              <figcaption className="text-xs text-muted-foreground italic p-3 border-t border-border">
-                {isFr
-                  ? "Lot n°2 — Ensemble d'apparat en bronze : Trône Ife  d’origine Nigeria dans yoruba."
-                  : "Lot no. 2 — Bronze ceremonial set: royal Royal Ife throne from the Yoruba people of Nigeria."}
+                  ? "Alignement mixte : Ici nous avons les collections BANGWA originaire du Cameroun plus précisément à l’ouest, Bakongo guerrier originaire du Congo village NKISHI , SONGYE originaire du zaïre, yoruba en terre cuite originaire du Nigeria."
+                  : "Mixed alignment: Ici nous avons les collections BANGWA originaire Cameroun plus précisément à l’ouest, Bakongo guerrier originaire du Congo village NKISHI , SONGYE originaire du zaïre, yoruba en terre cuite originaire du Nigeria."}
               </figcaption>
             </figure>
           </div>
