@@ -1062,6 +1062,78 @@ function SpecialTitreLuycxResult({ lang }: { lang: "fr" | "en" }) {
         </p>
       </div>
 
+      {/* Photographs of the physical collection */}
+      <article className="border border-foreground mb-8">
+        <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
+          <p className="eyebrow !text-background">
+            {isFr ? "Constat visuel de la collection" : "Visual inspection of the collection"}
+          </p>
+          <span className="font-mono text-xs">PHOTO / EXPERTISE</span>
+        </div>
+        <div className="p-6 space-y-6">
+          <p className="text-sm leading-relaxed">
+            {isFr
+              ? "L'examen visuel des lots photographiés révèle un ensemble hétérogène mêlant plusieurs aires culturelles distinctes, ce qui contredit la présentation d'une collection homogène d'origine camerounaise :"
+              : "Visual examination of the photographed lots reveals a heterogeneous set mixing several distinct cultural areas, contradicting the presentation of a homogeneous collection of Cameroonian origin:"}
+          </p>
+          <ul className="text-sm leading-relaxed list-disc pl-5 space-y-2">
+            <li>
+              {isFr
+                ? "Statuaire Bangwa (Ouest Cameroun) — figures de notables et gardiens en bois patiné, attribuables aux chefferies de la Lebialem."
+                : "Bangwa statuary (West Cameroon) — wooden notable and guardian figures with aged patina, attributable to the Lebialem chiefdoms."}
+            </li>
+            <li>
+              {isFr
+                ? "Fétiches Songye et guerriers Nkishi (République Démocratique du Congo) — sculptures en bois à charge magique, étrangères au corpus camerounais."
+                : "Songye power figures and Nkishi warriors (Democratic Republic of the Congo) — magically-charged wooden sculptures, foreign to the Cameroonian corpus."}
+            </li>
+            <li>
+              {isFr
+                ? "Maternités et pots à garde Yoruba (Nigeria) — terres cuites votives originaires du sud-ouest nigérian."
+                : "Yoruba maternity figures and guardian pots (Nigeria) — votive terracottas from south-western Nigeria."}
+            </li>
+            <li>
+              {isFr
+                ? "Trône royal et gardiens léopards en bronze de style Bamoun/Bénin — pièces d'apparat de facture composite."
+                : "Royal throne and leopard guardians in bronze, Bamoun/Benin style — composite ceremonial pieces."}
+            </li>
+          </ul>
+          <p className="text-sm leading-relaxed">
+            {isFr
+              ? "Cette juxtaposition d'objets de provenances géographiques et culturelles disparates (Cameroun, RDC, Nigeria) impose une expertise contradictoire pièce par pièce et une reprise complète de la chaîne documentaire de provenance avant toute reconnaissance ICOM-UNESCO."
+              : "This juxtaposition of objects from disparate geographical and cultural origins (Cameroon, DRC, Nigeria) requires a piece-by-piece contradictory expertise and a full review of the provenance chain before any ICOM-UNESCO recognition."}
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <figure className="border border-border bg-white">
+              <img
+                src="/documents/luycx-9872/collection-1.jpg"
+                alt={isFr ? "Alignement de statues en bois — lots mixtes Bangwa, Songye et objets rituels" : "Row of wooden statues — mixed Bangwa, Songye and ritual lots"}
+                className="block w-full h-auto"
+                loading="lazy"
+              />
+              <figcaption className="text-xs text-muted-foreground italic p-3 border-t border-border">
+                {isFr
+                  ? "Lot n°1 — Alignement mixte : statuaire Bangwa (Ouest Cameroun), fétiches Songye et Nkishi (RDC), maternités et pots à garde Yoruba (Nigeria) en terre cuite."
+                  : "Lot no. 1 — Mixed alignment: Bangwa statuary (West Cameroon), Songye and Nkishi power figures (DRC), Yoruba terracotta maternity figures and guardian pots (Nigeria)."}
+              </figcaption>
+            </figure>
+            <figure className="border border-border bg-white">
+              <img
+                src="/documents/luycx-9872/collection-2.jpg"
+                alt={isFr ? "Trône royal en bronze entouré de figures et de gardiens léopards" : "Royal bronze throne surrounded by figures and leopard guardians"}
+                className="block w-full h-auto"
+                loading="lazy"
+              />
+              <figcaption className="text-xs text-muted-foreground italic p-3 border-t border-border">
+                {isFr
+                  ? "Lot n°2 — Ensemble d'apparat en bronze : trône royal, dignitaires et gardiens léopards, de facture composite d'inspiration Bamoun/Bénin."
+                  : "Lot no. 2 — Bronze ceremonial set: royal throne, dignitaries and leopard guardians, of composite Bamoun/Benin-inspired workmanship."}
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
       {/* Main title block */}
       <article className="border border-foreground">
         <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
