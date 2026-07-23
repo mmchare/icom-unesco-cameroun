@@ -1109,7 +1109,7 @@ function SpecialTitreLuycxResult({ lang }: { lang: "fr" | "en" }) {
               <figcaption className="text-xs text-muted-foreground italic p-3 border-t border-border">
                 {isFr
                   ? "Alignement mixte : Ici nous avons les collections BANGWA originaire du Cameroun plus précisément à l’ouest, Bakongo guerrier originaire du Congo village NKISHI , SONGYE originaire du zaïre, yoruba en terre cuite originaire du Nigeria."
-                  : "Mixed alignment: Ici nous avons les collections BANGWA originaire Cameroun plus précisément à l’ouest, Bakongo guerrier originaire du Congo village NKISHI , SONGYE originaire du zaïre, yoruba en terre cuite originaire du Nigeria."}
+                  : "Mixed alignment: Here we have the BANGWA collection, originating from Cameroon, specifically from the Western Region; the Bakongo Warrior, originating from the Nkishi village in the Congo; the SONGYE collection, originating from Zaire (present-day Democratic Republic of the Congo); and the Yoruba terracotta collection, originating from Nigeria."}
               </figcaption>
             </figure>
           </div>
