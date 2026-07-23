@@ -1240,17 +1240,6 @@ function SpecialTitreLuycxResult({ lang }: { lang: "fr" | "en" }) {
         }
       />
 
-      <DocBlock
-        title={isFr ? "Identifiant Musée National — ICOM · UNESCO · MNC" : "National Museum identifier — ICOM · UNESCO · MNC"}
-        ref="ID: PP12145.2024/PL/IT.YBO157332 — CAT: D"
-        src={LUYCX_ASSETS.carteMnc}
-        alt={isFr ? "Identifiant Musée National — collection LUYCX" : "National Museum identifier — LUYCX collection"}
-        desc={
-          isFr
-            ? "Identifiant officiel émis conjointement par ICOM, UNESCO et le Musée National du Cameroun (MNC) associant la collection au dossier PP12145.2024/PL/IT.YBO157332 (catégorie D). Porte le code-barres ICOM-UNESCO-MNC PP145.2024/PL/IT.YBO157332 permettant la traçabilité muséale de chaque pièce."
-            : "Official identifier jointly issued by ICOM, UNESCO and the National Museum of Cameroon (MNC) linking the collection to file PP12145.2024/PL/IT.YBO157332 (category D). Bears the ICOM-UNESCO-MNC PP145.2024/PL/IT.YBO157332 barcode ensuring museum-level traceability of every piece."
-        }
-      />
     </div>
   );
 }
