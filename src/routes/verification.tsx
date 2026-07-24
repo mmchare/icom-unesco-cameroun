@@ -1041,12 +1041,25 @@ function SpecialTitreLuycxResult({ lang }: { lang: "fr" | "en" }) {
         </p>
       </div>
       <div className="border-t border-foreground bg-muted p-3 sm:p-6 flex justify-center">
-        <img
-          src={src}
-          alt={alt}
-          className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
-          loading="lazy"
-        />
+        <div className="relative inline-block w-full max-w-2xl">
+          <img
+            src={src}
+            alt={alt}
+            className="block w-full h-auto border border-border shadow-lg bg-white"
+            loading="lazy"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
+          >
+            <span
+              className="select-none font-black tracking-widest text-red-600/80 border-[6px] sm:border-[10px] border-red-600/80 px-6 sm:px-10 py-2 sm:py-4 rounded-md rotate-[-20deg] text-4xl sm:text-6xl md:text-7xl uppercase"
+              style={{ textShadow: "0 2px 8px rgba(0,0,0,0.35)" }}
+            >
+              FAKE
+            </span>
+          </div>
+        </div>
       </div>
     </article>
   );
@@ -1165,11 +1178,11 @@ function SpecialTitreLuycxResult({ lang }: { lang: "fr" | "en" }) {
             </div>
             <div>
               <p className="eyebrow text-accent">{isFr ? "Cédant (Vendeur)" : "Grantor (Seller)"}</p>
-              <p className="mt-2 font-medium">Sa Majesté NJI MOLUH DAIROU</p>
+              <p className="mt-2 font-medium">Sa Majesté Nsangou Idrissou</p>
               <p className="text-sm text-muted-foreground mt-1">
                 {isFr
-                  ? "Chef du Groupement BITAMG — Région de l'Ouest, Cameroun"
-                  : "Chief of the BITAMG Grouping — West Region, Cameroon"}
+                  ? "Chef supérieur de 2ᵉ degré du Groupement de Foumbot — Région de l'Ouest, Cameroun"
+                  : "Second-degree Paramount Chief of the Foumbot Grouping — West Region, Cameroon"}
               </p>
               <p className="text-sm mt-2 leading-relaxed">
                 {isFr
