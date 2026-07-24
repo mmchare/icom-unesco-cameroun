@@ -21,6 +21,7 @@ const SPECIAL_CERTIFICAT_NGAMBE_REF = "093500346";
 const SPECIAL_CERTIFICAT_YAMBOYA_REF = "021900755";
 const SPECIAL_CERTIFICAT_MANFUT_REF = "051200421";
 const SPECIAL_TITRE_LUYCX_REF = "98722024";
+const SPECIAL_KONE_ORON_REF = "089726";
 
 const LUYCX_ASSETS = {
   finpar: "/documents/luycx-9872/finpar-titre-propriete.jpg",
@@ -31,6 +32,15 @@ const LUYCX_ASSETS = {
   carteIcom: "/documents/luycx-9872/carte-membre-icom.jpg",
   carteIcomModele: "/documents/luycx-9872/carte-membre-icom-modele.jpg",
   carteMnc: "/documents/luycx-9872/carte-icom-mnc.jpg",
+};
+
+const KONE_ORON_ASSETS = {
+  statuettes: "/documents/kone-oron-089726/statuettes-oron.jpg",
+  guerriers: "/documents/kone-oron-089726/guerriers-bakongo.jpg",
+  portes: "/documents/kone-oron-089726/portes-grenier-dogon.jpg",
+  carteArtisan: "/documents/kone-oron-089726/carte-artisan-mali.jpg",
+  carteIcom: "/documents/kone-oron-089726/carte-icom.png",
+  passeport: "/documents/kone-oron-089726/passeport-mali.jpg",
 };
 
 export const Route = createFileRoute("/verification")({
@@ -52,7 +62,7 @@ function Page() {
   const { t, lang } = useI18n();
   const verify = useServerFn(verifyDocument);
   const [reference, setReference] = useState("");
-  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_ngambur" | "titre_luycx">(null);
+  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_ngambur" | "titre_luycx" | "kone_oron">(null);
   const mut = useMutation<VerificationResult, Error, string>({
     mutationFn: (ref) => verify({ data: { reference: ref } }),
   });
@@ -97,6 +107,11 @@ function Page() {
       setSpecialMatch("titre_luycx");
       return;
     }
+    if (digits === SPECIAL_KONE_ORON_REF) {
+      mut.reset();
+      setSpecialMatch("kone_oron");
+      return;
+    }
     setSpecialMatch(null);
     mut.mutate(raw);
   };
@@ -135,6 +150,7 @@ function Page() {
       {specialMatch === "certificat_manfut" && <SpecialCertificatManfutResult lang={lang} />}
       {specialMatch === "certificat_ngambur" && <SpecialCertificatNgamburResult lang={lang} />}
       {specialMatch === "titre_luycx" && <SpecialTitreLuycxResult lang={lang} />}
+      {specialMatch === "kone_oron" && <SpecialKoneOronResult lang={lang} />}
 
       {mut.data && (
         <div className="mt-12">
