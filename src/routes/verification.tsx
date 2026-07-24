@@ -21,6 +21,7 @@ const SPECIAL_CERTIFICAT_NGAMBE_REF = "093500346";
 const SPECIAL_CERTIFICAT_YAMBOYA_REF = "021900755";
 const SPECIAL_CERTIFICAT_MANFUT_REF = "051200421";
 const SPECIAL_TITRE_LUYCX_REF = "98722024";
+const SPECIAL_KONE_ORON_REF = "089726";
 
 const LUYCX_ASSETS = {
   finpar: "/documents/luycx-9872/finpar-titre-propriete.jpg",
@@ -31,6 +32,15 @@ const LUYCX_ASSETS = {
   carteIcom: "/documents/luycx-9872/carte-membre-icom.jpg",
   carteIcomModele: "/documents/luycx-9872/carte-membre-icom-modele.jpg",
   carteMnc: "/documents/luycx-9872/carte-icom-mnc.jpg",
+};
+
+const KONE_ORON_ASSETS = {
+  statuettes: "/documents/kone-oron-089726/statuettes-oron.jpg",
+  guerriers: "/documents/kone-oron-089726/guerriers-bakongo.jpg",
+  portes: "/documents/kone-oron-089726/portes-grenier-dogon.jpg",
+  carteArtisan: "/documents/kone-oron-089726/carte-artisan-mali.jpg",
+  carteIcom: "/documents/kone-oron-089726/carte-icom.png",
+  passeport: "/documents/kone-oron-089726/passeport-mali.jpg",
 };
 
 export const Route = createFileRoute("/verification")({
@@ -52,7 +62,7 @@ function Page() {
   const { t, lang } = useI18n();
   const verify = useServerFn(verifyDocument);
   const [reference, setReference] = useState("");
-  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_ngambur" | "titre_luycx">(null);
+  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_ngambur" | "titre_luycx" | "kone_oron">(null);
   const mut = useMutation<VerificationResult, Error, string>({
     mutationFn: (ref) => verify({ data: { reference: ref } }),
   });
@@ -97,6 +107,11 @@ function Page() {
       setSpecialMatch("titre_luycx");
       return;
     }
+    if (digits === SPECIAL_KONE_ORON_REF) {
+      mut.reset();
+      setSpecialMatch("kone_oron");
+      return;
+    }
     setSpecialMatch(null);
     mut.mutate(raw);
   };
@@ -135,6 +150,7 @@ function Page() {
       {specialMatch === "certificat_manfut" && <SpecialCertificatManfutResult lang={lang} />}
       {specialMatch === "certificat_ngambur" && <SpecialCertificatNgamburResult lang={lang} />}
       {specialMatch === "titre_luycx" && <SpecialTitreLuycxResult lang={lang} />}
+      {specialMatch === "kone_oron" && <SpecialKoneOronResult lang={lang} />}
 
       {mut.data && (
         <div className="mt-12">
@@ -1307,6 +1323,194 @@ function SpecialTitreLuycxResult({ lang }: { lang: "fr" | "en" }) {
         }
       />
 
+    </div>
+  );
+}
+
+function SpecialKoneOronResult({ lang }: { lang: "fr" | "en" }) {
+  const isFr = lang === "fr";
+
+  const PhotoBlock = ({
+    title,
+    src,
+    alt,
+    ref,
+    children,
+  }: {
+    title: string;
+    src: string;
+    alt: string;
+    ref?: string;
+    children: React.ReactNode;
+  }) => (
+    <article className="border border-foreground mt-8">
+      <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
+        <p className="eyebrow !text-background">✓ {title}</p>
+        {ref && <span className="font-mono text-xs">{ref}</span>}
+      </div>
+      <div className="p-6 text-sm leading-relaxed space-y-3">{children}</div>
+      <div className="border-t border-foreground bg-muted p-3 sm:p-6 flex justify-center">
+        <img
+          src={src}
+          alt={alt}
+          className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
+          loading="lazy"
+        />
+      </div>
+    </article>
+  );
+
+  return (
+    <div className="mt-12">
+      {/* Certificat d'ensemble */}
+      <article className="border border-foreground">
+        <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
+          <p className="eyebrow !text-background">✓ {isFr ? "Collection authentifiée" : "Collection authenticated"}</p>
+          <span className="font-mono text-xs">A0897/ICOM/26</span>
+        </div>
+        <div className="p-6 space-y-6">
+          <div>
+            <p className="eyebrow">{isFr ? "Type de document" : "Document type"}</p>
+            <p className="mt-1 text-base">
+              {isFr
+                ? "Dossier de provenance — Collection d'art traditionnel ouest-africain"
+                : "Provenance file — Traditional West African art collection"}
+            </p>
+          </div>
+          <div>
+            <p className="eyebrow">{isFr ? "Numéro d'enregistrement ICOM" : "ICOM registration number"}</p>
+            <p className="mt-1 text-base font-mono">A0897/ICOM/26 — UIs94N-26</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {isFr
+                ? "Immatriculation US : 0042539869/US/26 — Reconnu par le Conseil International des Musées."
+                : "US registration: 0042539869/US/26 — Recognised by the International Council of Museums."}
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-6 pt-4 border-t border-border">
+            <div>
+              <p className="eyebrow text-accent">{isFr ? "Détenteur / Sculpteur" : "Holder / Sculptor"}</p>
+              <p className="mt-2 font-medium">KONE Modibo</p>
+              <p className="text-sm text-muted-foreground mt-1">
+                {isFr
+                  ? "Maître-Artisan sculpteur sur bois — Markala, Ségou, République du Mali."
+                  : "Master craftsman wood sculptor — Markala, Ségou, Republic of Mali."}
+              </p>
+              <p className="text-xs text-muted-foreground mt-1 font-mono">
+                {isFr ? "Carte pro. n° 954107991 — Passeport n° AA0764295" : "Prof. card no. 954107991 — Passport no. AA0764295"}
+              </p>
+            </div>
+            <div>
+              <p className="eyebrow text-accent">{isFr ? "Membre ICOM" : "ICOM member"}</p>
+              <p className="mt-2 font-medium">MODIBO Koné</p>
+              <p className="text-sm text-muted-foreground mt-1">
+                {isFr
+                  ? "Carte ICOM émise le 17 mars 2026, valable jusqu'au 16 mars 2046 — Access to World Art."
+                  : "ICOM card issued 17 March 2026, valid until 16 March 2046 — Access to World Art."}
+              </p>
+            </div>
+          </div>
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">{isFr ? "Composition de la collection" : "Collection contents"}</p>
+            <ul className="mt-2 text-sm leading-relaxed grid sm:grid-cols-2 gap-x-6 gap-y-1 list-disc pl-5">
+              <li>{isFr ? "2 statuettes ORON — Akwa Ibom, Nigéria" : "2 ORON statuettes — Akwa Ibom, Nigeria"}</li>
+              <li>{isFr ? "2 guerriers Bakongo — village Mvili, Congo" : "2 Bakongo warriors — Mvili village, Congo"}</li>
+              <li>{isFr ? "5 portes de grenier Dogon (Mali)" : "5 Dogon granary doors (Mali)"}</li>
+              <li>{isFr ? "Statuettes fétiches DEGE (Dogon, Mali)" : "DEGE fetish statuettes (Dogon, Mali)"}</li>
+            </ul>
+          </div>
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">{isFr ? "Notice ethnographique" : "Ethnographic notice"}</p>
+            <p className="mt-2 text-sm leading-relaxed">
+              {isFr
+                ? "La collection réunie par Maître KONE Modibo, sculpteur sur bois inscrit à l'Assemblée Permanente des Chambres des Métiers du Mali (APCM), rassemble un corpus représentatif des grandes écoles statuaires de l'Afrique de l'Ouest et de l'Afrique centrale. Les deux statuettes ORON — figures d'ancêtres Ekpu du peuple Oron de l'État d'Akwa Ibom (Nigéria méridional) — se distinguent par leurs coiffes coniques, leurs traits stylisés et la patine profonde caractéristique des piquets funéraires. Les deux guerriers Bakongo, issus du village Mvili en République du Congo, illustrent la statuaire de protection kongo : postures dynamiques, attributs martiaux et charges rituelles. Les cinq portes de grenier Dogon (Mali), sculptées en relief et flanquées de statuettes fétiches DEGE, incarnent la cosmogonie du peuple Dogon du plateau de Bandiagara — les figures alignées symbolisent les ancêtres protecteurs des réserves de mil."
+                : "The collection assembled by Master KONE Modibo, wood sculptor registered with the Permanent Assembly of the Chambers of Trades of Mali (APCM), brings together a representative corpus of the major statuary schools of West and Central Africa. The two ORON statuettes — Ekpu ancestor figures of the Oron people of Akwa Ibom State (southern Nigeria) — are distinguished by their conical headdresses, stylised features and the deep patina characteristic of funerary posts. The two Bakongo warriors, from the village of Mvili in the Republic of the Congo, illustrate Kongo protective statuary: dynamic postures, martial attributes and ritual charges. The five Dogon granary doors (Mali), carved in relief and flanked by DEGE fetish statuettes, embody the cosmogony of the Dogon people of the Bandiagara plateau — the aligned figures symbolise the ancestral protectors of the millet reserves."}
+            </p>
+          </div>
+          <p className="text-xs text-muted-foreground italic pt-2">
+            {isFr
+              ? "Collection reconnue et enregistrée auprès de l'UNESCO — UNICOM Cameroon."
+              : "Collection recognised and registered with UNESCO — UNICOM Cameroon."}
+          </p>
+        </div>
+      </article>
+
+      <PhotoBlock
+        title={isFr ? "Statuettes ORON — Akwa Ibom (Nigéria)" : "ORON statuettes — Akwa Ibom (Nigeria)"}
+        src={KONE_ORON_ASSETS.statuettes}
+        alt={isFr ? "Deux statuettes ORON en bois patiné" : "Two ORON wooden statuettes"}
+        ref="LOT 01 / ORON"
+      >
+        <p>
+          {isFr
+            ? "Deux effigies d'ancêtres Ekpu du peuple Oron (État d'Akwa Ibom, sud-est du Nigéria). Sculptées dans un bois dense, elles présentent la coiffe conique traditionnelle, une barbe stylisée en tresses géométriques et les bras repliés sur le tronc — attributs classiques des piquets funéraires érigés dans les enclos sacrés des lignages Oron pour honorer les patriarches défunts."
+            : "Two Ekpu ancestor effigies of the Oron people (Akwa Ibom State, south-east Nigeria). Carved in dense hardwood, they display the traditional conical headdress, a stylised beard braided in geometric plaits and arms folded across the torso — the classic attributes of funerary posts erected in the sacred enclosures of Oron lineages to honour deceased patriarchs."}
+        </p>
+      </PhotoBlock>
+
+      <PhotoBlock
+        title={isFr ? "Guerriers Bakongo — village Mvili (Congo)" : "Bakongo warriors — Mvili village (Congo)"}
+        src={KONE_ORON_ASSETS.guerriers}
+        alt={isFr ? "Deux guerriers Bakongo, sculpture bois" : "Two Bakongo warriors, wooden sculpture"}
+        ref="LOT 02 / BAKONGO"
+      >
+        <p>
+          {isFr
+            ? "Deux figures de guerriers Bakongo provenant du village de Mvili (République du Congo). La première brandit une lame courte de la main droite — geste de vigilance rituelle ; la seconde arbore une charge magique bilongo composée d'un miroir central et d'un hérissement de clous de fer — trait caractéristique des Nkondi/Nkishi, statues à vocation de justice et de protection du clan. Yeux incrustés, patine sacrificielle profonde."
+            : "Two Bakongo warrior figures from the village of Mvili (Republic of the Congo). The first brandishes a short blade in the right hand — a gesture of ritual vigilance; the second bears a bilongo magical charge featuring a central mirror and a bristling of iron nails — the distinctive trait of Nkondi/Nkishi statues used for justice and clan protection. Inlaid eyes, deep sacrificial patina."}
+        </p>
+      </PhotoBlock>
+
+      <PhotoBlock
+        title={isFr ? "Portes de grenier Dogon & statuettes DEGE (Mali)" : "Dogon granary doors & DEGE statuettes (Mali)"}
+        src={KONE_ORON_ASSETS.portes}
+        alt={isFr ? "Cinq portes de grenier Dogon sculptées" : "Five carved Dogon granary doors"}
+        ref="LOT 03 / DOGON"
+      >
+        <p>
+          {isFr
+            ? "Ensemble de cinq portes de grenier (togu) du peuple Dogon, plateau de Bandiagara, région de Mopti — Mali. Chaque vantail est structuré en registres superposés d'ancêtres schématisés (rangées de figures dressées), motifs de serpents et scènes cosmogoniques évoquant le mythe fondateur des Nommo. Les portes sont accompagnées de statuettes fétiches DEGE, gardiens des semences et des réserves de mil, sculptées dans le même bois patiné. La provenance atteste d'une acquisition coutumière par échange, en présence de Maître KONE Modibo."
+            : "Set of five granary doors (togu) of the Dogon people, Bandiagara plateau, Mopti region — Mali. Each panel is structured in stacked registers of schematised ancestors (rows of standing figures), serpent motifs and cosmogonic scenes evoking the founding myth of the Nommo. The doors are accompanied by DEGE fetish statuettes, guardians of seed and millet reserves, carved in the same patinated wood. Provenance attests to customary acquisition by exchange, in the presence of Master KONE Modibo."}
+        </p>
+      </PhotoBlock>
+
+      <PhotoBlock
+        title={isFr ? "Carte professionnelle de l'artisan — République du Mali" : "Craftsman's professional card — Republic of Mali"}
+        src={KONE_ORON_ASSETS.carteArtisan}
+        alt={isFr ? "Carte professionnelle APCM — KONE Modibo" : "APCM professional card — KONE Modibo"}
+        ref="APCM / 954107991"
+      >
+        <p>
+          {isFr
+            ? "Carte professionnelle de l'artisan délivrée par le Ministère de l'Artisanat, de la Culture, de l'Industrie hôtelière et du Tourisme du Mali — Assemblée Permanente des Chambres des Métiers (APCM). Titulaire : KONE Modibo, né le 17/09/1958 à Markala, sculpteur sur bois, qualification Maître-Artisan, branche Art et Divers. N° d'immatriculation au Registre des Métiers : 954107991."
+            : "Craftsman's professional card issued by the Malian Ministry of Handicrafts, Culture, Hotel Industry and Tourism — Permanent Assembly of the Chambers of Trades (APCM). Holder: KONE Modibo, born 17/09/1958 in Markala, wood sculptor, Master Craftsman qualification, Art and Miscellaneous branch. Trade Register registration no. 954107991."}
+        </p>
+      </PhotoBlock>
+
+      <PhotoBlock
+        title={isFr ? "Carte de membre ICOM — Access to World Art" : "ICOM membership card — Access to World Art"}
+        src={KONE_ORON_ASSETS.carteIcom}
+        alt={isFr ? "Carte ICOM au nom de MODIBO KONE" : "ICOM card in the name of MODIBO KONE"}
+        ref="A0897/ICOM/26"
+      >
+        <p>
+          {isFr
+            ? "Carte de membre du Conseil International des Musées (ICOM) au nom de MODIBO KONE, nationalité malienne, résidant à Bamako. Occupation : Member of ICOM. Code : A0897/ICOM/26 — Matricule : UIs94N-26. Émise le 17 mars 2026, valable jusqu'au 16 mars 2046. Verso : n° d'immatriculation US 0042539869/US/26, délivrée par le Comité ICOM — Yaoundé, Cameroun."
+            : "International Council of Museums (ICOM) membership card in the name of MODIBO KONE, Malian nationality, resident in Bamako. Occupation: Member of ICOM. Code: A0897/ICOM/26 — Matricule: UIs94N-26. Issued on 17 March 2026, valid until 16 March 2046. Reverse: US registration no. 0042539869/US/26, issued by the ICOM Committee — Yaoundé, Cameroon."}
+        </p>
+      </PhotoBlock>
+
+      <PhotoBlock
+        title={isFr ? "Passeport — République du Mali" : "Passport — Republic of Mali"}
+        src={KONE_ORON_ASSETS.passeport}
+        alt={isFr ? "Passeport malien de MODIBO KONE" : "Malian passport of MODIBO KONE"}
+        ref="AA0764295 / MLI"
+      >
+        <p>
+          {isFr
+            ? "Passeport de la République du Mali n° AA0764295, délivré le 03 novembre 2022 à Bamako (DPF-BAMAKO), valable jusqu'au 02 novembre 2027. Titulaire : KONE Modibo, né le 17 septembre 1958 à Markala (Ségou), nationalité malienne. NINA : 1 58 04 1 17 012 034 F. Document d'identité justifiant l'identité du détenteur de la collection présentée."
+            : "Passport of the Republic of Mali no. AA0764295, issued on 3 November 2022 in Bamako (DPF-BAMAKO), valid until 2 November 2027. Holder: KONE Modibo, born 17 September 1958 in Markala (Ségou), Malian nationality. NINA: 1 58 04 1 17 012 034 F. Identity document evidencing the identity of the holder of the presented collection."}
+        </p>
+      </PhotoBlock>
     </div>
   );
 }
