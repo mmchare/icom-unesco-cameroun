@@ -11,6 +11,8 @@ const CERTIFICAT_NGAMBE_ORIGINAL_URL = "/documents/certificat-09-35-00346-origin
 const HISTORIQUE_NGAMBE_URL = "/documents/historique-ngambe-tikar.jpg";
 const CERTIFICAT_YAMBOYA_URL = "/documents/certificat-02-19-00755.jpg";
 const CERTIFICAT_MANFUT_URL = "/documents/certificat-05-12-00421.jpg";
+const HISTORIQUE_MANFUT_URL = "/documents/historique-manfut-00421.jpg";
+const ACTE_MANFUT_URL = "/documents/acte-authenticite-manfut-00421.jpg";
 const CERTIFICAT_NGAMBUR_URL = "/documents/certificat-04-13-00329.webp";
 const HISTORIQUE_NGAMBUR_URL = "/documents/historique-ngambur-00329.jpg";
 const ACTE_NGAMBUR_URL = "/documents/acte-authenticite-ngambur-00329.jpg";
@@ -1107,6 +1109,93 @@ function SpecialCertificatManfutResult({ lang }: { lang: "fr" | "en" }) {
               loading="lazy"
             />
           </div>
+        </div>
+      </article>
+
+      <article className="border border-foreground mt-8">
+        <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
+          <p className="eyebrow !text-background">
+            ✓ {isFr ? "Historique de la collection" : "Collection history"}
+          </p>
+          <span className="font-mono text-xs">123-121-03-1990-CM</span>
+        </div>
+        <div className="p-6 space-y-4 text-sm leading-relaxed">
+          <p>
+            {isFr
+              ? "Notice historique n° 123-121-03-1990-CM (République du Cameroun — Paix, Travail, Patrie) consacrée à la collection de stèles en pierre Mambila. Ethnie : MANFUT (Mambila) ; pays d'origine : Cameroun ; matériau : pierre ; hauteur : 30 à 40 cm ; poids : 20 à 40 kg ; datation : 1825."
+              : "Historical record no. 123-121-03-1990-CM (Republic of Cameroon — Peace, Work, Fatherland) devoted to the Mambila stone stelae collection. Ethnic group: MANFUT (Mambila); country of origin: Cameroon; material: stone; height: 30 to 40 cm; weight: 20 to 40 kg; dating: 1825."}
+          </p>
+          <p>
+            {isFr
+              ? "Description stylistique : chaque stèle porte un visage humain stylisé au nez plat, aux yeux en bouton et à la bouche absente. Sous le visage courent des rainures parallèles pouvant correspondre à des scarifications rituelles. La partie supérieure, noircie, révèle sous quelques éclats épars un grain clair, tandis que la partie inférieure — destinée à être enfouie — porte des pigments de teinte ocre."
+              : "Stylistic description: each stele bears a stylised human face with a flat nose, button eyes and no mouth. Parallel grooves run beneath the face, likely denoting ritual scarifications. The blackened upper part reveals a light grain beneath scattered chips, while the lower part — meant to be buried — carries ochre pigments."}
+          </p>
+          <p>
+            {isFr
+              ? "Fonction rituelle : ce type de sculpture sur pierre est associé aux lieux de sépulture et aux autels domestiques ; il peut également figurer des esprits ou des ancêtres auxquels un culte est voué. Les stèles constituent en outre un symbole de statut et de pouvoir pour les anciens et les devins."
+              : "Ritual function: this type of stone sculpture is associated with burial sites and domestic altars; it may also depict spirits or ancestors to whom worship is devoted. The stelae also serve as symbols of status and power for elders and diviners."}
+          </p>
+          <p>
+            {isFr
+              ? "Contexte culturel : malgré leur petit nombre, les quelque trente mille Mambila (Mambilla, Mambere, Nor, Torbi, Lagubi, Tagbo, Tongbo, Bang, Ble, Juli, Bea — les « hommes » en fulani), installés sur les hauts plateaux du Nord-Ouest du Cameroun et du Nigéria oriental, ont produit un corpus de masques et de statues aisément identifiables. Vénérant leurs ancêtres plus qu'un dieu créateur nommé Chang ou Nama, ils ensevelissaient leurs chefs dans des greniers, comme le blé, afin de symboliser la prospérité."
+              : "Cultural context: despite their small numbers, the some thirty thousand Mambila (Mambilla, Mambere, Nor, Torbi, Lagubi, Tagbo, Tongbo, Bang, Ble, Juli, Bea — the \"men\" in Fulani), settled on the highlands of north-western Cameroon and eastern Nigeria, produced a readily identifiable corpus of masks and statues. Venerating their ancestors more than a creator god named Chang or Nama, they buried their chiefs in granaries, like grain, to symbolise prosperity."}
+          </p>
+          <p>
+            {isFr
+              ? "Le document est authentifié par les empreintes digitales du Chef du village et d'un Notable, et porte le cachet « France Combattante — Chancellerie »."
+              : "The document is authenticated by the fingerprints of the Village Chief and a Notable, and bears the \"France Combattante — Chancellerie\" stamp."}
+          </p>
+        </div>
+        <div className="border-t border-foreground bg-muted p-3 sm:p-6 flex justify-center">
+          <img
+            src={HISTORIQUE_MANFUT_URL}
+            alt={isFr
+              ? "Historique 123-121-03-1990-CM de la collection de stèles en pierre Mambila"
+              : "Historical record 123-121-03-1990-CM of the Mambila stone stelae collection"}
+            className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
+            loading="lazy"
+          />
+        </div>
+      </article>
+
+      <article className="border border-foreground mt-8">
+        <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
+          <p className="eyebrow !text-background">
+            ✓ {isFr ? "Acte d'authenticité original" : "Original deed of authenticity"}
+          </p>
+          <span className="font-mono text-xs">1795</span>
+        </div>
+        <div className="p-6 space-y-4 text-sm leading-relaxed">
+          <p>
+            {isFr
+              ? "Acte d'authenticité original rédigé sur papier d'écorce, aujourd'hui fragmentaire (lacune centrale, bords érodés, forte patine brune). Le feuillet, photographié au verso, porte l'en-tête « République Fédérale du Cameroun — Région de l'Ouest » et la mention « CERTIFICAT D'AUTHENTICITÉ »."
+              : "Original deed of authenticity written on bark paper, now fragmentary (central loss, eroded edges, deep brown patina). The leaf, photographed from the reverse, bears the heading \"Federal Republic of Cameroon — West Region\" and the words \"CERTIFICATE OF AUTHENTICITY\"."}
+          </p>
+          <p>
+            {isFr
+              ? "Le texte, daté du 10 mai 1795, relate l'enquête d'approfondissement des connaissances sur les chefferies menée à la suite de la traversée longitudinale du peuple Tikar, et l'examen particulier d'une collection de huit (08) pierres tombales de l'arrondissement de l'Ouest-Tikar. Il rappelle que ces pierres servaient d'échanges de marchandises entre chefferies et furent affectées à la construction de ponts, d'écoles et de routes pour l'éducation des enfants du village."
+              : "The text, dated 10 May 1795, recounts the in-depth survey of the chiefdoms conducted after the longitudinal crossing of the Tikar people, and the particular examination of a collection of eight (08) tombstones from the West-Tikar district. It recalls that these stones served as trade goods between chiefdoms and were allocated to building bridges, schools and roads for the education of the village children."}
+          </p>
+          <p>
+            {isFr
+              ? "L'acte certifie la collection comme authentique, en foi de quoi le présent certificat est établi. Il est signé du Chef du village NANGLICHE DAOUDA et de YAMBOYAK MAMA, contresigné par le Chargé de patrimoine NAJITOU JEROME et NGAMBOU ABDOU, ainsi que par l'historien et expert en art africain."
+              : "The deed certifies the collection as authentic, in witness whereof the present certificate is issued. It is signed by Village Chief NANGLICHE DAOUDA and YAMBOYAK MAMA, countersigned by Heritage Officer NAJITOU JEROME and NGAMBOU ABDOU, as well as by the historian and expert in African art."}
+          </p>
+          <p>
+            {isFr
+              ? "État de conservation : support fragilisé, encre pâlie mais lisible par transparence. Cette pièce constitue la source primaire du dossier 05/12/00421/C-AUTH et confirme la chaîne de provenance coutumière de la collection."
+              : "Condition: weakened support, faded ink still legible by transparency. This piece is the primary source of file 05/12/00421/C-AUTH and confirms the customary chain of provenance of the collection."}
+          </p>
+        </div>
+        <div className="border-t border-foreground bg-muted p-3 sm:p-6 flex justify-center">
+          <img
+            src={ACTE_MANFUT_URL}
+            alt={isFr
+              ? "Acte d'authenticité original sur papier d'écorce — dossier 05/12/00421"
+              : "Original deed of authenticity on bark paper — file 05/12/00421"}
+            className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
+            loading="lazy"
+          />
         </div>
       </article>
     </div>
