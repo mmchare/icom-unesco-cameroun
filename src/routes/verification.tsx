@@ -750,18 +750,18 @@ function SpecialCertificatYamboyaResult({ lang }: { lang: "fr" | "en" }) {
         <div className="p-6 space-y-4 text-sm leading-relaxed">
           <p>
             {isFr
-              ? "Acte d'authenticité original rédigé sur papier d'écorce, aujourd'hui fragmentaire (bords érodés, forte patine brune). Le feuillet porte l'en-tête « République Fédérale du Cameroun » et, en regard, « Village de l'Ouest — NGAMBOUR », suivi de la mention « CERTIFICAT D'AUTHENTICITÉ »."
-              : "Original deed of authenticity written on bark paper, now fragmentary (eroded edges, deep brown patina). The leaf bears the heading \"Federal Republic of Cameroon\" and, opposite, \"West Village — NGAMBOUR\", followed by the words \"CERTIFICATE OF AUTHENTICITY\"."}
+              ? "Acte d'authenticité original rédigé sur papier d'écorce, aujourd'hui fragmentaire (bords érodés, forte patine brune). Le feuillet porte l'en-tête « République Fédérale du Cameroun » et, en regard, « Village de l'Ouest — NGAMBUR », suivi de la mention « CERTIFICAT D'AUTHENTICITÉ »."
+              : "Original deed of authenticity written on bark paper, now fragmentary (eroded edges, deep brown patina). The leaf bears the heading \"Federal Republic of Cameroon\" and, opposite, \"West Village — NGAMBUR\", followed by the words \"CERTIFICATE OF AUTHENTICITY\"."}
           </p>
           <p>
             {isFr
-              ? "Le texte, établi lors d'un passage dans le village de l'Ouest (NGAMBOUR) en 1802, fait état de la découverte d'objets anciens authentifiés du village, dont un ensemble de pierres tombales représentatives de la culture NGAMBOUR. Il précise que les chefferies du peuple NGAMBOUR ont cédé cette collection de six (06) pierres tombales afin de doter le village d'électricité et d'eau."
-              : "The text, drawn up during a visit to the western village (NGAMBOUR) in 1802, records the discovery of authenticated ancient objects from the village, including a set of tombstones representative of NGAMBOUR culture. It states that the chiefdoms of the NGAMBOUR people released this collection of six (06) tombstones in order to bring electricity and water to the village."}
+              ? "Le texte, établi lors d'un passage dans le village de l'Ouest (NGAMBUR) en 1802, fait état de la découverte d'objets anciens authentifiés du village, dont un ensemble de pierres tombales représentatives de la culture NGAMBUR. Il précise que les chefferies du peuple NGAMBUR ont cédé cette collection de six (06) pierres tombales afin de doter le village d'électricité et d'eau."
+              : "The text, drawn up during a visit to the western village (NGAMBUR) in 1802, records the discovery of authenticated ancient objects from the village, including a set of tombstones representative of NGAMBUR culture. It states that the chiefdoms of the NGAMBUR people released this collection of six (06) tombstones in order to bring electricity and water to the village."}
           </p>
           <p>
             {isFr
-              ? "L'acte conclut à l'établissement d'un certificat d'authenticité pour cette collection de 6 pièces au profit de la communauté du village NGAMBOUR, « en foi de quoi le présent document est établi pour servir et valoir ce que de droit ». Il porte les signatures de l'Expert, du Chargé du patrimoine et du Chef du village."
-              : "The deed concludes with the issuance of a certificate of authenticity for this collection of 6 pieces on behalf of the NGAMBOUR village community, \"in witness whereof the present document is issued to serve as of right\". It bears the signatures of the Expert, the Heritage Officer and the Village Chief."}
+              ? "L'acte conclut à l'établissement d'un certificat d'authenticité pour cette collection de 6 pièces au profit de la communauté du village NGAMBUR, « en foi de quoi le présent document est établi pour servir et valoir ce que de droit ». Il porte les signatures de l'Expert, du Chargé du patrimoine et du Chef du village."
+              : "The deed concludes with the issuance of a certificate of authenticity for this collection of 6 pieces on behalf of the NGAMBUR village community, \"in witness whereof the present document is issued to serve as of right\". It bears the signatures of the Expert, the Heritage Officer and the Village Chief."}
           </p>
           <p>
             {isFr
