@@ -607,8 +607,8 @@ function SpecialCertificatYamboyaResult({ lang }: { lang: "fr" | "en" }) {
             <p className="eyebrow">{isFr ? "Type de document" : "Document type"}</p>
             <p className="mt-1 text-base">
               {isFr
-                ? "Certificat d'authenticité — Collection de pierres tombales du Village Yamboya"
-                : "Certificate of authenticity — Yamboya Village tombstones collection"}
+                ? "Certificat d'authenticité — Collection de pierres tombales du Village Ngambur"
+                : "Certificate of authenticity — Ngambur Village tombstones collection"}
             </p>
           </div>
 
@@ -626,8 +626,8 @@ function SpecialCertificatYamboyaResult({ lang }: { lang: "fr" | "en" }) {
             <p className="eyebrow">{isFr ? "Origine" : "Origin"}</p>
             <p className="mt-1 text-base">
               {isFr
-                ? "Village Yamboya — Chefferies traditionnelles, Cameroun (devise : Paix — Travail — Patrie)"
-                : "Yamboya Village — Traditional chiefdoms, Cameroon (motto: Peace — Work — Fatherland)"}
+                ? "Village Ngambur — Chefferies traditionnelles, Cameroun (devise : Paix — Travail — Patrie)"
+                : "Ngambur Village — Traditional chiefdoms, Cameroon (motto: Peace — Work — Fatherland)"}
             </p>
           </div>
 
@@ -645,7 +645,7 @@ function SpecialCertificatYamboyaResult({ lang }: { lang: "fr" | "en" }) {
               <p className="eyebrow text-accent">{isFr ? "Chef du village" : "Village chief"}</p>
               <p className="mt-2 font-medium">NJPOYA NDEP ISSOFA</p>
               <p className="text-sm text-muted-foreground mt-1">
-                {isFr ? "Autorité coutumière — Village Yamboya" : "Customary authority — Yamboya Village"}
+                {isFr ? "Autorité coutumière — Village Ngambur" : "Customary authority — Ngambur Village"}
               </p>
             </div>
             <div>
@@ -668,8 +668,8 @@ function SpecialCertificatYamboyaResult({ lang }: { lang: "fr" | "en" }) {
             <p className="eyebrow">{isFr ? "Description" : "Description"}</p>
             <p className="mt-2 text-sm leading-relaxed">
               {isFr
-                ? "Établi le 22 Thermidor An III (9 août 1795) à la suite d'une enquête d'approfondissement des connaissances sur les chefferies du peuple du Village Yamboya, ce certificat atteste de l'authenticité d'une collection de huit (08) pierres tombales. Ces pierres, taillées et dressées par les mains habiles des artisans d'alors, étaient utilisées par les anciens du village pour marquer les sépultures des notables, des sages et des guerriers distingués. Elles constituent des témoins matériels des rites funéraires, du respect des ancêtres et de la mémoire collective du peuple Yamboya. Issues d'une tradition orale transmise de génération en génération et de témoignages recueillis sur place remontant à la période précoloniale, elles appartiennent au patrimoine culturel et spirituel du peuple du Village Yamboya. Signé par le Chef du village NJPOYA NDEP ISSOFA et contresigné par l'expert KEGNA RIGOBERT, le document porte le tampon officiel UNESCO — UNICOM Cameroon et est enregistré auprès de l'UNESCO depuis 1991 sous la référence 02/19/00755/C-AUTH."
-                : "Issued on 22 Thermidor Year III (9 August 1795) following an in-depth survey of the chiefdoms of the Yamboya Village people, this certificate attests to the authenticity of a collection of eight (08) tombstones. These stones, carved and erected by the skilled hands of the artisans of the time, were used by the elders of the village to mark the burials of notables, sages, and distinguished warriors. They stand as material witnesses to funerary rites, respect for the ancestors, and the collective memory of the Yamboya people. Stemming from an oral tradition transmitted from generation to generation and from testimonies gathered on site dating back to the pre-colonial period, they belong to the cultural and spiritual heritage of the Yamboya Village people. Signed by Village Chief NJPOYA NDEP ISSOFA and countersigned by expert KEGNA RIGOBERT, the document bears the official UNESCO — UNICOM Cameroon seal and has been registered with UNESCO since 1991 under reference 02/19/00755/C-AUTH."}
+                ? "Établi le 22 Thermidor An III (9 août 1795) à la suite d'une enquête d'approfondissement des connaissances sur les chefferies du peuple du Village Ngambur, ce certificat atteste de l'authenticité d'une collection de huit (08) pierres tombales. Ces pierres, taillées et dressées par les mains habiles des artisans d'alors, étaient utilisées par les anciens du village pour marquer les sépultures des notables, des sages et des guerriers distingués. Elles constituent des témoins matériels des rites funéraires, du respect des ancêtres et de la mémoire collective du peuple Ngambur. Issues d'une tradition orale transmise de génération en génération et de témoignages recueillis sur place remontant à la période précoloniale, elles appartiennent au patrimoine culturel et spirituel du peuple du Village Ngambur. Signé par le Chef du village NJPOYA NDEP ISSOFA et contresigné par l'expert KEGNA RIGOBERT, le document porte le tampon officiel UNESCO — UNICOM Cameroon et est enregistré auprès de l'UNESCO depuis 1991 sous la référence 02/19/00755/C-AUTH."
+                : "Issued on 22 Thermidor Year III (9 August 1795) following an in-depth survey of the chiefdoms of the Ngambur Village people, this certificate attests to the authenticity of a collection of eight (08) tombstones. These stones, carved and erected by the skilled hands of the artisans of the time, were used by the elders of the village to mark the burials of notables, sages, and distinguished warriors. They stand as material witnesses to funerary rites, respect for the ancestors, and the collective memory of the Ngambur people. Stemming from an oral tradition transmitted from generation to generation and from testimonies gathered on site dating back to the pre-colonial period, they belong to the cultural and spiritual heritage of the Ngambur Village people. Signed by Village Chief NJPOYA NDEP ISSOFA and countersigned by expert KEGNA RIGOBERT, the document bears the official UNESCO — UNICOM Cameroon seal and has been registered with UNESCO since 1991 under reference 02/19/00755/C-AUTH."}
             </p>
           </div>
         </div>
@@ -686,7 +686,7 @@ function SpecialCertificatYamboyaResult({ lang }: { lang: "fr" | "en" }) {
           <div className="bg-muted p-3 sm:p-6 flex justify-center">
             <img
               src={CERTIFICAT_YAMBOYA_URL}
-              alt={isFr ? "Certificat d'authenticité UNESCO — 02/19/00755 — Village Yamboya" : "UNESCO certificate of authenticity — 02/19/00755 — Yamboya Village"}
+              alt={isFr ? "Certificat d'authenticité UNESCO — 02/19/00755 — Village Ngambur" : "UNESCO certificate of authenticity — 02/19/00755 — Ngambur Village"}
               className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
               loading="lazy"
             />
