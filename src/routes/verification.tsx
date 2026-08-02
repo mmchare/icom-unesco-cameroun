@@ -693,6 +693,93 @@ function SpecialCertificatYamboyaResult({ lang }: { lang: "fr" | "en" }) {
           </div>
         </div>
       </article>
+
+      <article className="border border-foreground mt-8">
+        <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
+          <p className="eyebrow !text-background">
+            ✓ {isFr ? "Historique de la collection" : "Collection history"}
+          </p>
+          <span className="font-mono text-xs">123-121-03-1920-CM</span>
+        </div>
+        <div className="p-6 space-y-4 text-sm leading-relaxed">
+          <p>
+            {isFr
+              ? "Notice historique n° 123-121-03-1920-CM (République du Cameroun — Paix, Travail, Patrie) consacrée à la collection de stèles en pierre NGAMBUR. Ethnie : NGAMBUR ; pays d'origine : Cameroun ; matériau : pierre ; hauteur : 30 à 40 cm ; poids : 20 à 40 kg ; datation : 1811."
+              : "Historical record no. 123-121-03-1920-CM (Republic of Cameroon — Peace, Work, Fatherland) devoted to the NGAMBUR stone stelae collection. Ethnic group: NGAMBUR; country of origin: Cameroon; material: stone; height: 30 to 40 cm; weight: 20 to 40 kg; dating: 1811."}
+          </p>
+          <p>
+            {isFr
+              ? "Description stylistique : la stèle porte un visage humain stylisé au nez plat, aux yeux en bouton et à la bouche absente, représentatif de l'art africain NGAMBUR. Sous le visage courent des rainures parallèles pouvant correspondre à des scarifications rituelles. La partie supérieure, noircie, révèle sous quelques éclats épars un grain clair, tandis que la partie inférieure — censée être enfouie — porte des pigments de teinte ocre."
+              : "Stylistic description: the stele bears a stylised human face with flat nose, button eyes and no mouth, representative of NGAMBUR African art. Parallel grooves run beneath the face, likely denoting ritual scarifications. The blackened upper part reveals a light grain beneath scattered chips, while the lower part — meant to be buried — carries ochre pigments."}
+          </p>
+          <p>
+            {isFr
+              ? "Fonction rituelle : ce type de sculpture sur pierre est fréquemment associé aux lieux de sépultures ou aux autels domestiques, mais peut également figurer des esprits ou des ancêtres auxquels un culte est voué. Les NGAMBUR forment en outre un symbole de statut et de pouvoir pour les anciens et les devins."
+              : "Ritual function: this type of stone sculpture is frequently associated with burial sites or domestic altars, but may also depict spirits or ancestors to whom worship is devoted. The NGAMBUR stelae also stand as symbols of status and power for elders and diviners."}
+          </p>
+          <p>
+            {isFr
+              ? "Contexte culturel : malgré leur petit nombre, les NGAMBUR (les « hommes », en fulani), installés sur les hauts plateaux du Nord-Ouest du Cameroun et du Nigéria oriental, ont créé un grand nombre de masques et de statues aisément identifiables. Comme les Mambila voisins, qui croient en un dieu créateur nommé Chang ou Nama, ils ne vénéraient que leurs ancêtres ; leurs chefs étaient ensevelis dans des greniers, comme le blé, afin de symboliser la prospérité."
+              : "Cultural context: despite their small numbers, the NGAMBUR (the \"men\" in Fulani), settled on the highlands of north-western Cameroon and eastern Nigeria, created a large body of readily identifiable masks and statues. Like the neighbouring Mambila, who believe in a creator god named Chang or Nama, they venerated only their ancestors; their chiefs were buried in granaries, like grain, to symbolise prosperity."}
+          </p>
+          <p>
+            {isFr
+              ? "Le document est authentifié par les empreintes digitales du Chef du village et d'un Notable, et porte le cachet « France Combattante — Chancellerie »."
+              : "The document is authenticated by the fingerprints of the Village Chief and a Notable, and bears the \"France Combattante — Chancellerie\" stamp."}
+          </p>
+        </div>
+        <div className="border-t border-foreground bg-muted p-3 sm:p-6 flex justify-center">
+          <img
+            src={HISTORIQUE_YAMBOYA_URL}
+            alt={isFr
+              ? "Historique 123-121-03-1920-CM de la collection de stèles en pierre Ngambur"
+              : "Historical record 123-121-03-1920-CM of the Ngambur stone stelae collection"}
+            className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
+            loading="lazy"
+          />
+        </div>
+      </article>
+
+      <article className="border border-foreground mt-8">
+        <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
+          <p className="eyebrow !text-background">
+            ✓ {isFr ? "Acte d'authenticité original" : "Original deed of authenticity"}
+          </p>
+          <span className="font-mono text-xs">1802</span>
+        </div>
+        <div className="p-6 space-y-4 text-sm leading-relaxed">
+          <p>
+            {isFr
+              ? "Acte d'authenticité original rédigé sur papier d'écorce, aujourd'hui fragmentaire (bords érodés, forte patine brune). Le feuillet porte l'en-tête « République Fédérale du Cameroun » et, en regard, « Village de l'Ouest — NGAMBOUR », suivi de la mention « CERTIFICAT D'AUTHENTICITÉ »."
+              : "Original deed of authenticity written on bark paper, now fragmentary (eroded edges, deep brown patina). The leaf bears the heading \"Federal Republic of Cameroon\" and, opposite, \"West Village — NGAMBOUR\", followed by the words \"CERTIFICATE OF AUTHENTICITY\"."}
+          </p>
+          <p>
+            {isFr
+              ? "Le texte, établi lors d'un passage dans le village de l'Ouest (NGAMBOUR) en 1802, fait état de la découverte d'objets anciens authentifiés du village, dont un ensemble de pierres tombales représentatives de la culture NGAMBOUR. Il précise que les chefferies du peuple NGAMBOUR ont cédé cette collection de six (06) pierres tombales afin de doter le village d'électricité et d'eau."
+              : "The text, drawn up during a visit to the western village (NGAMBOUR) in 1802, records the discovery of authenticated ancient objects from the village, including a set of tombstones representative of NGAMBOUR culture. It states that the chiefdoms of the NGAMBOUR people released this collection of six (06) tombstones in order to bring electricity and water to the village."}
+          </p>
+          <p>
+            {isFr
+              ? "L'acte conclut à l'établissement d'un certificat d'authenticité pour cette collection de 6 pièces au profit de la communauté du village NGAMBOUR, « en foi de quoi le présent document est établi pour servir et valoir ce que de droit ». Il porte les signatures de l'Expert, du Chargé du patrimoine et du Chef du village."
+              : "The deed concludes with the issuance of a certificate of authenticity for this collection of 6 pieces on behalf of the NGAMBOUR village community, \"in witness whereof the present document is issued to serve as of right\". It bears the signatures of the Expert, the Heritage Officer and the Village Chief."}
+          </p>
+          <p>
+            {isFr
+              ? "État de conservation : support fragilisé, encre pâlie mais lisible. Cette pièce constitue la source primaire du dossier 02/19/00755/C-AUTH et confirme la chaîne de provenance coutumière de la collection."
+              : "Condition: weakened support, faded but legible ink. This piece is the primary source of file 02/19/00755/C-AUTH and confirms the customary chain of provenance of the collection."}
+          </p>
+        </div>
+        <div className="border-t border-foreground bg-muted p-3 sm:p-6 flex justify-center">
+          <img
+            src={ACTE_YAMBOYA_URL}
+            alt={isFr
+              ? "Acte d'authenticité original sur papier d'écorce — dossier 02/19/00755"
+              : "Original deed of authenticity on bark paper — file 02/19/00755"}
+            className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
+            loading="lazy"
+          />
+        </div>
+      </article>
     </div>
   );
 }
