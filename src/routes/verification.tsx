@@ -12,6 +12,8 @@ const HISTORIQUE_NGAMBE_URL = "/documents/historique-ngambe-tikar.jpg";
 const CERTIFICAT_YAMBOYA_URL = "/documents/certificat-02-19-00755.jpg";
 const CERTIFICAT_MANFUT_URL = "/documents/certificat-05-12-00421.jpg";
 const CERTIFICAT_NGAMBUR_URL = "/documents/certificat-04-13-00329.webp";
+const HISTORIQUE_NGAMBUR_URL = "/documents/historique-ngambur-00329.jpg";
+const ACTE_NGAMBUR_URL = "/documents/acte-authenticite-ngambur-00329.jpg";
 
 
 const SPECIAL_CERTIFICAT_NGAMBUR_REF = "041300329";
@@ -503,6 +505,83 @@ function SpecialCertificatNgamburResult({
             />
           </div>
 
+        </div>
+      </article>
+
+      <article className="border border-foreground mt-8">
+        <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
+          <p className="eyebrow !text-background">
+            ✓ {isFr ? "Historique de la collection" : "Collection history"}
+          </p>
+          <span className="font-mono text-xs">123-12-02-2016-CM</span>
+        </div>
+        <div className="p-6 space-y-4 text-sm leading-relaxed">
+          <p>
+            {isFr
+              ? "Notice historique n° 123-12-02-2016-CM établie par les services du patrimoine (République du Cameroun — Paix, Travail, Patrie) et consacrée à la collection de pierres tombales NYAMBOYA. Classification : MONOLITHE ; groupe culturel : Adamaoua — Cameroun, Nyamboya, chefferie de Bakim ; matière : pierre (stéatite locale) ; datation : 1795 ans ; dimensions moyennes : H = 60 cm — L = 30 cm."
+              : "Historical record no. 123-12-02-2016-CM issued by the heritage services (Republic of Cameroon — Peace, Work, Fatherland) and devoted to the NYAMBOYA tombstone collection. Classification: MONOLITH; cultural group: Adamawa — Cameroon, Nyamboya, Bakim chiefdom; material: stone (local steatite); dating: 1795 years; average dimensions: H = 60 cm — W = 30 cm."}
+          </p>
+          <p>
+            {isFr
+              ? "La notice replace ces monolithes dans la grande tradition africaine de la sculpture sur pierre, des monolithes de Gohitafla aux statues nomoli, en passant par les mégalithes d'Akwanshi taillés le long de la Cross River (Nigéria/Cameroun). Chez les Nyamboya de Bakim, les pierres dressées servaient d'intermédiaires avec les ancêtres et de repères territoriaux."
+              : "The record places these monoliths within the broader African tradition of stone sculpture, from the Gohitafla monoliths to the nomoli figures and the Akwanshi megaliths carved along the Cross River (Nigeria/Cameroon). Among the Nyamboya of Bakim, the standing stones served as intermediaries with the ancestors and as territorial markers."}
+          </p>
+          <p>
+            {isFr
+              ? "Technique : taille, ciselage, lissage et polissage de la pierre naturelle (stéatite, serpentine, granit, calcaire). Chaque pièce est façonnée à la main, les lignes et la texture naturelles guidant le dessin ; le résultat est un ensemble de bustes stylisés, de figures animales et du symbole dit du « penseur », chaque exemplaire demeurant unique."
+              : "Technique: carving, chiselling, smoothing and polishing of natural stone (steatite, serpentine, granite, limestone). Each piece is hand-worked, with the stone's natural lines and texture guiding the design; the result is a set of stylised busts, animal figures and the so-called \"thinker\" symbol, each example remaining unique."}
+          </p>
+          <p>
+            {isFr
+              ? "Le document est authentifié par les empreintes digitales du Chef du village, d'un Notable et du Sage, et porte le cachet « France Combattante — Chancellerie »."
+              : "The document is authenticated by the fingerprints of the Village Chief, a Notable and the Elder, and bears the \"France Combattante — Chancellerie\" stamp."}
+          </p>
+        </div>
+        <div className="border-t border-foreground bg-muted p-3 sm:p-6 flex justify-center">
+          <img
+            src={HISTORIQUE_NGAMBUR_URL}
+            alt={isFr
+              ? "Historique 123-12-02-2016-CM de la collection en pierre tombale Nyamboya"
+              : "Historical record 123-12-02-2016-CM of the Nyamboya tombstone collection"}
+            className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
+            loading="lazy"
+          />
+        </div>
+      </article>
+
+      <article className="border border-foreground mt-8">
+        <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
+          <p className="eyebrow !text-background">
+            ✓ {isFr ? "Acte d'authenticité original" : "Original deed of authenticity"}
+          </p>
+          <span className="font-mono text-xs">1808</span>
+        </div>
+        <div className="p-6 space-y-4 text-sm leading-relaxed">
+          <p>
+            {isFr
+              ? "Acte d'authenticité original rédigé sur papier d'écorce, aujourd'hui fragmentaire et fortement patiné (lacune centrale, bords érodés). Le feuillet, photographié au verso, porte l'en-tête « République Fédérale du Cameroun » et la mention « CERTIFICAT D'AUTHENTICITÉ »."
+              : "Original deed of authenticity written on bark paper, now fragmentary and heavily patinated (central loss, eroded edges). The leaf, photographed from the reverse, bears the heading \"Federal Republic of Cameroon\" and the words \"CERTIFICATE OF AUTHENTICITY\"."}
+          </p>
+          <p>
+            {isFr
+              ? "Le texte relate la visite des chefferies effectuée dans les années 1808 auprès du village, la collecte des pierres conservées par la communauté et la remise des monolithes au Chargé de patrimoine. Y figurent les mentions du Chef du village et les noms des dépositaires : EYAMBEL GUSTAVE, MBA BERNARD et ODZEBOO."
+              : "The text recounts the visit to the chiefdoms carried out in the 1808s, the gathering of the stones kept by the community and the handing over of the monoliths to the Heritage Officer. It records the Village Chief and the names of the custodians: EYAMBEL GUSTAVE, MBA BERNARD and ODZEBOO."}
+          </p>
+          <p>
+            {isFr
+              ? "État de conservation : support fragilisé, encre pâlie mais lisible par transparence. Cette pièce constitue la source primaire du dossier 04/13/00329/C-AUTH et confirme la chaîne de provenance coutumière de la collection."
+              : "Condition: weakened support, faded ink still legible by transparency. This piece is the primary source of file 04/13/00329/C-AUTH and confirms the customary chain of provenance of the collection."}
+          </p>
+        </div>
+        <div className="border-t border-foreground bg-muted p-3 sm:p-6 flex justify-center">
+          <img
+            src={ACTE_NGAMBUR_URL}
+            alt={isFr
+              ? "Acte d'authenticité original sur papier d'écorce — dossier 04/13/00329"
+              : "Original deed of authenticity on bark paper — file 04/13/00329"}
+            className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
+            loading="lazy"
+          />
         </div>
       </article>
     </div>
