@@ -12,6 +12,8 @@ const HISTORIQUE_NGAMBE_URL = "/documents/historique-ngambe-tikar.jpg";
 const CERTIFICAT_YAMBOYA_URL = "/documents/certificat-02-19-00755.jpg";
 const CERTIFICAT_MANFUT_URL = "/documents/certificat-05-12-00421.jpg";
 const CERTIFICAT_NGAMBUR_URL = "/documents/certificat-04-13-00329.webp";
+const HISTORIQUE_NGAMBUR_URL = "/documents/historique-ngambur-00329.jpg";
+const ACTE_NGAMBUR_URL = "/documents/acte-authenticite-ngambur-00329.jpg";
 
 
 const SPECIAL_CERTIFICAT_NGAMBUR_REF = "041300329";
