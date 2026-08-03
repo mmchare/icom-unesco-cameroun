@@ -382,8 +382,8 @@ function SpecialCertificatNgamburResult({
           <img
             src={COLLECTION_NGAMBUR_URL}
             alt={isFr
-              ? "Les six pierres tombales du Village Ngambur photographiées en place, dossier 04/13/00329"
-              : "The six Ngambur Village tombstones photographed in situ, file 04/13/00329"}
+              ? "Les six pierres tombales du Village Yamboya photographiées en place, dossier 04/13/00329"
+              : "The six Yamboya Village tombstones photographed in situ, file 04/13/00329"}
             className="block w-full max-w-3xl h-auto border border-border shadow-lg"
             loading="lazy"
           />
@@ -391,8 +391,8 @@ function SpecialCertificatNgamburResult({
         <div className="p-6 space-y-4 text-sm leading-relaxed">
           <p>
             {isFr
-              ? "Photographie d'expertise de la collection certifiée : les six (06) pierres tombales du Village Ngambur, présentées plantées dans un sol latéritique ocre conformément à leur mode d'implantation coutumier, seule la partie sculptée émergeant du sol."
-              : "Expert photograph of the certified collection: the six (06) Ngambur Village tombstones, shown planted in ochre lateritic soil in accordance with their customary setting, with only the carved section emerging from the ground."}
+              ? "Photographie d'expertise de la collection certifiée : les six (06) pierres tombales du Village Yamboya, présentées plantées dans un sol latéritique ocre conformément à leur mode d'implantation coutumier, seule la partie sculptée émergeant du sol."
+              : "Expert photograph of the certified collection: the six (06) Yamboya Village tombstones, shown planted in ochre lateritic soil in accordance with their customary setting, with only the carved section emerging from the ground."}
           </p>
           <p>
             {isFr
@@ -427,8 +427,8 @@ function SpecialCertificatNgamburResult({
 
             <p className="mt-1">
               {isFr
-                ? "Certificat d'authenticité — Collection de pierres tombales du Village Ngambur"
-                : "Certificate of authenticity — Ngambur Village tombstones collection"}
+                ? "Certificat d'authenticité — Collection de pierres tombales du Village Yamboya"
+                : "Certificate of authenticity — Yamboya Village tombstones collection"}
             </p>
           </div>
 
@@ -457,8 +457,8 @@ function SpecialCertificatNgamburResult({
 
             <p className="mt-1">
               {isFr
-                ? "Village Ngambur — Autorités coutumières du Cameroun"
-                : "Ngambur Village — Customary authorities of Cameroon"}
+                ? "Village Yamboya — Autorités coutumières du Cameroun"
+                : "Yamboya Village — Customary authorities of Cameroon"}
             </p>
           </div>
 
@@ -487,8 +487,8 @@ function SpecialCertificatNgamburResult({
 
               <p className="text-sm text-muted-foreground">
                 {isFr
-                  ? "Autorité coutumière — Village Ngambur"
-                  : "Customary authority — Ngambur Village"}
+                  ? "Autorité coutumière — Village Yamboya"
+                  : "Customary authority — Yamboya Village"}
               </p>
             </div>
 
@@ -533,15 +533,15 @@ function SpecialCertificatNgamburResult({
 
             <p className="mt-2 text-sm leading-relaxed">
               {isFr
-                ? "Établi le 13 avril 1802, ce certificat atteste de l'authenticité d'une collection de six (06) pierres tombales traditionnelles provenant du Village Ngambur. Conservées comme témoins des pratiques funéraires anciennes de la communauté, ces pièces présentent un intérêt historique, culturel et patrimonial majeur. Leur étude a permis de documenter les traditions locales ainsi que les savoir-faire associés à leur réalisation. Cette collection est enregistrée auprès de l'UNESCO depuis 1991 sous la référence 04/13/00329/C-AUTH. Le présent document constitue l'attestation officielle de cette authentification et de son inscription dans les archives patrimoniales."
-                : "Issued on 13 April 1802, this certificate attests to the authenticity of a collection of six (06) traditional tombstones originating from Ngambur Village. Preserved as witnesses to the community's ancestral funerary traditions, these objects possess significant historical and cultural value. The collection has been registered with UNESCO since 1991 under reference 04/13/00329/C-AUTH."}
+                ? "Établi le 13 avril 1802, ce certificat atteste de l'authenticité d'une collection de six (06) pierres tombales traditionnelles provenant du Village Yamboya. Conservées comme témoins des pratiques funéraires anciennes de la communauté, ces pièces présentent un intérêt historique, culturel et patrimonial majeur. Leur étude a permis de documenter les traditions locales ainsi que les savoir-faire associés à leur réalisation. Cette collection est enregistrée auprès de l'UNESCO depuis 1991 sous la référence 04/13/00329/C-AUTH. Le présent document constitue l'attestation officielle de cette authentification et de son inscription dans les archives patrimoniales."
+                : "Issued on 13 April 1802, this certificate attests to the authenticity of a collection of six (06) traditional tombstones originating from Yamboya Village. Preserved as witnesses to the community's ancestral funerary traditions, these objects possess significant historical and cultural value. The collection has been registered with UNESCO since 1991 under reference 04/13/00329/C-AUTH."}
             </p>
           </div>
 
           <div className="pt-6 border-t border-border">
             <img
               src={CERTIFICAT_NGAMBUR_URL}
-              alt="Certificat Village Ngambur"
+              alt="Certificat Village Yamboya"
               className="w-full rounded border"
             />
           </div>
