@@ -1196,8 +1196,8 @@ function SpecialCertificatManfutResult({ lang }: { lang: "fr" | "en" }) {
         <div className="p-6 space-y-4 text-sm leading-relaxed">
           <p>
             {isFr
-              ? "Photographie d'expertise de la collection certifiée : les huit (08) pierres tombales du Village Manfut, alignées sur un sol latéritique ocre devant une bordure de terre compactée. Chaque stèle porte un visage humain stylisé gravé dans la pierre locale — traits épurés, yeux en bouton ou ovales, nez plat, bouche suggérée — conforme à la tradition sculpturale Mambila de la région de l'Ouest-Tikar."
-              : "Expert photograph of the certified collection: the eight (08) tombstones of Manfut Village, lined up on ochre lateritic soil in front of a compacted earth ridge. Each stele bears a stylised human face carved in local stone — clean features, button or oval eyes, flat nose, suggested mouth — in keeping with the Mambila sculptural tradition of the West-Tikar region."}
+              ? "Photographie d'expertise de la collection certifiée : les huit (08) pierres tombales du Village Mambila, alignées sur un sol latéritique ocre devant une bordure de terre compactée. Chaque stèle porte un visage humain stylisé gravé dans la pierre locale — traits épurés, yeux en bouton ou ovales, nez plat, bouche suggérée — conforme à la tradition sculpturale Mambila de la région de l'Ouest-Tikar."
+              : "Expert photograph of the certified collection: the eight (08) tombstones of Mambila Village, lined up on ochre lateritic soil in front of a compacted earth ridge. Each stele bears a stylised human face carved in local stone — clean features, button or oval eyes, flat nose, suggested mouth — in keeping with the Mambila sculptural tradition of the West-Tikar region."}
           </p>
           <p>
             {isFr
