@@ -559,13 +559,13 @@ function SpecialCertificatNgamburResult({
         <div className="p-6 space-y-4 text-sm leading-relaxed">
           <p>
             {isFr
-              ? "Notice historique n° 123-12-02-2016-CM établie par les services du patrimoine (République du Cameroun — Paix, Travail, Patrie) et consacrée à la collection de pierres tombales NYAMBOYA. Classification : MONOLITHE ; groupe culturel : Adamaoua — Cameroun, Nyamboya, chefferie de Bakim ; matière : pierre (stéatite locale) ; datation : 1795 ans ; dimensions moyennes : H = 60 cm — L = 30 cm."
-              : "Historical record no. 123-12-02-2016-CM issued by the heritage services (Republic of Cameroon — Peace, Work, Fatherland) and devoted to the NYAMBOYA tombstone collection. Classification: MONOLITH; cultural group: Adamawa — Cameroon, Nyamboya, Bakim chiefdom; material: stone (local steatite); dating: 1795 years; average dimensions: H = 60 cm — W = 30 cm."}
+              ? "Notice historique n° 123-12-02-2016-CM établie par les services du patrimoine (République du Cameroun — Paix, Travail, Patrie) et consacrée à la collection de pierres tombales YAMBOYA. Classification : MONOLITHE ; groupe culturel : Adamaoua — Cameroun, Yamboya, chefferie de Bakim ; matière : pierre (stéatite locale) ; datation : 1795 ans ; dimensions moyennes : H = 60 cm — L = 30 cm."
+              : "Historical record no. 123-12-02-2016-CM issued by the heritage services (Republic of Cameroon — Peace, Work, Fatherland) and devoted to the YAMBOYA tombstone collection. Classification: MONOLITH; cultural group: Adamawa — Cameroon, Yamboya, Bakim chiefdom; material: stone (local steatite); dating: 1795 years; average dimensions: H = 60 cm — W = 30 cm."}
           </p>
           <p>
             {isFr
-              ? "La notice replace ces monolithes dans la grande tradition africaine de la sculpture sur pierre, des monolithes de Gohitafla aux statues nomoli, en passant par les mégalithes d'Akwanshi taillés le long de la Cross River (Nigéria/Cameroun). Chez les Nyamboya de Bakim, les pierres dressées servaient d'intermédiaires avec les ancêtres et de repères territoriaux."
-              : "The record places these monoliths within the broader African tradition of stone sculpture, from the Gohitafla monoliths to the nomoli figures and the Akwanshi megaliths carved along the Cross River (Nigeria/Cameroon). Among the Nyamboya of Bakim, the standing stones served as intermediaries with the ancestors and as territorial markers."}
+              ? "La notice replace ces monolithes dans la grande tradition africaine de la sculpture sur pierre, des monolithes de Gohitafla aux statues nomoli, en passant par les mégalithes d'Akwanshi taillés le long de la Cross River (Nigéria/Cameroun). Chez les Yamboya de Bakim, les pierres dressées servaient d'intermédiaires avec les ancêtres et de repères territoriaux."
+              : "The record places these monoliths within the broader African tradition of stone sculpture, from the Gohitafla monoliths to the nomoli figures and the Akwanshi megaliths carved along the Cross River (Nigeria/Cameroon). Among the Yamboya of Bakim, the standing stones served as intermediaries with the ancestors and as territorial markers."}
           </p>
           <p>
             {isFr
@@ -582,8 +582,8 @@ function SpecialCertificatNgamburResult({
           <img
             src={HISTORIQUE_NGAMBUR_URL}
             alt={isFr
-              ? "Historique 123-12-02-2016-CM de la collection en pierre tombale Nyamboya"
-              : "Historical record 123-12-02-2016-CM of the Nyamboya tombstone collection"}
+              ? "Historique 123-12-02-2016-CM de la collection en pierre tombale Yamboya"
+              : "Historical record 123-12-02-2016-CM of the Yamboya tombstone collection"}
             className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
             loading="lazy"
           />
@@ -616,7 +616,7 @@ function SpecialCertificatNgamburResult({
         </div>
         <div className="border-t border-foreground bg-muted p-3 sm:p-6 flex justify-center">
           <img
-            src={ACTE_NGAMBUR_URL}
+            src={ACTE_MANFUT_URL}
             alt={isFr
               ? "Acte d'authenticité original sur papier d'écorce — dossier 04/13/00329"
               : "Original deed of authenticity on bark paper — file 04/13/00329"}
