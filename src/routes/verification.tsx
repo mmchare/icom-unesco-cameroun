@@ -18,6 +18,7 @@ const ACTE_MANFUT_URL = "/documents/acte-authenticite-manfut-00421.jpg";
 const CERTIFICAT_NGAMBUR_URL = "/documents/certificat-04-13-00329.webp";
 const HISTORIQUE_NGAMBUR_URL = "/documents/historique-ngambur-00329.jpg";
 const ACTE_NGAMBUR_URL = "/documents/acte-authenticite-ngambur-00329.jpg";
+const COLLECTION_NGAMBUR_URL = "/documents/collection-ngambur-00329.jpg";
 
 
 const SPECIAL_CERTIFICAT_NGAMBUR_REF = "041300329";
@@ -370,6 +371,42 @@ function SpecialCertificatNgamburResult({
 
   return (
     <div className="mt-12">
+      <article className="border border-foreground mb-8">
+        <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
+          <p className="eyebrow !text-background">
+            ✓ {isFr ? "Constat visuel de la collection" : "Visual record of the collection"}
+          </p>
+          <span className="font-mono text-xs">04/13/00329</span>
+        </div>
+        <div className="border-b border-foreground bg-muted p-3 sm:p-6 flex justify-center">
+          <img
+            src={COLLECTION_NGAMBUR_URL}
+            alt={isFr
+              ? "Les six pierres tombales du Village Ngambur photographiées en place, dossier 04/13/00329"
+              : "The six Ngambur Village tombstones photographed in situ, file 04/13/00329"}
+            className="block w-full max-w-3xl h-auto border border-border shadow-lg"
+            loading="lazy"
+          />
+        </div>
+        <div className="p-6 space-y-4 text-sm leading-relaxed">
+          <p>
+            {isFr
+              ? "Photographie d'expertise de la collection certifiée : les six (06) pierres tombales du Village Ngambur, présentées plantées dans un sol latéritique ocre conformément à leur mode d'implantation coutumier, seule la partie sculptée émergeant du sol."
+              : "Expert photograph of the certified collection: the six (06) Ngambur Village tombstones, shown planted in ochre lateritic soil in accordance with their customary setting, with only the carved section emerging from the ground."}
+          </p>
+          <p>
+            {isFr
+              ? "Observations : chaque monolithe porte un visage humain stylisé — nez plat, yeux en bouton, bouche absente ou à peine indiquée — traité en bas-relief peu profond. Les hauteurs visibles s'échelonnent d'environ 20 à 45 cm ; la pierre, de grain clair, présente une patine différenciée entre la partie exposée et la partie enfouie, marquée de pigments ocre. Deux pièces conservent des rainures parallèles interprétées comme scarifications rituelles."
+              : "Observations: each monolith bears a stylised human face — flat nose, button eyes, absent or barely indicated mouth — worked in shallow relief. Visible heights range from roughly 20 to 45 cm; the light-grained stone shows a differentiated patina between the exposed and buried sections, the latter marked with ochre pigments. Two pieces retain parallel grooves read as ritual scarifications."}
+          </p>
+          <p>
+            {isFr
+              ? "Conclusion de l'expert : l'homogénéité stylistique, la nature du matériau et l'usure des surfaces sont cohérentes avec la notice historique n° 123-12-02-2016-CM et avec l'acte d'authenticité original du dossier 04/13/00329/C-AUTH."
+              : "Expert conclusion: the stylistic homogeneity, the nature of the material and the surface wear are consistent with historical record no. 123-12-02-2016-CM and with the original deed of authenticity of file 04/13/00329/C-AUTH."}
+          </p>
+        </div>
+      </article>
+
       <article className="border border-foreground">
         <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
           <p className="eyebrow !text-background">
