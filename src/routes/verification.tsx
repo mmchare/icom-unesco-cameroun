@@ -645,8 +645,8 @@ function SpecialCertificatYamboyaResult({ lang }: { lang: "fr" | "en" }) {
           <img
             src={COLLECTION_YAMBOYA_URL}
             alt={isFr
-              ? "Les huit pierres tombales du Village Ngambur (Yamboya) photographiées en place, dossier 02/19/00755"
-              : "The eight tombstones of Ngambur Village (Yamboya) photographed in situ, file 02/19/00755"}
+              ? "Les huit pierres tombales du Village Ngambur photographiées en place, dossier 02/19/00755"
+              : "The eight tombstones of Ngambur Village photographed in situ, file 02/19/00755"}
             className="block w-full max-w-3xl h-auto border border-border shadow-lg"
             loading="lazy"
           />
@@ -654,8 +654,8 @@ function SpecialCertificatYamboyaResult({ lang }: { lang: "fr" | "en" }) {
         <div className="p-6 space-y-4 text-sm leading-relaxed">
           <p>
             {isFr
-              ? "Photographie d'expertise de la collection certifiée : les huit (08) pierres tombales du Village Ngambur (Yamboya), alignées sur un sol latéritique ocre devant un couvert végétal. Chaque stèle présente un visage humain stylisé — yeux en bouton, nez plat, bouche absente — gravé dans la pierre locale selon la tradition NGAMBUR. La disposition en file respecte le protocole de documentation appliqué lors de l'enquête de 1795."
-              : "Expert photograph of the certified collection: the eight (08) tombstones of Ngambur Village (Yamboya), lined up on ochre lateritic soil in front of vegetation. Each stele bears a stylised human face — button eyes, flat nose, absent mouth — carved in local stone according to NGAMBUR tradition. The row arrangement follows the documentation protocol applied during the 1795 survey."}
+              ? "Photographie d'expertise de la collection certifiée : les huit (08) pierres tombales du Village Ngambur, alignées sur un sol latéritique ocre devant un couvert végétal. Chaque stèle présente un visage humain stylisé — yeux en bouton, nez plat, bouche absente — gravé dans la pierre locale selon la tradition NGAMBUR. La disposition en file respecte le protocole de documentation appliqué lors de l'enquête de 1795."
+              : "Expert photograph of the certified collection: the eight (08) tombstones of Ngambur Village, lined up on ochre lateritic soil in front of vegetation. Each stele bears a stylised human face — button eyes, flat nose, absent mouth — carved in local stone according to NGAMBUR tradition. The row arrangement follows the documentation protocol applied during the 1795 survey."}
           </p>
           <p>
             {isFr
