@@ -1185,8 +1185,8 @@ function SpecialCertificatManfutResult({ lang }: { lang: "fr" | "en" }) {
             <p className="eyebrow">{isFr ? "Type de document" : "Document type"}</p>
             <p className="mt-1 text-base">
               {isFr
-                ? "Certificat d'authenticité — Collection de pierres tombales du Village Manfut"
-                : "Certificate of authenticity — Manfut Village tombstones collection"}
+                ? "Certificat d'authenticité — Collection de pierres tombales du Village Mambila"
+                : "Certificate of authenticity — Mambila Village tombstones collection"}
             </p>
           </div>
 
@@ -1204,8 +1204,8 @@ function SpecialCertificatManfutResult({ lang }: { lang: "fr" | "en" }) {
             <p className="eyebrow">{isFr ? "Origine" : "Origin"}</p>
             <p className="mt-1 text-base">
               {isFr
-                ? "Village Manfut — Autorités coutumières, Cameroun"
-                : "Manfut Village — Customary authorities, Cameroon"}
+                ? "Village Mambila — Autorités coutumières, Cameroun"
+                : "Mambila Village — Customary authorities, Cameroon"}
             </p>
           </div>
 
@@ -1221,7 +1221,7 @@ function SpecialCertificatManfutResult({ lang }: { lang: "fr" | "en" }) {
               <p className="eyebrow text-accent">{isFr ? "Chef du village" : "Village chief"}</p>
               <p className="mt-2 font-medium">MARIOUM Inoussa</p>
               <p className="text-sm text-muted-foreground mt-1">
-                {isFr ? "Autorité coutumière — Village Manfut" : "Customary authority — Manfut Village"}
+                {isFr ? "Autorité coutumière — Village Mambila" : "Customary authority — Mambila Village"}
               </p>
             </div>
             <div>
@@ -1244,8 +1244,8 @@ function SpecialCertificatManfutResult({ lang }: { lang: "fr" | "en" }) {
             <p className="eyebrow">{isFr ? "Description" : "Description"}</p>
             <p className="mt-2 text-sm leading-relaxed">
               {isFr
-                ? "Établi le 14 brumaire An XIII (5 novembre 1805) à la suite d'une enquête approfondie menée à la demande des autorités coutumières du Village Manfut, ce certificat atteste de l'authenticité d'une collection de huit (08) pierres tombales. Taillées à la main dans des matériaux locaux, ces pierres portent les signes et symboles traditionnels propres aux ancêtres du peuple du Village Manfut. Elles témoignent des pratiques funéraires, du respect des défunts et de la mémoire collective transmise de génération en génération. Ces objets constituent un patrimoine culturel matériel et spirituel de grande valeur historique, identitaire et sociale pour le peuple du Village Manfut. Signé par le Chef du village MARIOUM Inoussa et contresigné par l'expert MOUNGABE FEDERIC, le document porte le tampon officiel UNESCO — UNICOM Cameroon et est enregistré auprès de l'UNESCO depuis 1991 sous la référence 05/12/00421/C-AUTH."
-                : "Issued on 14 Brumaire Year XIII (5 November 1805) following an in-depth survey conducted at the request of the customary authorities of Manfut Village, this certificate attests to the authenticity of a collection of eight (08) tombstones. Hand-carved from local materials, these stones bear the traditional signs and symbols specific to the ancestors of the Manfut Village people. They bear witness to funerary practices, respect for the deceased, and the collective memory passed down from generation to generation. These objects constitute a material and spiritual cultural heritage of great historical, identity, and social value for the people of Manfut Village. Signed by Village Chief MARIOUM Inoussa and countersigned by expert MOUNGABE FEDERIC, the document bears the official UNESCO — UNICOM Cameroon seal and has been registered with UNESCO since 1991 under reference 05/12/00421/C-AUTH."}
+                ? "Établi le 14 brumaire An XIII (5 novembre 1805) à la suite d'une enquête approfondie menée à la demande des autorités coutumières du Village Mambila, ce certificat atteste de l'authenticité d'une collection de huit (08) pierres tombales. Taillées à la main dans des matériaux locaux, ces pierres portent les signes et symboles traditionnels propres aux ancêtres du peuple du Village Mambila. Elles témoignent des pratiques funéraires, du respect des défunts et de la mémoire collective transmise de génération en génération. Ces objets constituent un patrimoine culturel matériel et spirituel de grande valeur historique, identitaire et sociale pour le peuple du Village Mambila. Signé par le Chef du village MARIOUM Inoussa et contresigné par l'expert MOUNGABE FEDERIC, le document porte le tampon officiel UNESCO — UNICOM Cameroon et est enregistré auprès de l'UNESCO depuis 1991 sous la référence 05/12/00421/C-AUTH."
+                : "Issued on 14 Brumaire Year XIII (5 November 1805) following an in-depth survey conducted at the request of the customary authorities of Mambila Village, this certificate attests to the authenticity of a collection of eight (08) tombstones. Hand-carved from local materials, these stones bear the traditional signs and symbols specific to the ancestors of the Mambila Village people. They bear witness to funerary practices, respect for the deceased, and the collective memory passed down from generation to generation. These objects constitute a material and spiritual cultural heritage of great historical, identity, and social value for the people of Mambila Village. Signed by Village Chief MARIOUM Inoussa and countersigned by expert MOUNGABE FEDERIC, the document bears the official UNESCO — UNICOM Cameroon seal and has been registered with UNESCO since 1991 under reference 05/12/00421/C-AUTH."}
             </p>
           </div>
         </div>
@@ -1262,7 +1262,7 @@ function SpecialCertificatManfutResult({ lang }: { lang: "fr" | "en" }) {
           <div className="bg-muted p-3 sm:p-6 flex justify-center">
             <img
               src={CERTIFICAT_MANFUT_URL}
-              alt={isFr ? "Certificat d'authenticité UNESCO — 05/12/00421 — Village Manfut" : "UNESCO certificate of authenticity — 05/12/00421 — Manfut Village"}
+              alt={isFr ? "Certificat d'authenticité UNESCO — 05/12/00421 — Village Mambila" : "UNESCO certificate of authenticity — 05/12/00421 — Mambila Village"}
               className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
               loading="lazy"
             />
@@ -1280,8 +1280,8 @@ function SpecialCertificatManfutResult({ lang }: { lang: "fr" | "en" }) {
         <div className="p-6 space-y-4 text-sm leading-relaxed">
           <p>
             {isFr
-              ? "Notice historique n° 123-121-03-1990-CM (République du Cameroun — Paix, Travail, Patrie) consacrée à la collection de stèles en pierre Mambila. Ethnie : MANFUT (Mambila) ; pays d'origine : Cameroun ; matériau : pierre ; hauteur : 30 à 40 cm ; poids : 20 à 40 kg ; datation : 1825."
-              : "Historical record no. 123-121-03-1990-CM (Republic of Cameroon — Peace, Work, Fatherland) devoted to the Mambila stone stelae collection. Ethnic group: MANFUT (Mambila); country of origin: Cameroon; material: stone; height: 30 to 40 cm; weight: 20 to 40 kg; dating: 1825."}
+              ? "Notice historique n° 123-121-03-1990-CM (République du Cameroun — Paix, Travail, Patrie) consacrée à la collection de stèles en pierre Mambila. Ethnie : Mambila ; pays d'origine : Cameroun ; matériau : pierre ; hauteur : 30 à 40 cm ; poids : 20 à 40 kg ; datation : 1825."
+              : "Historical record no. 123-121-03-1990-CM (Republic of Cameroon — Peace, Work, Fatherland) devoted to the Mambila stone stelae collection. Ethnic group: Mambila; country of origin: Cameroon; material: stone; height: 30 to 40 cm; weight: 20 to 40 kg; dating: 1825."}
           </p>
           <p>
             {isFr
