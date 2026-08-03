@@ -20,6 +20,8 @@ const HISTORIQUE_NGAMBUR_URL = "/documents/historique-ngambur-00329.jpg";
 const ACTE_NGAMBUR_URL = "/documents/acte-authenticite-ngambur-00329.jpg";
 const COLLECTION_NGAMBUR_URL = "/documents/collection-ngambur-00329.jpg";
 const COLLECTION_YAMBOYA_URL = "/documents/collection-yamboya-00755.jpg";
+const COLLECTION_MANFUT_URL = "/documents/collection-manfut-00421.jpg";
+
 
 
 const SPECIAL_CERTIFICAT_NGAMBUR_REF = "041300329";
@@ -1174,7 +1176,39 @@ function SpecialCertificatManfutResult({ lang }: { lang: "fr" | "en" }) {
   const isFr = lang === "fr";
   return (
     <div className="mt-12">
+      <article className="border border-foreground mb-8">
+        <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
+          <p className="eyebrow !text-background">
+            ✓ {isFr ? "Constat visuel de la collection" : "Visual record of the collection"}
+          </p>
+          <span className="font-mono text-xs">05/12/00421/C-AUTH</span>
+        </div>
+        <div className="border-b border-foreground bg-muted p-3 sm:p-6 flex justify-center">
+          <img
+            src={COLLECTION_MANFUT_URL}
+            alt={isFr
+              ? "Les huit pierres tombales du Village Manfut photographiées en place, dossier 05/12/00421"
+              : "The eight tombstones of Manfut Village photographed in situ, file 05/12/00421"}
+            className="block w-full max-w-3xl h-auto border border-border shadow-lg"
+            loading="lazy"
+          />
+        </div>
+        <div className="p-6 space-y-4 text-sm leading-relaxed">
+          <p>
+            {isFr
+              ? "Photographie d'expertise de la collection certifiée : les huit (08) pierres tombales du Village Manfut, alignées sur un sol latéritique ocre devant une bordure de terre compactée. Chaque stèle porte un visage humain stylisé gravé dans la pierre locale — traits épurés, yeux en bouton ou ovales, nez plat, bouche suggérée — conforme à la tradition sculpturale Mambila de la région de l'Ouest-Tikar."
+              : "Expert photograph of the certified collection: the eight (08) tombstones of Manfut Village, lined up on ochre lateritic soil in front of a compacted earth ridge. Each stele bears a stylised human face carved in local stone — clean features, button or oval eyes, flat nose, suggested mouth — in keeping with the Mambila sculptural tradition of the West-Tikar region."}
+          </p>
+          <p>
+            {isFr
+              ? "La disposition en file, de hauteur inégale, respecte le protocole de documentation appliqué lors de l'enquête de 1805. Cette prise de vue constitue la preuve matérielle complémentaire du certificat d'authenticité UNESCO 05/12/00421/C-AUTH et atteste de l'unité et de l'intégrité du lot de huit pierres tombales répertoriées."
+              : "The staggered row arrangement follows the documentation protocol applied during the 1805 survey. This photograph constitutes supplementary material evidence for UNESCO certificate of authenticity 05/12/00421/C-AUTH and attests to the unity and integrity of the lot of eight listed tombstones."}
+          </p>
+        </div>
+      </article>
+
       <article className="border border-foreground">
+
         <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
           <p className="eyebrow !text-background">✓ {isFr ? "Certificat authentifié" : "Certificate authenticated"}</p>
           <span className="font-mono text-xs">05/12/00421/C-AUTH</span>
