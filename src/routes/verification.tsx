@@ -19,6 +19,7 @@ const CERTIFICAT_NGAMBUR_URL = "/documents/certificat-04-13-00329.webp";
 const HISTORIQUE_NGAMBUR_URL = "/documents/historique-ngambur-00329.jpg";
 const ACTE_NGAMBUR_URL = "/documents/acte-authenticite-ngambur-00329.jpg";
 const COLLECTION_NGAMBUR_URL = "/documents/collection-ngambur-00329.jpg";
+const COLLECTION_YAMBOYA_URL = "/documents/collection-yamboya-00755.jpg";
 
 
 const SPECIAL_CERTIFICAT_NGAMBUR_REF = "041300329";
