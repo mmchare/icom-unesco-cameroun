@@ -1187,7 +1187,7 @@ function SpecialCertificatManfutResult({ lang }: { lang: "fr" | "en" }) {
           <img
             src={COLLECTION_MANFUT_URL}
             alt={isFr
-              ? "Les huit pierres tombales du Village Manfut photographiées en place, dossier 05/12/00421"
+              ? "Les huit pierres tombales du Village Mambila photographiées en place, dossier 05/12/00421"
               : "The eight tombstones of Manfut Village photographed in situ, file 05/12/00421"}
             className="block w-full max-w-3xl h-auto border border-border shadow-lg"
             loading="lazy"
