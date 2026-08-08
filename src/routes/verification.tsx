@@ -22,6 +22,11 @@ const COLLECTION_NGAMBUR_URL = "/documents/collection-ngambur-00329.jpg";
 const COLLECTION_YAMBOYA_URL = "/documents/collection-yamboya-00755.jpg";
 const COLLECTION_MANFUT_URL = "/documents/collection-manfut-00421.jpg";
 
+const LOISEAU_ASSETS = {
+  authenticite: "/documents/loiseau-iu24/certificat-authenticite-iu24.png",
+  circulation: "/documents/loiseau-iu24/certificat-libre-circulation-iu24.png",
+};
+
 
 
 const SPECIAL_CERTIFICAT_NGAMBUR_REF = "041300329";
@@ -32,6 +37,7 @@ const SPECIAL_CERTIFICAT_YAMBOYA_REF = "021900755";
 const SPECIAL_CERTIFICAT_MANFUT_REF = "051200421";
 const SPECIAL_TITRE_LUYCX_REF = "98722024";
 const SPECIAL_KONE_ORON_REF = "089726";
+const SPECIAL_LOISEAU_REF = "2425";
 
 const LUYCX_ASSETS = {
   finpar: "/documents/luycx-9872/finpar-titre-propriete.jpg",
@@ -72,7 +78,7 @@ function Page() {
   const { t, lang } = useI18n();
   const verify = useServerFn(verifyDocument);
   const [reference, setReference] = useState("");
-  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_ngambur" | "titre_luycx" | "kone_oron">(null);
+  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_ngambur" | "titre_luycx" | "kone_oron" | "loiseau">(null);
   const mut = useMutation<VerificationResult, Error, string>({
     mutationFn: (ref) => verify({ data: { reference: ref } }),
   });
@@ -122,6 +128,11 @@ function Page() {
       setSpecialMatch("kone_oron");
       return;
     }
+    if (digits === SPECIAL_LOISEAU_REF) {
+      mut.reset();
+      setSpecialMatch("loiseau");
+      return;
+    }
     setSpecialMatch(null);
     mut.mutate(raw);
   };
@@ -161,6 +172,7 @@ function Page() {
       {specialMatch === "certificat_ngambur" && <SpecialCertificatNgamburResult lang={lang} />}
       {specialMatch === "titre_luycx" && <SpecialTitreLuycxResult lang={lang} />}
       {specialMatch === "kone_oron" && <SpecialKoneOronResult lang={lang} />}
+      {specialMatch === "loiseau" && <SpecialLoiseauResult lang={lang} />}
 
       {mut.data && (
         <div className="mt-12">
@@ -1173,6 +1185,153 @@ function SpecialCertificatNgambeResult({ lang }: { lang: "fr" | "en" }) {
 }
 
 function SpecialCertificatManfutResult({ lang }: { lang: "fr" | "en" }) {
+  return <SpecialCertificatManfutResultInner lang={lang} />;
+}
+
+function SpecialLoiseauResult({ lang }: { lang: "fr" | "en" }) {
+  const isFr = lang === "fr";
+  return (
+    <div className="mt-12">
+      <article className="border border-foreground">
+        <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
+          <p className="eyebrow !text-background">
+            ✓ {isFr ? "Documents retrouvés — dossier incomplet" : "Documents found — incomplete file"}
+          </p>
+          <span className="font-mono text-xs">IU24/MINCULT/SR/25</span>
+        </div>
+
+        <div className="p-6 space-y-6">
+          <div className="border border-accent p-4">
+            <p className="eyebrow text-accent">
+              {isFr ? "Réserve importante — pièces manquantes" : "Important reservation — missing items"}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed">
+              {isFr
+                ? "Après examen du dossier présenté au nom de Mr. LOISEAU C.E.J.A HERVEY, nous constatons l'absence de la carte de collectionneur et l'absence d'enregistrement de la collection auprès du registre national et du registre UNESCO. En conséquence, les deux documents ci-dessous ne suffisent pas, à eux seuls, à établir la régularité complète de la détention et de la circulation des pièces. Le détenteur est invité à régulariser sa situation en obtenant une carte de collectionneur en cours de validité et en procédant à l'enregistrement officiel de la collection auprès des services compétents."
+                : "After examination of the file submitted on behalf of Mr. LOISEAU C.E.J.A HERVEY, we note the absence of a collector's card and the absence of any registration of the collection in the national register and the UNESCO register. Consequently, the two documents below are not, in themselves, sufficient to establish the full lawfulness of the holding and circulation of the pieces. The holder is invited to regularise his situation by obtaining a valid collector's card and by officially registering the collection with the competent services."}
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            <div>
+              <p className="eyebrow">{isFr ? "Détenteur déclaré" : "Declared holder"}</p>
+              <p className="mt-1 text-base">Mr. LOISEAU C.E.J.A HERVEY</p>
+              <p className="text-sm text-muted-foreground mt-1">
+                {isFr ? "Nationalité haïtienne" : "Haitian nationality"}
+              </p>
+            </div>
+            <div>
+              <p className="eyebrow">{isFr ? "Origine de la collection" : "Origin of the collection"}</p>
+              <p className="mt-1 text-base">
+                {isFr
+                  ? "Village Ngambe Tikar — Département du Tikar, Cameroun"
+                  : "Ngambe Tikar village — Tikar Division, Cameroon"}
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">{isFr ? "Objet du dossier" : "Subject of the file"}</p>
+            <p className="mt-2 text-sm leading-relaxed">
+              {isFr
+                ? "Collection de 06 pièces d'objets d'art et l'ensemble « Chaise Royale » d'origine du village Ngambe Tikar, expertisés par la Chambre d'Expertise Générale du Ministère des Arts et de la Culture sous le n° IU24/MINCULT/SR/25, puis assortis d'un certificat de libre circulation internationale délivré à Yaoundé le 15/07/2025."
+                : "Collection of 06 art objects and the “Royal Chair” set originating from the village of Ngambe Tikar, appraised by the General Chamber of Expertise of the Ministry of Arts and Culture under No. IU24/MINCULT/SR/25, together with an international free-circulation certificate issued in Yaoundé on 15/07/2025."}
+            </p>
+          </div>
+
+          <div className="pt-4 border-t border-border grid md:grid-cols-2 gap-6">
+            <div>
+              <p className="eyebrow text-accent">{isFr ? "Signataires — authenticité" : "Signatories — authenticity"}</p>
+              <p className="mt-2 font-medium">INOUSSA NJOYA</p>
+              <p className="text-sm text-muted-foreground">
+                {isFr ? "Directeur Général du Musée National" : "Director General of the National Museum"}
+              </p>
+              <p className="mt-2 font-medium">NJI MAMA</p>
+              <p className="text-sm text-muted-foreground">
+                {isFr ? "Chef du village Ngambe Tikar" : "Chief of Ngambe Tikar village"}
+              </p>
+            </div>
+            <div>
+              <p className="eyebrow text-accent">{isFr ? "Signataire — libre circulation" : "Signatory — free circulation"}</p>
+              <p className="mt-2 font-medium">PIERRE ISMAEL NBIDOUNGKWATT</p>
+              <p className="text-sm text-muted-foreground">
+                {isFr ? "Ministre des Arts et de la Culture" : "Minister of Arts and Culture"}
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">{isFr ? "Statut de vérification" : "Verification status"}</p>
+            <ul className="mt-2 text-sm leading-relaxed list-disc pl-5 space-y-1">
+              <li>
+                {isFr
+                  ? "Certificat d'authenticité n° IU24/MINCULT/SR/25 — présent au dossier."
+                  : "Certificate of authenticity No. IU24/MINCULT/SR/25 — present in the file."}
+              </li>
+              <li>
+                {isFr
+                  ? "Certificat de libre circulation internationale (recommandation n° 008) — présent au dossier."
+                  : "International free-circulation certificate (recommendation No. 008) — present in the file."}
+              </li>
+              <li className="text-accent">
+                {isFr ? "Carte de collectionneur — absente." : "Collector's card — missing."}
+              </li>
+              <li className="text-accent">
+                {isFr
+                  ? "Enregistrement de la collection (registre national / UNESCO) — absent."
+                  : "Registration of the collection (national / UNESCO register) — missing."}
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="border-t border-foreground">
+          <div className="px-4 sm:px-6 py-3 bg-muted">
+            <p className="eyebrow">
+              {isFr ? "Certificat d'authenticité — n° IU24/MINCULT/SR/25" : "Certificate of authenticity — No. IU24/MINCULT/SR/25"}
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+              {isFr
+                ? "Délivré à Yaoundé le 15/07/2025 par la Chambre d'Expertise Générale, conformément à la loi n° 3016/011 du 19 décembre 1981 sur la conservation des objets d'art et au décret n° 1021/SEPD du 12/04/1991 organisant les cabinets d'expertise. Atteste l'expertise de 06 pièces et de l'ensemble Chaise Royale du village Ngambe Tikar."
+                : "Issued in Yaoundé on 15/07/2025 by the General Chamber of Expertise, pursuant to law No. 3016/011 of 19 December 1981 on the conservation of art objects and decree No. 1021/SEPD of 12/04/1991 organising expertise offices. Attests the appraisal of 06 pieces and the Royal Chair set from Ngambe Tikar village."}
+            </p>
+          </div>
+          <div className="bg-muted p-3 sm:p-6 flex justify-center">
+            <img
+              src={LOISEAU_ASSETS.authenticite}
+              alt={isFr ? "Certificat d'authenticité n° IU24/MINCULT/SR/25" : "Certificate of authenticity No. IU24/MINCULT/SR/25"}
+              className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div className="border-t border-foreground">
+          <div className="px-4 sm:px-6 py-3 bg-muted">
+            <p className="eyebrow">
+              {isFr ? "Certificat de libre circulation internationale" : "International free-circulation certificate"}
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+              {isFr
+                ? "Établi à Yaoundé le 15/07/2025 au titre de la recommandation n° 008 du comité intergouvernemental et du traité relatif à la commercialisation des objets d'art d'origine africaine. Autorise la circulation de la collection de 06 pièces et de l'ensemble Chaise Royale, sous réserve de la production d'une carte de collectionneur et de l'enregistrement de la collection, actuellement non fournis."
+                : "Issued in Yaoundé on 15/07/2025 under recommendation No. 008 of the intergovernmental committee and the treaty on the trade of African art objects. Authorises the circulation of the collection of 06 pieces and the Royal Chair set, subject to production of a collector's card and registration of the collection, both currently missing."}
+            </p>
+          </div>
+          <div className="bg-muted p-3 sm:p-6 flex justify-center">
+            <img
+              src={LOISEAU_ASSETS.circulation}
+              alt={isFr ? "Certificat de libre circulation internationale — Ngambe Tikar" : "International free-circulation certificate — Ngambe Tikar"}
+              className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </article>
+    </div>
+  );
+}
+
+function SpecialCertificatManfutResultInner({ lang }: { lang: "fr" | "en" }) {
   const isFr = lang === "fr";
   return (
     <div className="mt-12">
