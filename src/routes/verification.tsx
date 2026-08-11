@@ -38,6 +38,13 @@ const SPECIAL_CERTIFICAT_MANFUT_REF = "051200421";
 const SPECIAL_TITRE_LUYCX_REF = "98722024";
 const SPECIAL_KONE_ORON_REF = "089726";
 const SPECIAL_LOISEAU_REF = "2425";
+const SPECIAL_ALSAHLI_REF = "YB0198457";
+
+const ALSAHLI_ASSETS = {
+  licence: "/documents/alsahli-yb0198457/licence-minismidt.jpg",
+  carte: "/documents/alsahli-yb0198457/carte-collectionneur.jpg",
+  carteVerso: "/documents/alsahli-yb0198457/carte-id-verso.jpg",
+};
 
 const LUYCX_ASSETS = {
   finpar: "/documents/luycx-9872/finpar-titre-propriete.jpg",
@@ -78,7 +85,7 @@ function Page() {
   const { t, lang } = useI18n();
   const verify = useServerFn(verifyDocument);
   const [reference, setReference] = useState("");
-  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_ngambur" | "titre_luycx" | "kone_oron" | "loiseau">(null);
+  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_ngambur" | "titre_luycx" | "kone_oron" | "loiseau" | "alsahli">(null);
   const mut = useMutation<VerificationResult, Error, string>({
     mutationFn: (ref) => verify({ data: { reference: ref } }),
   });
@@ -88,6 +95,12 @@ function Page() {
     const raw = reference.trim();
     if (raw.length < 3) return;
     const digits = raw.replace(/\D/g, "");
+    const alnum = raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (alnum === SPECIAL_ALSAHLI_REF || alnum.endsWith(SPECIAL_ALSAHLI_REF)) {
+      mut.reset();
+      setSpecialMatch("alsahli");
+      return;
+    }
     if (digits === SPECIAL_CONTRACT_REF) {
       mut.reset();
       setSpecialMatch("contract");
@@ -173,6 +186,7 @@ function Page() {
       {specialMatch === "titre_luycx" && <SpecialTitreLuycxResult lang={lang} />}
       {specialMatch === "kone_oron" && <SpecialKoneOronResult lang={lang} />}
       {specialMatch === "loiseau" && <SpecialLoiseauResult lang={lang} />}
+      {specialMatch === "alsahli" && <SpecialAlsahliResult lang={lang} />}
 
       {mut.data && (
         <div className="mt-12">
@@ -1332,6 +1346,158 @@ function SpecialLoiseauResult({ lang }: { lang: "fr" | "en" }) {
 }
 
 function SpecialCertificatManfutResultInner({ lang }: { lang: "fr" | "en" }) {
+  return <SpecialCertificatManfutResultInnerBody lang={lang} />;
+}
+
+function SpecialAlsahliResult({ lang }: { lang: "fr" | "en" }) {
+  const isFr = lang === "fr";
+  return (
+    <div className="mt-12">
+      <article className="border border-foreground">
+        <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
+          <p className="eyebrow !text-background">
+            ✓ {isFr ? "Documents retrouvés — enregistrement international manquant" : "Documents found — international registration missing"}
+          </p>
+          <span className="font-mono text-xs">PP12867.2026/PL/IT.YB0198457</span>
+        </div>
+
+        <div className="p-6 space-y-6">
+          <div className="border border-accent p-4">
+            <p className="eyebrow text-accent">
+              {isFr ? "Réserve importante — absence d'enregistrement international" : "Important reservation — no international registration"}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed">
+              {isFr
+                ? "Après examen du dossier présenté au nom de Mr. ALSAHLI SAAD RASHED A, nous constatons que les pièces produites (licence d'exploitation et carte professionnelle de collectionneur privé) ne font l'objet d'aucun enregistrement dans les serveurs internationaux de référence (bases ICOM-UNESCO et registre international des collectionneurs et exportateurs). L'identifiant ID ICOM-UNESCO-MNC PP12867.2026/PL/IT.YB0198457 n'est pas rattaché à un enregistrement consultable en ligne, et la mention « enregistrés dans la base des données internationales » portée sur la licence n° 0721368/MINISMIDT/LB/GB n'est pas corroborée par nos vérifications. En l'état, ces documents ne peuvent fonder ni une opération d'exportation ni une transaction sur des biens culturels."
+                : "After examination of the file submitted on behalf of Mr. ALSAHLI SAAD RASHED A, we note that the documents produced (operating licence and private collector's professional card) are not recorded in the reference international servers (ICOM-UNESCO databases and the international register of collectors and exporters). The identifier ID ICOM-UNESCO-MNC PP12867.2026/PL/IT.YB0198457 is not linked to any record that can be consulted online, and the statement “registered in the international databases” appearing on licence No. 0721368/MINISMIDT/LB/GB is not corroborated by our checks. As it stands, these documents cannot support any export operation or transaction involving cultural property."}
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            <div>
+              <p className="eyebrow">{isFr ? "Titulaire déclaré" : "Declared holder"}</p>
+              <p className="mt-1 text-base">ALSAHLI SAAD RASHED A</p>
+              <p className="text-sm text-muted-foreground mt-1">
+                {isFr
+                  ? "Né le 18 avril 1950 — nationalité saoudienne, résident en Arabie Saoudite. Passeport n° AH24674."
+                  : "Born 18 April 1950 — Saudi nationality, resident in Saudi Arabia. Passport No. AH24674."}
+              </p>
+            </div>
+            <div>
+              <p className="eyebrow">{isFr ? "Qualités revendiquées" : "Claimed capacities"}</p>
+              <p className="mt-1 text-base">
+                {isFr ? "Importateur (licence) / Collectionneur privé (carte, catégorie D)" : "Importer (licence) / Private collector (card, category D)"}
+              </p>
+              <p className="text-sm text-muted-foreground mt-1">
+                {isFr ? "Carte délivrée au Cameroun le 11/08/2026, expirant le 10/08/2030." : "Card issued in Cameroon on 11/08/2026, expiring 10/08/2030."}
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">{isFr ? "Statut de vérification" : "Verification status"}</p>
+            <ul className="mt-2 text-sm leading-relaxed list-disc pl-5 space-y-1">
+              <li>
+                {isFr
+                  ? "Licence d'exploitation bio-industrielle et biotechnologie (MINISMIDT), délivrée le 09 août 2026 — présente au dossier."
+                  : "Bio-industrial and biotechnology operating licence (MINISMIDT), issued 9 August 2026 — present in the file."}
+              </li>
+              <li>
+                {isFr
+                  ? "Carte professionnelle des collectionneurs privés ICOM-UNESCO (recto et verso) — présente au dossier."
+                  : "ICOM-UNESCO private collectors' professional card (front and back) — present in the file."}
+              </li>
+              <li className="text-accent">
+                {isFr
+                  ? "Enregistrement dans les serveurs internationaux (bases ICOM-UNESCO / registre international) — absent."
+                  : "Registration in the international servers (ICOM-UNESCO databases / international register) — missing."}
+              </li>
+              <li className="text-accent">
+                {isFr
+                  ? "Inventaire descriptif des biens culturels couverts (photographies, mesures, provenance) — non fourni."
+                  : "Descriptive inventory of the cultural property covered (photographs, measurements, provenance) — not provided."}
+              </li>
+            </ul>
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">{isFr ? "Recommandation" : "Recommendation"}</p>
+            <p className="mt-2 text-sm leading-relaxed">
+              {isFr
+                ? "Le titulaire est invité à faire procéder, auprès du Comité national ICOM UNESCO Cameroun, à l'enregistrement de son identifiant et de ses collections dans les serveurs internationaux, préalable indispensable à toute délivrance d'un certificat de libre circulation. Toute personne sollicitée sur la base des présents documents est invitée à surseoir à la transaction jusqu'à régularisation."
+                : "The holder is invited to have his identifier and collections registered in the international servers through the ICOM UNESCO Cameroon National Committee, an indispensable prerequisite for the issuance of any free-circulation certificate. Any party approached on the basis of these documents is advised to suspend the transaction until the situation is regularised."}
+            </p>
+          </div>
+        </div>
+
+        <div className="border-t border-foreground">
+          <div className="px-4 sm:px-6 py-3 bg-muted">
+            <p className="eyebrow">
+              {isFr ? "Licence d'exploitation — n° 0721368/MINISMIDT/LB/GB" : "Operating licence — No. 0721368/MINISMIDT/LB/GB"}
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+              {isFr
+                ? "Licence professionnelle bio-industrielle et biotechnologie, parcours développement des produits miniers, artisanat, décoration et objets précieux, délivrée le 09 août 2026 par le Ministère des Mines, de l'Industrie et du Développement Technologique, à la suite du procès d'examen du 16-01-2023. Champ déclaré : tableaux, montres anciennes, monnaies anciennes, or, diamants, produits de mer et autres. La mention d'un enregistrement dans les bases internationales n'a pas pu être confirmée."
+                : "Professional bio-industrial and biotechnology licence, mining products, handicraft, decoration and precious objects track, issued on 9 August 2026 by the Ministry of Mines, Industry and Technological Development, following the examination record of 16-01-2023. Declared scope: paintings, antique watches, ancient coins, gold, diamonds, sea products and others. The claimed registration in international databases could not be confirmed."}
+            </p>
+          </div>
+          <div className="bg-muted p-3 sm:p-6 flex justify-center">
+            <img
+              src={ALSAHLI_ASSETS.licence}
+              alt={isFr ? "Licence d'exploitation n° 0721368/MINISMIDT/LB/GB" : "Operating licence No. 0721368/MINISMIDT/LB/GB"}
+              className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div className="border-t border-foreground">
+          <div className="px-4 sm:px-6 py-3 bg-muted">
+            <p className="eyebrow">
+              {isFr ? "Carte professionnelle des collectionneurs privés — recto" : "Private collectors' professional card — front"}
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+              {isFr
+                ? "Carte ICOM-UNESCO International, catégorie D, occupation « collectionneur », établie au nom d'ALSAHLI SAAD RASHED A, pays de délivrance Cameroun. Le numéro porté sur la carte constitue l'identifiant de vérification YB0198457 ; il n'est toutefois associé à aucune fiche active dans les serveurs internationaux."
+                : "ICOM-UNESCO International card, category D, occupation “collector”, issued in the name of ALSAHLI SAAD RASHED A, country of issue Cameroon. The number shown on the card is verification identifier YB0198457; it is not, however, linked to any active record in the international servers."}
+            </p>
+          </div>
+          <div className="bg-muted p-3 sm:p-6 flex justify-center">
+            <img
+              src={ALSAHLI_ASSETS.carte}
+              alt={isFr ? "Carte professionnelle des collectionneurs privés — ALSAHLI SAAD RASHED A" : "Private collectors' professional card — ALSAHLI SAAD RASHED A"}
+              className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div className="border-t border-foreground">
+          <div className="px-4 sm:px-6 py-3 bg-muted">
+            <p className="eyebrow">
+              {isFr ? "Carte professionnelle — verso (code-barres d'identification)" : "Professional card — back (identification barcode)"}
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+              {isFr
+                ? "Verso portant les emblèmes ICOM, UNESCO et Musée National, l'identifiant ID:PP12867.2026/PL/IT.YB0198457 (CAT:D) et le code-barres correspondant. La lecture du code-barres ne renvoie à ce jour aucune correspondance dans les serveurs internationaux d'enregistrement."
+                : "Back bearing the ICOM, UNESCO and National Museum emblems, identifier ID:PP12867.2026/PL/IT.YB0198457 (CAT:D) and the matching barcode. To date, scanning the barcode returns no match in the international registration servers."}
+            </p>
+          </div>
+          <div className="bg-muted p-3 sm:p-6 flex justify-center">
+            <img
+              src={ALSAHLI_ASSETS.carteVerso}
+              alt={isFr ? "Verso de la carte ICOM-UNESCO — code-barres PP12867.2026/PL/IT.YB0198457" : "Back of ICOM-UNESCO card — barcode PP12867.2026/PL/IT.YB0198457"}
+              className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </article>
+    </div>
+  );
+}
+
+function SpecialCertificatManfutResultInnerBody({ lang }: { lang: "fr" | "en" }) {
   const isFr = lang === "fr";
   return (
     <div className="mt-12">
