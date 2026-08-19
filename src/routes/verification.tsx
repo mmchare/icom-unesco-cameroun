@@ -39,6 +39,7 @@ const SPECIAL_TITRE_LUYCX_REF = "98722024";
 const SPECIAL_KONE_ORON_REF = "089726";
 const SPECIAL_LOISEAU_REF = "2425";
 const SPECIAL_ALSAHLI_REF = "YB0198457";
+const SPECIAL_TALIGA_REF = "24170564";
 
 const ALSAHLI_ASSETS = {
   licence: "/documents/alsahli-yb0198457/licence-minismidt.jpg",
@@ -66,6 +67,18 @@ const KONE_ORON_ASSETS = {
   passeport: "/documents/kone-oron-089726/passeport-mali.jpg",
 };
 
+const TALIGA_ASSETS = {
+  trone: "/documents/taliga-170564/collection-trone.jpg",
+  statues1: "/documents/taliga-170564/collection-statues-1.jpg",
+  statues2: "/documents/taliga-170564/collection-statues-2.jpg",
+  statues3: "/documents/taliga-170564/collection-statues-3.jpg",
+  certificatAuthenticite: "/documents/taliga-170564/certificat-authenticite.jpg",
+  certificatOrigine: "/documents/taliga-170564/certificat-origine.jpg",
+  titrePropriete: "/documents/taliga-170564/titre-propriete.jpg",
+  certificatDroitVente: "/documents/taliga-170564/certificat-droit-vente.jpg",
+  acteManuscrit: "/documents/taliga-170564/acte-authenticite-manuscrit.jpg",
+};
+
 export const Route = createFileRoute("/verification")({
   head: () => ({
     meta: [
@@ -85,7 +98,7 @@ function Page() {
   const { t, lang } = useI18n();
   const verify = useServerFn(verifyDocument);
   const [reference, setReference] = useState("");
-  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_ngambur" | "titre_luycx" | "kone_oron" | "loiseau" | "alsahli">(null);
+  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_ngambur" | "titre_luycx" | "kone_oron" | "loiseau" | "alsahli" | "taliga">(null);
   const mut = useMutation<VerificationResult, Error, string>({
     mutationFn: (ref) => verify({ data: { reference: ref } }),
   });
@@ -146,6 +159,11 @@ function Page() {
       setSpecialMatch("loiseau");
       return;
     }
+    if (digits === SPECIAL_TALIGA_REF) {
+      mut.reset();
+      setSpecialMatch("taliga");
+      return;
+    }
     setSpecialMatch(null);
     mut.mutate(raw);
   };
@@ -187,6 +205,7 @@ function Page() {
       {specialMatch === "kone_oron" && <SpecialKoneOronResult lang={lang} />}
       {specialMatch === "loiseau" && <SpecialLoiseauResult lang={lang} />}
       {specialMatch === "alsahli" && <SpecialAlsahliResult lang={lang} />}
+      {specialMatch === "taliga" && <SpecialTaligaResult lang={lang} />}
 
       {mut.data && (
         <div className="mt-12">
@@ -1498,6 +1517,195 @@ function SpecialAlsahliResult({ lang }: { lang: "fr" | "en" }) {
 }
 
 function SpecialCertificatManfutResultInnerBody({ lang }: { lang: "fr" | "en" }) {
+  return <SpecialCertificatManfutBodyLegacy lang={lang} />;
+}
+
+function SpecialTaligaResult({ lang }: { lang: "fr" | "en" }) {
+  const isFr = lang === "fr";
+  const docs = [
+    {
+      src: TALIGA_ASSETS.certificatAuthenticite,
+      title: isFr
+        ? "Certificat administratif d'authenticité — Réf. n° 061781/ZX/CMR/24"
+        : "Administrative certificate of authenticity — Ref. No. 061781/ZX/CMR/24",
+      body: isFr
+        ? "Établi par le Ministère des Arts et de la Culture, la Chambre de Commerce, d'Industrie, des Mines et de l'Artisanat et UNESCO Cameroun, ce certificat atteste le caractère authentique des dix (10) objets d'art d'origine africaine provenant du village MBAW YAKUM (Nord-Ouest Cameroun) et leur appartenance au patrimoine culturel camerounais. L'expertise est attribuée aux experts internationaux DAVID HERMAN et KARL LEWIS, avec accord du Musée National. Enregistrement national mentionné : CAA/M56337/24 ; numéro de dossier international : MCA0052034/INT/024 — non retrouvé dans les serveurs internationaux."
+        : "Issued by the Ministry of Arts and Culture, the Chamber of Commerce, Industry, Mines and Crafts and UNESCO Cameroon, this certificate attests to the authentic nature of the ten (10) African art objects from MBAW YAKUM village (North-West Cameroon) and their belonging to Cameroonian cultural heritage. The appraisal is attributed to international experts DAVID HERMAN and KARL LEWIS, with the agreement of the National Museum. Stated national registration: CAA/M56337/24; international file number: MCA0052034/INT/024 — not found in the international servers.",
+    },
+    {
+      src: TALIGA_ASSETS.certificatOrigine,
+      title: isFr
+        ? "Certificat d'origine du patrimoine — n° 04575/MINAC/DPC/CMR (Étude Me Charles TCHUENTE)"
+        : "Certificate of heritage origin — No. 04575/MINAC/DPC/CMR (Notary Charles TCHUENTE)",
+      body: isFr
+        ? "Acte notarié dressé à Yaoundé le 15 janvier 2024 par Maître Charles TCHUENTE, notaire à la 6e charge, sous le n° de série 105228319/CMR (code ISO/6708). Il décrit la collection du village MBAW YAKUM placée sous l'autorité de Sa Majesté ZOUNADOU SHOUMITANG : un trône complet et six (06) statues en bois, estimés de troisième génération et relevant du patrimoine du village, transférables à Mr. DANIEL TALIGA. Numéro d'enregistrement international porté sur l'acte : 021670078/CMR/CE/2024 — sans correspondance dans les serveurs internationaux."
+        : "Notarial deed executed in Yaoundé on 15 January 2024 by Notary Charles TCHUENTE, 6th charge, under serial No. 105228319/CMR (ISO code 6708). It describes the MBAW YAKUM village collection held under the authority of His Majesty ZOUNADOU SHOUMITANG: one complete throne and six (06) wooden statues, appraised as third generation and part of the village heritage, transferable to Mr. DANIEL TALIGA. International registration number shown on the deed: 021670078/CMR/CE/2024 — with no match in the international servers.",
+    },
+    {
+      src: TALIGA_ASSETS.titrePropriete,
+      title: isFr
+        ? "Titre de propriété — n° de série 0739200/TP/CMR/024, catégorie 0124680/TP"
+        : "Property title — serial No. 0739200/TP/CMR/024, category 0124680/TP",
+      body: isFr
+        ? "Délivré par la Direction UNESCO du Ministère des Arts et de la Culture (Délégation régionale du Centre) le 15 janvier 2024, sur la base du décret n° 00712/2798 du 4 juillet 2000 relatif au régime de la propriété culturelle. Il consacre l'accord de cession patrimoniale entre la Chefferie supérieure MBAW YAKUM et Mr. DANIEL TALIGA pour dix (10) objets d'art (un trône complet et six statues en bois). Enregistrement MINAC indiqué : IC28970011/YDE/CMR/24. La mention d'un enregistrement dans les serveurs internationaux fait défaut."
+        : "Issued by the UNESCO Directorate of the Ministry of Arts and Culture (Centre Regional Delegation) on 15 January 2024, on the basis of Decree No. 00712/2798 of 4 July 2000 on the cultural property regime. It records the heritage sale agreement between the MBAW YAKUM Superior Chiefdom and Mr. DANIEL TALIGA for ten (10) art objects (one complete throne and six wooden statues). Stated MINAC registration: IC28970011/YDE/CMR/24. Registration in the international servers is missing.",
+    },
+    {
+      src: TALIGA_ASSETS.certificatDroitVente,
+      title: isFr
+        ? "Certificat du droit de vendre — n° EMCCJ/24-170564"
+        : "Certificate of the right to sell — No. EMCCJ/24-170564",
+      body: isFr
+        ? "Signé à Yaoundé le 10 mai 2024 par le Ministre des Arts et de la Culture, le Directeur du Musée National et le Directeur régional de l'UNESCO pour l'Afrique centrale. Il constate la demande de Sa Majesté ZOUNADOU SHOUMITANG, Chef traditionnel du village MBAW YAKUM (CNI n° 157811046 délivrée le 18 juin 2016 à Bafoussam), assisté de son collège de notables, en vue de la cession de la collection (Réf. n° 5043/06 - RC 07) à Mr. DANIEL TALIGA, passeport n° 24456360, de nationalité israélienne. Numéro d'enregistrement serveur international mentionné : CVI07293168/INT/024 — non vérifiable en base internationale."
+        : "Signed in Yaoundé on 10 May 2024 by the Minister of Arts and Culture, the Director of the National Museum and the Regional Director of UNESCO for Central Africa. It records the request of His Majesty ZOUNADOU SHOUMITANG, Traditional Chief of MBAW YAKUM village (national ID No. 157811046 issued 18 June 2016 in Bafoussam), assisted by his college of notables, for the transfer of the collection (Ref. No. 5043/06 - RC 07) to Mr. DANIEL TALIGA, passport No. 24456360, of Israeli nationality. Stated international server registration number: CVI07293168/INT/024 — not verifiable in any international database.",
+    },
+    {
+      src: TALIGA_ASSETS.acteManuscrit,
+      title: isFr
+        ? "Acte d'authenticité coutumier original (village MBAW YAKUM)"
+        : "Original customary certificate of authenticity (MBAW YAKUM village)",
+      body: isFr
+        ? "Pièce ancienne dactylographiée sur papier fragilisé, revêtue des cachets du gardien de la tradition et du service du patrimoine culturel. Elle énumère la collection conservée dans la chefferie : un siège royal, un couple mémorial, un couple de guerriers, des chaises et tambours royaux ainsi que des tours-pièces royaux, présentés comme butin d'une victoire ancienne et patrimoine du village. Le texte rappelle que la collection ne peut être vendue hors présentation de cet acte. Document produit ici à titre d'historique coutumier ; il ne vaut pas enregistrement international."
+        : "An old typewritten document on fragile paper, bearing the seals of the guardian of tradition and of the cultural heritage service. It lists the collection kept in the chiefdom: a royal seat, a memorial couple, a couple of warriors, royal chairs and drums, and royal ceremonial pieces, presented as spoils of an ancient victory and as village heritage. The text recalls that the collection may not be sold without presentation of this deed. Produced here as customary history; it does not amount to international registration.",
+    },
+  ];
+  const photos = [
+    {
+      src: TALIGA_ASSETS.trone,
+      alt: isFr ? "Trône royal MBAW YAKUM en bois sculpté" : "MBAW YAKUM carved wooden royal throne",
+      caption: isFr
+        ? "Trône royal complet à dossier ajouré et motifs losangés, accompagné d'un socle-plateau en bois massif. Pièce maîtresse de la collection."
+        : "Complete royal throne with openwork back and lozenge motifs, together with a solid wood platform base. Centrepiece of the collection.",
+    },
+    {
+      src: TALIGA_ASSETS.statues1,
+      alt: isFr ? "Statues en bois de la collection MBAW YAKUM" : "Wooden statues of the MBAW YAKUM collection",
+      caption: isFr
+        ? "Ensemble de statues masculines et féminines assises, coiffes à protubérances, colliers étagés et scarifications ; patine sèche compatible avec un usage cérémoniel prolongé."
+        : "Set of seated male and female statues with knobbed headdresses, tiered collars and scarifications; dry patina consistent with prolonged ceremonial use.",
+    },
+    {
+      src: TALIGA_ASSETS.statues2,
+      alt: isFr ? "Détail des statues de la collection" : "Detail of the collection's statues",
+      caption: isFr
+        ? "Détail du modelé facial : yeux mi-clos, bouche ouverte dentée, cou annelé — traits stylistiques des Grassfields du Nord-Ouest camerounais."
+        : "Detail of the facial modelling: half-closed eyes, open toothed mouth, ringed neck — stylistic traits of the North-West Cameroon Grassfields.",
+    },
+    {
+      src: TALIGA_ASSETS.statues3,
+      alt: isFr ? "Couple de statues gardiennes" : "Pair of guardian statues",
+      caption: isFr
+        ? "Couple de figures gardiennes tenant un objet contre l'abdomen, l'une à coiffe quadrillée, l'autre à cimier conique. Surface érodée et dépôts terreux."
+        : "Pair of guardian figures holding an object against the abdomen, one with a lattice headdress, the other with a conical crest. Eroded surface with earthy deposits.",
+    },
+  ];
+  return (
+    <div className="mt-12">
+      <article className="border border-foreground">
+        <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex flex-wrap gap-2 items-center justify-between">
+          <p className="eyebrow !text-background">
+            ✓ {isFr ? "Dossier retrouvé — enregistrement international manquant" : "File found — international registration missing"}
+          </p>
+          <span className="font-mono text-xs">EMCCJ/24-170564</span>
+        </div>
+
+        <div className="p-6 space-y-6">
+          <div className="border border-accent p-4">
+            <p className="eyebrow text-accent">
+              {isFr ? "Réserve importante — absence d'enregistrement dans les serveurs internationaux" : "Important reservation — no registration in the international servers"}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed">
+              {isFr
+                ? "Après examen du dossier constitué au nom de Mr. DANIEL TALIGA (passeport n° 24456360, nationalité israélienne) portant sur la collection de dix (10) objets d'art du village MBAW YAKUM (Nord-Ouest Cameroun), nous constatons que les numéros d'enregistrement international portés sur les pièces (CVI07293168/INT/024, MCA0052034/INT/024, 021670078/CMR/CE/2024) ne correspondent à aucune fiche active dans les serveurs internationaux de référence (bases ICOM-UNESCO et registre international des biens culturels et exportateurs). L'enregistrement international de cette collection est donc manquant : en l'état, les documents produits ne peuvent fonder ni une exportation, ni une revente licite des objets."
+                : "After examination of the file compiled in the name of Mr. DANIEL TALIGA (passport No. 24456360, Israeli nationality) concerning the collection of ten (10) art objects from MBAW YAKUM village (North-West Cameroon), we note that the international registration numbers shown on the documents (CVI07293168/INT/024, MCA0052034/INT/024, 021670078/CMR/CE/2024) do not correspond to any active record in the reference international servers (ICOM-UNESCO databases and the international register of cultural property and exporters). The international registration of this collection is therefore missing: as it stands, the documents produced cannot support either an export or a lawful resale of the objects."}
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            <div>
+              <p className="eyebrow">{isFr ? "Détenteur déclaré" : "Declared holder"}</p>
+              <p className="mt-1 text-base">DANIEL TALIGA</p>
+              <p className="text-sm text-muted-foreground mt-1">
+                {isFr
+                  ? "Collectionneur d'art — passeport n° 24456360, nationalité israélienne. Contact déclaré : +420 774 602 742 · dgi600@hotmail.com"
+                  : "Art collector — passport No. 24456360, Israeli nationality. Declared contact: +420 774 602 742 · dgi600@hotmail.com"}
+              </p>
+            </div>
+            <div>
+              <p className="eyebrow">{isFr ? "Cédant coutumier" : "Customary transferor"}</p>
+              <p className="mt-1 text-base">
+                {isFr ? "Sa Majesté ZOUNADOU SHOUMITANG" : "His Majesty ZOUNADOU SHOUMITANG"}
+              </p>
+              <p className="text-sm text-muted-foreground mt-1">
+                {isFr
+                  ? "Chef supérieur du village MBAW YAKUM (Nord-Ouest Cameroun), assisté de son collège de notables."
+                  : "Superior Chief of MBAW YAKUM village (North-West Cameroon), assisted by his college of notables."}
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">{isFr ? "Objet de la collection" : "Collection scope"}</p>
+            <p className="mt-2 text-sm leading-relaxed">
+              {isFr
+                ? "Dix (10) objets d'art d'origine africaine (Réf. n° 5043/06 - RC 07) : un trône royal complet et six (06) statues en bois, complétés des sièges et pièces d'apparat mentionnés à l'acte coutumier. Ensemble présenté comme le patrimoine artistique du village MBAW YAKUM, conservé dans la chefferie avant cession."
+                : "Ten (10) art objects of African origin (Ref. No. 5043/06 - RC 07): one complete royal throne and six (06) wooden statues, together with the ceremonial seats and pieces listed in the customary deed. The set is presented as the artistic heritage of MBAW YAKUM village, kept in the chiefdom prior to transfer."}
+            </p>
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">{isFr ? "Statut de vérification" : "Verification status"}</p>
+            <ul className="mt-2 text-sm leading-relaxed list-disc pl-5 space-y-1">
+              <li>{isFr ? "Certificat administratif d'authenticité n° 061781/ZX/CMR/24 — présent au dossier." : "Administrative certificate of authenticity No. 061781/ZX/CMR/24 — present in the file."}</li>
+              <li>{isFr ? "Certificat d'origine du patrimoine n° 04575/MINAC/DPC/CMR — présent au dossier." : "Certificate of heritage origin No. 04575/MINAC/DPC/CMR — present in the file."}</li>
+              <li>{isFr ? "Titre de propriété n° 0739200/TP/CMR/024 et certificat du droit de vendre n° EMCCJ/24-170564 — présents au dossier." : "Property title No. 0739200/TP/CMR/024 and certificate of the right to sell No. EMCCJ/24-170564 — present in the file."}</li>
+              <li>{isFr ? "Acte d'authenticité coutumier original et constat photographique de la collection — présents au dossier." : "Original customary certificate of authenticity and photographic record of the collection — present in the file."}</li>
+              <li className="text-accent">{isFr ? "Enregistrement dans les serveurs internationaux (bases ICOM-UNESCO / registre international) — absent." : "Registration in the international servers (ICOM-UNESCO databases / international register) — missing."}</li>
+              <li className="text-accent">{isFr ? "Certificat de libre circulation internationale — non délivré à ce jour." : "International free-circulation certificate — not issued to date."}</li>
+            </ul>
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">{isFr ? "Recommandation" : "Recommendation"}</p>
+            <p className="mt-2 text-sm leading-relaxed">
+              {isFr
+                ? "Le détenteur est invité à faire enregistrer la collection et l'ensemble de ses références auprès du Comité national ICOM UNESCO Cameroun, en vue de leur inscription dans les serveurs internationaux — préalable indispensable à toute exportation ou transaction. Tout acquéreur sollicité sur la base des présents documents est invité à surseoir jusqu'à régularisation."
+                : "The holder is invited to have the collection and all its references registered with the ICOM UNESCO Cameroon National Committee, with a view to their inscription in the international servers — an indispensable prerequisite for any export or transaction. Any buyer approached on the basis of these documents is advised to hold off until the situation is regularised."}
+            </p>
+          </div>
+        </div>
+
+        <div className="border-t border-foreground">
+          <p className="px-4 sm:px-6 py-3 eyebrow bg-muted">
+            {isFr ? "Constat visuel de la collection" : "Visual record of the collection"}
+          </p>
+          {photos.map((p) => (
+            <div key={p.src} className="border-t border-border">
+              <p className="px-4 sm:px-6 py-3 text-xs text-muted-foreground leading-relaxed bg-muted">{p.caption}</p>
+              <div className="bg-muted p-3 sm:p-6 flex justify-center">
+                <img src={p.src} alt={p.alt} className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white" loading="lazy" />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {docs.map((d) => (
+          <div key={d.src} className="border-t border-foreground">
+            <div className="px-4 sm:px-6 py-3 bg-muted">
+              <p className="eyebrow">{d.title}</p>
+              <p className="mt-1 text-xs text-muted-foreground leading-relaxed">{d.body}</p>
+            </div>
+            <div className="bg-muted p-3 sm:p-6 flex justify-center">
+              <img src={d.src} alt={d.title} className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white" loading="lazy" />
+            </div>
+          </div>
+        ))}
+      </article>
+    </div>
+  );
+}
+
+function SpecialCertificatManfutBodyLegacy({ lang }: { lang: "fr" | "en" }) {
   const isFr = lang === "fr";
   return (
     <div className="mt-12">
