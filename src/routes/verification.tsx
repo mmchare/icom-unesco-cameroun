@@ -39,6 +39,7 @@ const SPECIAL_TITRE_LUYCX_REF = "98722024";
 const SPECIAL_KONE_ORON_REF = "089726";
 const SPECIAL_LOISEAU_REF = "2425";
 const SPECIAL_ALSAHLI_REF = "YB0198457";
+const SPECIAL_TALIGA_REF = "24170564";
 
 const ALSAHLI_ASSETS = {
   licence: "/documents/alsahli-yb0198457/licence-minismidt.jpg",
