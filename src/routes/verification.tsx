@@ -98,7 +98,7 @@ function Page() {
   const { t, lang } = useI18n();
   const verify = useServerFn(verifyDocument);
   const [reference, setReference] = useState("");
-  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_ngambur" | "titre_luycx" | "kone_oron" | "loiseau" | "alsahli">(null);
+  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_ngambur" | "titre_luycx" | "kone_oron" | "loiseau" | "alsahli" | "taliga">(null);
   const mut = useMutation<VerificationResult, Error, string>({
     mutationFn: (ref) => verify({ data: { reference: ref } }),
   });
@@ -159,6 +159,11 @@ function Page() {
       setSpecialMatch("loiseau");
       return;
     }
+    if (digits === SPECIAL_TALIGA_REF) {
+      mut.reset();
+      setSpecialMatch("taliga");
+      return;
+    }
     setSpecialMatch(null);
     mut.mutate(raw);
   };
@@ -200,6 +205,7 @@ function Page() {
       {specialMatch === "kone_oron" && <SpecialKoneOronResult lang={lang} />}
       {specialMatch === "loiseau" && <SpecialLoiseauResult lang={lang} />}
       {specialMatch === "alsahli" && <SpecialAlsahliResult lang={lang} />}
+      {specialMatch === "taliga" && <SpecialTaligaResult lang={lang} />}
 
       {mut.data && (
         <div className="mt-12">
