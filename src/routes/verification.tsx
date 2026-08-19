@@ -66,6 +66,18 @@ const KONE_ORON_ASSETS = {
   passeport: "/documents/kone-oron-089726/passeport-mali.jpg",
 };
 
+const TALIGA_ASSETS = {
+  trone: "/documents/taliga-170564/collection-trone.jpg",
+  statues1: "/documents/taliga-170564/collection-statues-1.jpg",
+  statues2: "/documents/taliga-170564/collection-statues-2.jpg",
+  statues3: "/documents/taliga-170564/collection-statues-3.jpg",
+  certificatAuthenticite: "/documents/taliga-170564/certificat-authenticite.jpg",
+  certificatOrigine: "/documents/taliga-170564/certificat-origine.jpg",
+  titrePropriete: "/documents/taliga-170564/titre-propriete.jpg",
+  certificatDroitVente: "/documents/taliga-170564/certificat-droit-vente.jpg",
+  acteManuscrit: "/documents/taliga-170564/acte-authenticite-manuscrit.jpg",
+};
+
 export const Route = createFileRoute("/verification")({
   head: () => ({
     meta: [
