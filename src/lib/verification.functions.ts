@@ -16,13 +16,32 @@ const refSchema = z
   .max(64, "reference too long")
   .regex(/^[A-Za-z0-9._-]+$/, "invalid characters");
 
+export type VerificationPiece = {
+  kind: string;
+  caption_fr: string | null;
+  caption_en: string | null;
+  watermark: string | null;
+  signedUrl: string | null;
+};
+
 export type VerificationResult =
   | {
       ok: true;
       reference: string;
       document_type: string;
+      title_fr: string | null;
+      title_en: string | null;
       issued_at: string | null;
       issuer: string | null;
+      holder_name: string | null;
+      holder_nationality: string | null;
+      seller_name: string | null;
+      collection_name: string | null;
+      origin_region: string | null;
+      notice_fr: string | null;
+      notice_en: string | null;
+      history_fr: string | null;
+      history_en: string | null;
       description_fr: string | null;
       description_en: string | null;
       artwork: {
@@ -33,9 +52,11 @@ export type VerificationResult =
       };
       museum: { name: string | null; slug: string | null };
       signedUrl: string | null;
+      pieces: VerificationPiece[];
       expiresInSeconds: number;
     }
   | { ok: false; error: "not_found" | "rate_limited" | "invalid_input" };
+
 
 function checkRate(key: string) {
   const now = Date.now();
