@@ -96,28 +96,59 @@ export const verifyDocument = createServerFn({ method: "POST" })
     }
     const row = rows[0];
 
-    // Signed URL — generated via the admin client (service role) so it works
+    // Signed URLs — generated via the admin client (service role) so they work
     // even though the bucket is private and the caller is anonymous.
-    let signedUrl: string | null = null;
     const expiresInSeconds = 300; // 5 min, per cahier des charges
-    if (row.storage_path) {
-      try {
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    let signedUrl: string | null = null;
+    let pieces: VerificationPiece[] = [];
+
+    try {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const sign = async (path: string) => {
         const { data: signed } = await supabaseAdmin.storage
           .from("secured-documents")
-          .createSignedUrl(row.storage_path, expiresInSeconds);
-        signedUrl = signed?.signedUrl ?? null;
-      } catch (e) {
-        console.error("[verifyDocument] sign error", e);
-      }
+          .createSignedUrl(path, expiresInSeconds);
+        return signed?.signedUrl ?? null;
+      };
+
+      if (row.storage_path) signedUrl = await sign(row.storage_path);
+
+      const { data: fileRows } = await supabaseAdmin
+        .from("secured_document_files")
+        .select("*")
+        .eq("document_id", row.document_id)
+        .order("sort_order");
+
+      pieces = await Promise.all(
+        (fileRows ?? []).map(async (f) => ({
+          kind: f.kind,
+          caption_fr: f.caption_fr,
+          caption_en: f.caption_en,
+          watermark: f.watermark,
+          signedUrl: await sign(f.storage_path),
+        })),
+      );
+    } catch (e) {
+      console.error("[verifyDocument] sign error", e);
     }
 
     return {
       ok: true,
       reference: row.reference,
       document_type: row.document_type,
+      title_fr: row.title_fr,
+      title_en: row.title_en,
       issued_at: row.issued_at,
       issuer: row.issuer,
+      holder_name: row.holder_name,
+      holder_nationality: row.holder_nationality,
+      seller_name: row.seller_name,
+      collection_name: row.collection_name,
+      origin_region: row.origin_region,
+      notice_fr: row.notice_fr,
+      notice_en: row.notice_en,
+      history_fr: row.history_fr,
+      history_en: row.history_en,
       description_fr: row.description_fr,
       description_en: row.description_en,
       artwork: {
@@ -128,6 +159,7 @@ export const verifyDocument = createServerFn({ method: "POST" })
       },
       museum: { name: row.museum_name, slug: row.museum_slug },
       signedUrl,
+      pieces,
       expiresInSeconds,
     };
   });
