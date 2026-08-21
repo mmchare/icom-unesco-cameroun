@@ -181,47 +181,124 @@ export type Database = {
         }
         Relationships: []
       }
+      secured_document_files: {
+        Row: {
+          caption_en: string | null
+          caption_fr: string | null
+          created_at: string
+          document_id: string
+          id: string
+          kind: string
+          sort_order: number
+          storage_path: string
+          watermark: string | null
+        }
+        Insert: {
+          caption_en?: string | null
+          caption_fr?: string | null
+          created_at?: string
+          document_id: string
+          id?: string
+          kind?: string
+          sort_order?: number
+          storage_path: string
+          watermark?: string | null
+        }
+        Update: {
+          caption_en?: string | null
+          caption_fr?: string | null
+          created_at?: string
+          document_id?: string
+          id?: string
+          kind?: string
+          sort_order?: number
+          storage_path?: string
+          watermark?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "secured_document_files_document_id_fkey"
+            columns: ["document_id"]
+            isOneToOne: false
+            referencedRelation: "secured_documents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       secured_documents: {
         Row: {
           artwork_id: string | null
+          collection_name: string | null
           created_at: string
           description_en: string | null
           description_fr: string | null
           document_type: string
+          history_en: string | null
+          history_fr: string | null
+          holder_name: string | null
+          holder_nationality: string | null
           id: string
           issued_at: string | null
           issuer: string | null
           notes: string | null
+          notice_en: string | null
+          notice_fr: string | null
+          origin_region: string | null
           reference: string
-          storage_path: string
+          seller_name: string | null
+          storage_path: string | null
+          title_en: string | null
+          title_fr: string | null
           updated_at: string
         }
         Insert: {
           artwork_id?: string | null
+          collection_name?: string | null
           created_at?: string
           description_en?: string | null
           description_fr?: string | null
           document_type: string
+          history_en?: string | null
+          history_fr?: string | null
+          holder_name?: string | null
+          holder_nationality?: string | null
           id?: string
           issued_at?: string | null
           issuer?: string | null
           notes?: string | null
+          notice_en?: string | null
+          notice_fr?: string | null
+          origin_region?: string | null
           reference: string
-          storage_path: string
+          seller_name?: string | null
+          storage_path?: string | null
+          title_en?: string | null
+          title_fr?: string | null
           updated_at?: string
         }
         Update: {
           artwork_id?: string | null
+          collection_name?: string | null
           created_at?: string
           description_en?: string | null
           description_fr?: string | null
           document_type?: string
+          history_en?: string | null
+          history_fr?: string | null
+          holder_name?: string | null
+          holder_nationality?: string | null
           id?: string
           issued_at?: string | null
           issuer?: string | null
           notes?: string | null
+          notice_en?: string | null
+          notice_fr?: string | null
+          origin_region?: string | null
           reference?: string
-          storage_path?: string
+          seller_name?: string | null
+          storage_path?: string | null
+          title_en?: string | null
+          title_fr?: string | null
           updated_at?: string
         }
         Relationships: [
@@ -246,15 +323,27 @@ export type Database = {
           artwork_image_url: string
           artwork_slug: string
           artwork_title: string
+          collection_name: string
           description_en: string
           description_fr: string
+          document_id: string
           document_type: string
+          history_en: string
+          history_fr: string
+          holder_name: string
+          holder_nationality: string
           issued_at: string
           issuer: string
           museum_name: string
           museum_slug: string
+          notice_en: string
+          notice_fr: string
+          origin_region: string
           reference: string
+          seller_name: string
           storage_path: string
+          title_en: string
+          title_fr: string
         }[]
       }
     }
