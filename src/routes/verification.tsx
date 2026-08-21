@@ -233,19 +233,43 @@ function ResultCard({
   t: (k: string) => string;
   lang: "fr" | "en";
 }) {
+  const isFr = lang === "fr";
+  const title = (isFr ? result.title_fr : result.title_en) ?? result.title_fr ?? result.title_en;
+  const notice = isFr ? result.notice_fr : result.notice_en;
+  const history = isFr ? result.history_fr : result.history_en;
+  const description = isFr ? result.description_fr : result.description_en;
+  const images = result.pieces.filter((p) => p.kind === "image" && p.signedUrl);
+  const pdfPieces = result.pieces.filter((p) => p.kind === "pdf" && p.signedUrl);
+
   return (
     <article className="border border-foreground">
-      <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between">
+      <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex items-center justify-between gap-4">
         <p className="eyebrow !text-background">✓ {t("verify.success")}</p>
         <span className="font-mono text-xs">{result.reference}</span>
       </div>
-      <div className="grid md:grid-cols-12 gap-0">
+
+      {title && (
+        <div className="px-6 pt-6">
+          <h2 className="text-2xl md:text-3xl leading-tight">{title}</h2>
+        </div>
+      )}
+
+      {notice && (
+        <div className="mx-6 mt-6 border-l-4 border-accent bg-muted p-5">
+          <p className="eyebrow text-accent">
+            {isFr ? "Avis important" : "Important notice"}
+          </p>
+          <p className="mt-2 text-sm leading-relaxed whitespace-pre-line">{notice}</p>
+        </div>
+      )}
+
+      <div className="grid md:grid-cols-12 gap-0 mt-6">
         {result.artwork.image_url && (
           <div className="md:col-span-5 aspect-[4/3] md:aspect-auto bg-muted overflow-hidden border-r border-border">
             <img src={result.artwork.image_url} alt={result.artwork.title ?? ""} className="w-full h-full object-cover" />
           </div>
         )}
-        <div className="md:col-span-7 p-6 space-y-5">
+        <div className={`${result.artwork.image_url ? "md:col-span-7" : "md:col-span-12"} p-6 space-y-5`}>
           <Field label={t("verify.field.type")} value={typeLabel(result.document_type)} />
           {result.issued_at && (
             <Field
@@ -258,19 +282,37 @@ function ResultCard({
             />
           )}
           {result.issuer && <Field label={t("verify.field.issuer")} value={result.issuer} />}
+          {result.collection_name && (
+            <Field label={isFr ? "Collection" : "Collection"} value={result.collection_name} />
+          )}
+          {result.holder_name && (
+            <Field
+              label={isFr ? "Détenteur / titulaire" : "Holder"}
+              value={`${result.holder_name}${result.holder_nationality ? " · " + result.holder_nationality : ""}`}
+            />
+          )}
+          {result.seller_name && (
+            <Field label={isFr ? "Cédant / vendeur" : "Seller / grantor"} value={result.seller_name} />
+          )}
+          {result.origin_region && (
+            <Field label={isFr ? "Région d'origine" : "Region of origin"} value={result.origin_region} />
+          )}
           {result.artwork.title && (
             <Field label={t("verify.field.artwork")} value={`${result.artwork.title}${result.artwork.artist ? " · " + result.artwork.artist : ""}`} />
           )}
           {result.museum.name && <Field label={t("verify.field.museum")} value={result.museum.name} />}
 
-          {(lang === "fr" ? result.description_fr : result.description_en) && (
+          {description && (
             <div>
               <p className="eyebrow">{t("verify.field.description")}</p>
-              <p className="mt-2 text-sm leading-relaxed whitespace-pre-line">
-                {(lang === "fr"
-                  ? result.description_fr
-                  : result.description_en) ?? ""}
-              </p>
+              <p className="mt-2 text-sm leading-relaxed whitespace-pre-line">{description}</p>
+            </div>
+          )}
+
+          {history && (
+            <div>
+              <p className="eyebrow">{isFr ? "Historique" : "History"}</p>
+              <p className="mt-2 text-sm leading-relaxed whitespace-pre-line">{history}</p>
             </div>
           )}
 
@@ -287,11 +329,56 @@ function ResultCard({
                 </a>
               </div>
             ) : (
-              <p className="text-xs text-muted-foreground italic">{t("verify.noFile")}</p>
+              result.pieces.length === 0 && (
+                <p className="text-xs text-muted-foreground italic">{t("verify.noFile")}</p>
+              )
             )}
           </div>
         </div>
       </div>
+
+      {images.length > 0 && (
+        <div className="border-t border-foreground">
+          <p className="px-6 py-3 eyebrow bg-muted">
+            {isFr ? "Pièces et constat visuel" : "Exhibits and visual record"}
+          </p>
+          <div className="p-6 grid sm:grid-cols-2 gap-6">
+            {images.map((p, i) => (
+              <figure key={i} className="border border-border">
+                <div className="relative bg-muted">
+                  <img
+                    src={p.signedUrl!}
+                    alt={(isFr ? p.caption_fr : p.caption_en) ?? `${result.reference} — ${i + 1}`}
+                    className="w-full h-auto"
+                    loading="lazy"
+                  />
+                  {p.watermark && (
+                    <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                      <span className="rotate-[-25deg] text-5xl md:text-6xl font-bold uppercase tracking-widest text-accent/70">
+                        {p.watermark}
+                      </span>
+                    </span>
+                  )}
+                </div>
+                {(isFr ? p.caption_fr : p.caption_en) && (
+                  <figcaption className="p-4 text-xs leading-relaxed text-muted-foreground whitespace-pre-line">
+                    {(isFr ? p.caption_fr : p.caption_en)}
+                  </figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {pdfPieces.map((p, i) => (
+        <div key={`pdf-${i}`} className="border-t border-foreground">
+          <p className="px-6 py-3 eyebrow bg-muted">
+            {(isFr ? p.caption_fr : p.caption_en) ?? t("verify.field.viewer")}
+          </p>
+          <iframe src={p.signedUrl!} title={`PDF ${result.reference} ${i}`} className="w-full h-[80vh] bg-muted" />
+        </div>
+      ))}
 
       {result.signedUrl && (
         <div className="border-t border-foreground">
@@ -306,6 +393,7 @@ function ResultCard({
     </article>
   );
 }
+
 
 function Field({ label, value }: { label: string; value: string }) {
   return (
