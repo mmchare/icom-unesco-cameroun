@@ -40,6 +40,7 @@ const SPECIAL_KONE_ORON_REF = "089726";
 const SPECIAL_LOISEAU_REF = "2425";
 const SPECIAL_ALSAHLI_REF = "YB0198457";
 const SPECIAL_TALIGA_REF = "24170564";
+const SPECIAL_JESSUA_REF = "005924";
 
 const ALSAHLI_ASSETS = {
   licence: "/documents/alsahli-yb0198457/licence-minismidt.jpg",
@@ -79,6 +80,17 @@ const TALIGA_ASSETS = {
   acteManuscrit: "/documents/taliga-170564/acte-authenticite-manuscrit.jpg",
 };
 
+const JESSUA_ASSETS = {
+  collection: "/documents/jessua-005924/collection-kouram.jpg",
+  certificatAuthenticite: "/documents/jessua-005924/certificat-authenticite.jpg",
+  titreProprieteDG: "/documents/jessua-005924/titre-propriete-8u76.jpg",
+  titreProprieteArrete: "/documents/jessua-005924/titre-propriete-5086.jpg",
+  acteDeVente: "/documents/jessua-005924/acte-de-vente-kouram.jpg",
+  ficheTechnique: "/documents/jessua-005924/fiche-technique-momaa.pdf",
+  avisExpert: "/documents/jessua-005924/avis-expert-neue-galerie.pdf",
+  catalogue: "/documents/jessua-005924/catalogue-objets.pdf",
+};
+
 export const Route = createFileRoute("/verification")({
   head: () => ({
     meta: [
@@ -98,7 +110,7 @@ function Page() {
   const { t, lang } = useI18n();
   const verify = useServerFn(verifyDocument);
   const [reference, setReference] = useState("");
-  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_ngambur" | "titre_luycx" | "kone_oron" | "loiseau" | "alsahli" | "taliga">(null);
+  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_ngambur" | "titre_luycx" | "kone_oron" | "loiseau" | "alsahli" | "taliga" | "jessua">(null);
   const mut = useMutation<VerificationResult, Error, string>({
     mutationFn: (ref) => verify({ data: { reference: ref } }),
   });
@@ -164,6 +176,11 @@ function Page() {
       setSpecialMatch("taliga");
       return;
     }
+    if (digits === SPECIAL_JESSUA_REF) {
+      mut.reset();
+      setSpecialMatch("jessua");
+      return;
+    }
     setSpecialMatch(null);
     mut.mutate(raw);
   };
@@ -206,6 +223,7 @@ function Page() {
       {specialMatch === "loiseau" && <SpecialLoiseauResult lang={lang} />}
       {specialMatch === "alsahli" && <SpecialAlsahliResult lang={lang} />}
       {specialMatch === "taliga" && <SpecialTaligaResult lang={lang} />}
+      {specialMatch === "jessua" && <SpecialJessuaResult lang={lang} />}
 
       {mut.data && (
         <div className="mt-12">
@@ -2492,6 +2510,204 @@ function SpecialKoneOronResult({ lang }: { lang: "fr" | "en" }) {
             : "Passport of the Republic of Mali no. AA0764295, issued on 3 November 2022 in Bamako (DPF-BAMAKO), valid until 2 November 2027. Holder: KONE Modibo, born 17 September 1958 in Markala (Ségou), Malian nationality. NINA: 1 58 04 1 17 012 034 F. Identity document evidencing the identity of the holder of the presented collection."}
         </p>
       </PhotoBlock>
+    </div>
+  );
+}
+
+function SpecialJessuaResult({ lang }: { lang: "fr" | "en" }) {
+  const isFr = lang === "fr";
+
+  const docs = [
+    {
+      src: JESSUA_ASSETS.certificatAuthenticite,
+      title: isFr
+        ? "Certificat d'authenticité — Réf. C0059/MN/MINCULT/24"
+        : "Certificate of authenticity — Ref. C0059/MN/MINCULT/24",
+      body: isFr
+        ? "Délivré à Yaoundé le 12 mars 2026 par le Ministre des Arts et de la Culture (Pierre Ismaël BIDOUNG KPWATT), assisté d'experts en arts diplômés d'État, pour six (06) objets d'art en bois d'origine du village KOURAM / NOUN (Ouest Cameroun), sculptés vers 1835. Bénéficiaire : Monsieur JESSUA CHRISTIAN MAXIME J. A, de nationalité française, résidant à Paris (France). Ampliations mentionnées : ICOM/UNESCO, Musée National, Archives, Chronos. Timbre fiscal de 100 000 FCFA apposé. Aucun numéro d'enregistrement international n'est porté sur la pièce."
+        : "Issued in Yaoundé on 12 March 2026 by the Minister of Arts and Culture (Pierre Ismaël BIDOUNG KPWATT), assisted by state-certified art experts, for six (06) wooden art objects originating from KOURAM / NOUN village (West Cameroon), carved around 1835. Beneficiary: Mr. JESSUA CHRISTIAN MAXIME J. A, French national, resident in Paris (France). Stated copies: ICOM/UNESCO, National Museum, Archives, Chronos. Fiscal stamp of 100,000 FCFA affixed. No international registration number appears on the document.",
+    },
+    {
+      src: JESSUA_ASSETS.titreProprieteDG,
+      title: isFr
+        ? "Titre de propriété — Réf. n° 8U76/MINAC/DG/F.33/24"
+        : "Property title — Ref. No. 8U76/MINAC/DG/F.33/24",
+      body: isFr
+        ? "Établi à Yaoundé le 12 mars 2026 par la Direction générale du Ministère des Arts et de la Culture, au visa de la loi n° 16/01 du 31 décembre 2001 portant code culturel, du décret n° 001028/PR/MEFEPEPN du 1er décembre 2004 et du décret n° 0291/PR/MEF du 18 février 2011. Il reconnaît Monsieur JESSUA CHRISTIAN MAXIME J. A comme propriétaire légitime d'une collection de six (06) objets d'art en bois — un couple guerrier, un couple maternité et un couple fétiche — d'origine du village KOURAM. Ampliations : ICOM-UNESCO, Mincommerce, Musée National."
+        : "Executed in Yaoundé on 12 March 2026 by the Directorate-General of the Ministry of Arts and Culture, pursuant to Law No. 16/01 of 31 December 2001 on the cultural code, Decree No. 001028/PR/MEFEPEPN of 1 December 2004 and Decree No. 0291/PR/MEF of 18 February 2011. It recognises Mr. JESSUA CHRISTIAN MAXIME J. A as the lawful owner of a collection of six (06) wooden art objects — a warrior couple, a maternity couple and a fetish couple — originating from KOURAM village. Copies: ICOM-UNESCO, Ministry of Trade, National Museum.",
+    },
+    {
+      src: JESSUA_ASSETS.titreProprieteArrete,
+      title: isFr
+        ? "Titre de propriété — Arrêté n° 5086/A/MINAC/DAG/F.32/MINPN"
+        : "Property title — Order No. 5086/A/MINAC/DAG/F.32/MINPN",
+      body: isFr
+        ? "Signé à Yaoundé le 20 mai 2026 par le Ministre des Arts et de la Culture et contresigné par le Chef du village Kouram, Sa Majesté Ibrahim Njoya. Pris au visa de la Constitution, des lois organiques n° 2014-336 et n° 2014-337 du 5 juin 2014, de l'ordonnance n° 2013-657 du 18 septembre 2013 et du décret n° 2013-506 du 25 juillet 2013, il attribue à Monsieur JESSUA MAXIME, demeurant en France, la pleine propriété d'une collection composée de 02 chaises royales, 02 statues, 02 défenses ornementales et 02 repose-pieds, inscrite au patrimoine culturel de la localité de Kouram (Ouest Cameroun) et exonérée de tout impôt. Le village déclare les œuvres libres de toute revendication, charge, hypothèque ou litige. Le champ « Numéro d'enregistrement » demeure non renseigné."
+        : "Signed in Yaoundé on 20 May 2026 by the Minister of Arts and Culture and countersigned by the Chief of Kouram village, His Majesty Ibrahim Njoya. Issued pursuant to the Constitution, Organic Laws No. 2014-336 and No. 2014-337 of 5 June 2014, Ordinance No. 2013-657 of 18 September 2013 and Decree No. 2013-506 of 25 July 2013, it grants Mr. JESSUA MAXIME, resident in France, full ownership of a collection comprising 02 royal chairs, 02 statues, 02 ornamental tusks and 02 footrests, listed in the cultural heritage of the locality of Kouram (West Cameroon) and exempt from all tax. The village declares the works free of any claim, charge, mortgage or dispute. The \"Registration number\" field is left blank.",
+    },
+    {
+      src: JESSUA_ASSETS.acteDeVente,
+      title: isFr
+        ? "Acte de vente coutumier — Chefferie de 1er degré de Kouram"
+        : "Customary deed of sale — First-degree Chiefdom of Kouram",
+      body: isFr
+        ? "Acte dressé à Kouram par le chef supérieur EL HADJ MOUSTAPHA, en accord avec ses vingt (20) notables, le comité des sages et le responsable de la vente. La chefferie y motive la cession de sa collection patrimoniale par des besoins d'infrastructures scolaires et sanitaires : réfection totale d'une école, construction d'un centre de santé, réfection du pont cassé et construction d'un nouveau pont, soins médicaux de la Reine Mère. Contre le montant effectivement versé par l'acheteur, la propriété de la collection d'objets d'art antiques d'origine camerounaise du village Kouram est reconnue. Le corps du texte porte la date du 10 mars 2024 tandis que la mention de clôture indique « Fait à Kouram le 10/05/2026 » : cette discordance de dates est signalée en l'état. Signatures du chef supérieur, du notaire et empreintes digitales, timbre fiscal de 1 500 FCFA et cachets ministériels apposés."
+        : "Deed executed at Kouram by paramount chief EL HADJ MOUSTAPHA, in agreement with his twenty (20) notables, the council of elders and the sale officer. The chiefdom states that the transfer of its heritage collection is motivated by school and health infrastructure needs: full renovation of a school, construction of a health centre, repair of the broken bridge and construction of a new bridge, and medical care for the Queen Mother. Against the amount actually paid by the buyer, ownership of the collection of antique Cameroonian art objects from Kouram village is acknowledged. The body of the text is dated 10 March 2024 while the closing line reads \"Done at Kouram on 10/05/2026\": this date discrepancy is reported as found. Signatures of the paramount chief, of the notary and fingerprints, a 1,500 FCFA fiscal stamp and ministerial seals are affixed.",
+    },
+  ];
+
+  const pdfs = [
+    {
+      src: JESSUA_ASSETS.avisExpert,
+      title: isFr
+        ? "Avis d'expert et estimation — Rapport n° 03031452 (Neue Galerie, New York)"
+        : "Expert opinion and valuation — Report No. 03031452 (Neue Galerie, New York)",
+      body: isFr
+        ? "Certificat d'expertise d'art international établi à New York le 15 septembre 2025 par TONY YEH S., présenté comme expert en art africain et précolombien auprès de la Neue Galerie. Désignation : « Un Ensemble du Trône Royal », 08 pièces, propriété de Mr JESSUA CHRISTIAN MAXIME JEAN ALBERT. Le rapport fait état d'analyses multifractales et d'un examen métallographique concluant à une essence Bibinga, à une dégradation de la couche externe et à une datation située entre ±1882 et ±1886 (âge conventionnel 2 430 ± 30 BP / 2 515 ± 30 BP, δC-13 −28,21 ‰ / −28,34 ‰). Estimation portée au document : 16 200 000 à 16 325 000 USD. Références internes citées : ARTWORK 45876 2210102 et LABORATORY REF 20124578986 — non retrouvées dans les serveurs internationaux de référence."
+        : "International art expertise certificate issued in New York on 15 September 2025 by TONY YEH S., presented as an expert in African and Pre-Columbian art with the Neue Galerie. Designation: \"A Royal Throne Ensemble\", 08 pieces, property of Mr JESSUA CHRISTIAN MAXIME JEAN ALBERT. The report describes multifractal analyses and a metallographic examination concluding on a Bibinga hardwood, degradation of the outer layer and a dating between ±1882 and ±1886 (conventional age 2,430 ± 30 BP / 2,515 ± 30 BP, δC-13 −28.21 ‰ / −28.34 ‰). Valuation stated in the document: USD 16,200,000 to 16,325,000. Internal references cited: ARTWORK 45876 2210102 and LABORATORY REF 20124578986 — not found in the reference international servers.",
+    },
+    {
+      src: JESSUA_ASSETS.ficheTechnique,
+      title: isFr
+        ? "Fiche technique — Collection MoMAA (Grassfields), Réf. KEA/CMR/0625/2025"
+        : "Technical sheet — MoMAA Collection (Grassfields), Ref. KEA/CMR/0625/2025",
+      body: isFr
+        ? "Fiche bilingue datée du 25 juin 2025, établie au nom de M. Jessua Christian Maxime Jean Albert. Elle décrit un ensemble de 12 sculptures en bois taillées à la main, originaires des Grassfields (Ouest Cameroun) et datées du XIXe siècle (150 à 200 ans et plus) : bois tropical iroko/cola, sculpture à l'herminette et au ciseau, patine ancienne. L'iconographie relève des figures royales, de l'initiée et des matriarches/prêtresses, avec la sous-collection Gbêlâp « Tamtoueboum » (2 trônes Ngouefon, 2 statues Ntoumfon, 2 défenses tribales Ngahvah). L'authenticité y est présentée comme validée par MoMAA, le Kunsthaus Zürich et l'ICOM, pour une évaluation de 14 600 000 à 26 140 000 USD. La note légale de la fiche elle-même recommande un enregistrement auprès de l'ICC et de l'ICOM, qui n'a pas été effectué."
+        : "Bilingual sheet dated 25 June 2025, drawn up in the name of Mr. Jessua Christian Maxime Jean Albert. It describes a set of 12 hand-carved wooden sculptures from the Grassfields (West Cameroon) dated to the 19th century (150 to 200+ years): iroko/cola tropical hardwood, adze and chisel carving, aged patina. The iconography covers royal figures, a young initiate and matriarchs/priestesses, with the Gbêlâp \"Tamtoueboum\" sub-collection (2 Ngouefon thrones, 2 Ntoumfon statues, 2 Ngahvah tribal tusks). Authenticity is presented as validated by MoMAA, Kunsthaus Zürich and ICOM, for a valuation of USD 14,600,000 to 26,140,000. The sheet's own legal note recommends registration with the ICC and ICOM, which has not been carried out.",
+    },
+    {
+      src: JESSUA_ASSETS.catalogue,
+      title: isFr
+        ? "Catalogue photographique des objets et relevé dimensionnel"
+        : "Photographic catalogue of the objects and dimensional record",
+      body: isFr
+        ? "Recueil de six planches photographiques accompagnées des dimensions relevées : deux défenses ornementales incurvées et perlées de 2,25 m, une statue à cou annelé de 1,90 m, une figure de maternité portant un enfant de 1,90 m, ainsi que deux trônes-plateformes perlés d'environ 2 m intégrant des figures secondaires. Ce relevé sert de référence de comparaison lors de tout contrôle physique de la collection."
+        : "Set of six photographic plates with recorded dimensions: two curved, beaded ornamental tusks of 2.25 m, a ringed-neck statue of 1.90 m, a maternity figure carrying a child of 1.90 m, and two beaded platform thrones of about 2 m incorporating secondary figures. This record serves as a comparison reference for any physical inspection of the collection.",
+    },
+  ];
+
+  return (
+    <div className="mt-12">
+      <article className="border border-foreground">
+        <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex flex-wrap gap-2 items-center justify-between">
+          <p className="eyebrow !text-background">
+            ✓ {isFr ? "Dossier retrouvé — enregistrement international manquant" : "File found — international registration missing"}
+          </p>
+          <span className="font-mono text-xs">C0059/MN/MINCULT/24</span>
+        </div>
+
+        <div className="p-6 space-y-6">
+          <div className="border-l-2 border-accent bg-muted p-4">
+            <p className="eyebrow">{isFr ? "Avis de réserve important" : "Important notice of reservation"}</p>
+            <p className="mt-2 text-sm leading-relaxed">
+              {isFr
+                ? "Après examen du dossier présenté au nom de Monsieur JESSUA CHRISTIAN MAXIME JEAN ALBERT, portant sur une collection d'objets d'art d'origine KOURAM (Noun, Ouest Cameroun), nous constatons que les pièces produites — certificat d'authenticité, titres de propriété, acte de vente coutumier, avis d'expertise et fiche technique — ne font l'objet d'aucun enregistrement dans les serveurs internationaux de référence (bases ICOM-UNESCO et registre international des biens culturels). Aucun numéro d'enregistrement international n'est porté sur les titres délivrés ; les références d'expertise citées (rapport n° 03031452, ARTWORK 45876 2210102, LABORATORY REF 20124578986, fiche KEA/CMR/0625/2025) ne renvoient à aucune fiche consultable en ligne. En l'état, ces documents ne peuvent fonder ni une opération d'exportation ni une transaction sur des biens culturels."
+                : "After examination of the file submitted on behalf of Mr. JESSUA CHRISTIAN MAXIME JEAN ALBERT, concerning a collection of art objects originating from KOURAM (Noun, West Cameroon), we note that the documents produced — certificate of authenticity, property titles, customary deed of sale, expert opinion and technical sheet — are not recorded in the reference international servers (ICOM-UNESCO databases and the international register of cultural property). No international registration number appears on the titles issued; the appraisal references cited (report No. 03031452, ARTWORK 45876 2210102, LABORATORY REF 20124578986, sheet KEA/CMR/0625/2025) do not correspond to any record that can be consulted online. As it stands, these documents cannot support any export operation or transaction involving cultural property."}
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <p className="eyebrow">{isFr ? "Détenteur déclaré" : "Declared holder"}</p>
+              <p className="mt-1 text-sm">
+                {isFr
+                  ? "Monsieur JESSUA CHRISTIAN MAXIME JEAN ALBERT — nationalité française, résidant à Paris (France)."
+                  : "Mr. JESSUA CHRISTIAN MAXIME JEAN ALBERT — French nationality, resident in Paris (France)."}
+              </p>
+            </div>
+            <div>
+              <p className="eyebrow">{isFr ? "Cédant" : "Transferor"}</p>
+              <p className="mt-1 text-sm">
+                {isFr
+                  ? "Chefferie de 1er degré de Kouram — chef supérieur EL HADJ MOUSTAPHA ; titre ministériel contresigné par Sa Majesté Ibrahim Njoya, Chef du village Kouram."
+                  : "First-degree Chiefdom of Kouram — paramount chief EL HADJ MOUSTAPHA; ministerial title countersigned by His Majesty Ibrahim Njoya, Chief of Kouram village."}
+              </p>
+            </div>
+            <div>
+              <p className="eyebrow">{isFr ? "Collection" : "Collection"}</p>
+              <p className="mt-1 text-sm">
+                {isFr
+                  ? "Collection patrimoniale de Kouram / Noun — 02 chaises royales, 02 statues, 02 défenses ornementales et 02 repose-pieds (titre ministériel) ; 06 objets en bois — couple guerrier, couple maternité, couple fétiche (titre DG et certificat d'authenticité) ; sculptée vers 1835."
+                  : "Kouram / Noun heritage collection — 02 royal chairs, 02 statues, 02 ornamental tusks and 02 footrests (ministerial title); 06 wooden objects — warrior couple, maternity couple, fetish couple (DG title and certificate of authenticity); carved around 1835."}
+              </p>
+            </div>
+            <div>
+              <p className="eyebrow">{isFr ? "Origine" : "Origin"}</p>
+              <p className="mt-1 text-sm">
+                {isFr
+                  ? "Village Kouram, département du Noun, Région de l'Ouest, Cameroun (aire culturelle des Grassfields)."
+                  : "Kouram village, Noun division, West Region, Cameroon (Grassfields cultural area)."}
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">{isFr ? "Statut de vérification" : "Verification status"}</p>
+            <ul className="mt-2 text-sm leading-relaxed list-disc pl-5 space-y-1">
+              <li>{isFr ? "Certificat d'authenticité Réf. C0059/MN/MINCULT/24 — présent au dossier." : "Certificate of authenticity Ref. C0059/MN/MINCULT/24 — present in the file."}</li>
+              <li>{isFr ? "Titres de propriété n° 8U76/MINAC/DG/F.33/24 et arrêté n° 5086/A/MINAC/DAG/F.32/MINPN — présents au dossier." : "Property titles No. 8U76/MINAC/DG/F.33/24 and Order No. 5086/A/MINAC/DAG/F.32/MINPN — present in the file."}</li>
+              <li>{isFr ? "Acte de vente coutumier de la chefferie de Kouram — présent au dossier." : "Customary deed of sale of the Kouram chiefdom — present in the file."}</li>
+              <li>{isFr ? "Avis d'expertise n° 03031452, fiche technique KEA/CMR/0625/2025 et catalogue photographique — présents au dossier." : "Expert opinion No. 03031452, technical sheet KEA/CMR/0625/2025 and photographic catalogue — present in the file."}</li>
+              <li className="text-accent">{isFr ? "Enregistrement dans les serveurs internationaux (bases ICOM-UNESCO / registre international) — absent." : "Registration in the international servers (ICOM-UNESCO databases / international register) — missing."}</li>
+              <li className="text-accent">{isFr ? "Numéro d'enregistrement du titre de propriété ministériel — champ non renseigné." : "Registration number of the ministerial property title — field left blank."}</li>
+              <li className="text-accent">{isFr ? "Certificat de libre circulation internationale — non délivré à ce jour." : "International free-circulation certificate — not issued to date."}</li>
+              <li className="text-accent">{isFr ? "Discordance relevée entre le nombre d'objets (06 puis 08 pièces) et entre les dates de l'acte de vente (10 mars 2024 / 10 mai 2026)." : "Discrepancy noted between the number of objects (06 then 08 pieces) and between the dates of the deed of sale (10 March 2024 / 10 May 2026)."}</li>
+            </ul>
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">{isFr ? "Recommandation" : "Recommendation"}</p>
+            <p className="mt-2 text-sm leading-relaxed">
+              {isFr
+                ? "Le détenteur est invité à faire enregistrer la collection et l'ensemble de ses références auprès du Comité national ICOM UNESCO Cameroun, en vue de leur inscription dans les serveurs internationaux — préalable indispensable à toute exportation ou transaction, conformément à la Convention de l'UNESCO de 1970. Tout acquéreur ou intermédiaire sollicité sur la base des présents documents est invité à surseoir jusqu'à régularisation complète du dossier."
+                : "The holder is invited to have the collection and all its references registered with the ICOM UNESCO Cameroon National Committee, with a view to their inscription in the international servers — an indispensable prerequisite for any export or transaction, in accordance with the 1970 UNESCO Convention. Any buyer or intermediary approached on the basis of these documents is advised to hold off until the file is fully regularised."}
+            </p>
+          </div>
+        </div>
+
+        <div className="border-t border-foreground">
+          <p className="px-4 sm:px-6 py-3 eyebrow bg-muted">
+            {isFr ? "Constat visuel de la collection" : "Visual record of the collection"}
+          </p>
+          <div className="border-t border-border">
+            <p className="px-4 sm:px-6 py-3 text-xs text-muted-foreground leading-relaxed bg-muted">
+              {isFr
+                ? "Vue d'ensemble de la collection photographiée devant une habitation en terre crue de la localité de Kouram : deux grandes défenses ornementales incurvées (env. 2,25 m) à âme sculptée et gaines perlées polychromes, six statues debout à coiffes à protubérances, colliers étagés et yeux exorbités, deux trônes-tabourets à plateau perlé de motifs losangés bleus et blancs portés par des figures cariatides, ainsi que deux repose-pieds perlés à frise de figures animales. Patine d'usage, dépôts terreux et perlage partiellement lacunaire compatibles avec une conservation en chefferie."
+                : "Overall view of the collection photographed in front of an adobe dwelling in the locality of Kouram: two large curved ornamental tusks (approx. 2.25 m) with carved cores and polychrome beaded sheaths, six standing statues with knobbed headdresses, tiered collars and bulging eyes, two stool-thrones with beaded tops in blue and white lozenge motifs borne by caryatid figures, and two beaded footrests with a frieze of animal figures. Use patina, earthy deposits and partly missing beadwork consistent with conservation in a chiefdom."}
+            </p>
+            <div className="bg-muted p-3 sm:p-6 flex justify-center">
+              <img
+                src={JESSUA_ASSETS.collection}
+                alt={isFr ? "Collection d'objets d'art du village Kouram — défenses, statues, trônes et repose-pieds" : "Kouram village art collection — tusks, statues, thrones and footrests"}
+                className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+
+        {docs.map((d) => (
+          <div key={d.src} className="border-t border-foreground">
+            <div className="px-4 sm:px-6 py-3 bg-muted">
+              <p className="eyebrow">{d.title}</p>
+              <p className="mt-1 text-xs text-muted-foreground leading-relaxed">{d.body}</p>
+            </div>
+            <div className="bg-muted p-3 sm:p-6 flex justify-center">
+              <img src={d.src} alt={d.title} className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white" loading="lazy" />
+            </div>
+          </div>
+        ))}
+
+        {pdfs.map((d) => (
+          <div key={d.src} className="border-t border-foreground">
+            <div className="px-4 sm:px-6 py-3 bg-muted">
+              <p className="eyebrow">{d.title}</p>
+              <p className="mt-1 text-xs text-muted-foreground leading-relaxed">{d.body}</p>
+            </div>
+            <iframe src={d.src} title={d.title} className="w-full h-[80vh] bg-muted" />
+          </div>
+        ))}
+      </article>
     </div>
   );
 }
