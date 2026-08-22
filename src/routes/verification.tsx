@@ -40,6 +40,7 @@ const SPECIAL_KONE_ORON_REF = "089726";
 const SPECIAL_LOISEAU_REF = "2425";
 const SPECIAL_ALSAHLI_REF = "YB0198457";
 const SPECIAL_TALIGA_REF = "24170564";
+const SPECIAL_JESSUA_REF = "005924";
 
 const ALSAHLI_ASSETS = {
   licence: "/documents/alsahli-yb0198457/licence-minismidt.jpg",
@@ -79,6 +80,17 @@ const TALIGA_ASSETS = {
   acteManuscrit: "/documents/taliga-170564/acte-authenticite-manuscrit.jpg",
 };
 
+const JESSUA_ASSETS = {
+  collection: "/documents/jessua-005924/collection-kouram.jpg",
+  certificatAuthenticite: "/documents/jessua-005924/certificat-authenticite.jpg",
+  titreProprieteDG: "/documents/jessua-005924/titre-propriete-8u76.jpg",
+  titreProprieteArrete: "/documents/jessua-005924/titre-propriete-5086.jpg",
+  acteDeVente: "/documents/jessua-005924/acte-de-vente-kouram.jpg",
+  ficheTechnique: "/documents/jessua-005924/fiche-technique-momaa.pdf",
+  avisExpert: "/documents/jessua-005924/avis-expert-neue-galerie.pdf",
+  catalogue: "/documents/jessua-005924/catalogue-objets.pdf",
+};
+
 export const Route = createFileRoute("/verification")({
   head: () => ({
     meta: [
@@ -98,7 +110,7 @@ function Page() {
   const { t, lang } = useI18n();
   const verify = useServerFn(verifyDocument);
   const [reference, setReference] = useState("");
-  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_ngambur" | "titre_luycx" | "kone_oron" | "loiseau" | "alsahli" | "taliga">(null);
+  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_ngambur" | "titre_luycx" | "kone_oron" | "loiseau" | "alsahli" | "taliga" | "jessua">(null);
   const mut = useMutation<VerificationResult, Error, string>({
     mutationFn: (ref) => verify({ data: { reference: ref } }),
   });
@@ -164,6 +176,11 @@ function Page() {
       setSpecialMatch("taliga");
       return;
     }
+    if (digits === SPECIAL_JESSUA_REF) {
+      mut.reset();
+      setSpecialMatch("jessua");
+      return;
+    }
     setSpecialMatch(null);
     mut.mutate(raw);
   };
@@ -206,6 +223,7 @@ function Page() {
       {specialMatch === "loiseau" && <SpecialLoiseauResult lang={lang} />}
       {specialMatch === "alsahli" && <SpecialAlsahliResult lang={lang} />}
       {specialMatch === "taliga" && <SpecialTaligaResult lang={lang} />}
+      {specialMatch === "jessua" && <SpecialJessuaResult lang={lang} />}
 
       {mut.data && (
         <div className="mt-12">
