@@ -41,6 +41,7 @@ const SPECIAL_LOISEAU_REF = "2425";
 const SPECIAL_ALSAHLI_REF = "YB0198457";
 const SPECIAL_TALIGA_REF = "24170564";
 const SPECIAL_JESSUA_REF = "005924";
+const SPECIAL_ARMANDO_REF = "ARMAN-PTD-2026";
 
 const ALSAHLI_ASSETS = {
   licence: "/documents/alsahli-yb0198457/licence-minismidt.jpg",
@@ -91,6 +92,12 @@ const JESSUA_ASSETS = {
   catalogue: "/documents/jessua-005924/catalogue-objets.pdf",
 };
 
+const ARMANDO_ASSETS = {
+  title: "/documents/armando-ptd-2026/titre-propriete-chaise-royale.jpg",
+  collection: "/documents/armando-ptd-2026/chaise-royale-ensemble.jpg",
+  chairDetail: "/documents/armando-ptd-2026/chaise-royale-detail.jpg",
+};
+
 export const Route = createFileRoute("/verification")({
   head: () => ({
     meta: [
@@ -110,7 +117,7 @@ function Page() {
   const { t, lang } = useI18n();
   const verify = useServerFn(verifyDocument);
   const [reference, setReference] = useState("");
-  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_ngambur" | "titre_luycx" | "kone_oron" | "loiseau" | "alsahli" | "taliga" | "jessua">(null);
+  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_ngambur" | "titre_luycx" | "kone_oron" | "loiseau" | "alsahli" | "taliga" | "jessua" | "armando">(null);
   const mut = useMutation<VerificationResult, Error, string>({
     mutationFn: (ref) => verify({ data: { reference: ref } }),
   });
@@ -181,6 +188,11 @@ function Page() {
       setSpecialMatch("jessua");
       return;
     }
+    if (alnum === SPECIAL_ARMANDO_REF.replace(/[^A-Z0-9]/g, "")) {
+      mut.reset();
+      setSpecialMatch("armando");
+      return;
+    }
     setSpecialMatch(null);
     mut.mutate(raw);
   };
@@ -224,6 +236,7 @@ function Page() {
       {specialMatch === "alsahli" && <SpecialAlsahliResult lang={lang} />}
       {specialMatch === "taliga" && <SpecialTaligaResult lang={lang} />}
       {specialMatch === "jessua" && <SpecialJessuaResult lang={lang} />}
+      {specialMatch === "armando" && <SpecialArmandoResult lang={lang} />}
 
       {mut.data && (
         <div className="mt-12">
@@ -2510,6 +2523,109 @@ function SpecialKoneOronResult({ lang }: { lang: "fr" | "en" }) {
             : "Passport of the Republic of Mali no. AA0764295, issued on 3 November 2022 in Bamako (DPF-BAMAKO), valid until 2 November 2027. Holder: KONE Modibo, born 17 September 1958 in Markala (Ségou), Malian nationality. NINA: 1 58 04 1 17 012 034 F. Identity document evidencing the identity of the holder of the presented collection."}
         </p>
       </PhotoBlock>
+    </div>
+  );
+}
+
+function SpecialArmandoResult({ lang }: { lang: "fr" | "en" }) {
+  const isFr = lang === "fr";
+  const photos = [
+    {
+      src: ARMANDO_ASSETS.collection,
+      title: isFr ? "Vue d'ensemble — chaise royale et éléments associés" : "Overview — royal chair and associated elements",
+      body: isFr
+        ? "La photographie présente une chaise royale richement ornée, accompagnée de deux éléments courbes dressés, de deux sièges bas et d'un repose-pieds. L'ensemble est décoré de perles et de motifs figuratifs dorés et noirs ; une canne ou un bâton cérémoniel est placé devant le siège."
+        : "The photograph shows an extensively decorated royal chair accompanied by two upright curved elements, two low stools and a footrest. The ensemble is decorated with beads and gold and black figurative motifs; a ceremonial cane or staff is placed in front of the seat.",
+    },
+    {
+      src: ARMANDO_ASSETS.chairDetail,
+      title: isFr ? "Détail de la chaise royale" : "Royal chair detail",
+      body: isFr
+        ? "Vue rapprochée du dossier, de l'assise et du repose-pieds. Les éléments décoratifs, les figures sculptées et le perlage sont visibles ; cette image constitue un constat visuel et ne remplace pas une expertise matérielle indépendante."
+        : "Close view of the back, seat and footrest. The decorative elements, carved figures and beadwork are visible; this image is a visual record and does not replace an independent material examination.",
+    },
+  ];
+
+  return (
+    <div className="mt-12">
+      <article className="border border-foreground">
+        <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex flex-wrap gap-2 items-center justify-between">
+          <p className="eyebrow !text-background">
+            {isFr ? "Dossier retrouvé — enregistrement international manquant" : "File found — international registration missing"}
+          </p>
+          <span className="font-mono text-xs">ARMAN-PTD-2026</span>
+        </div>
+
+        <div className="p-6 space-y-6">
+          <div className="border-l-2 border-accent bg-muted p-4">
+            <p className="eyebrow">{isFr ? "Avis de réserve important" : "Important notice of reservation"}</p>
+            <p className="mt-2 text-sm leading-relaxed">
+              {isFr
+                ? "Le dossier fourni comprend un titre de propriété en anglais relatif à une chaise royale et des pièces d'identité présentées pour les parties. Aucun numéro d'enregistrement dans les serveurs internationaux de référence n'est visible dans les documents transmis. Aucune carte de collectionneur ni justificatif équivalent n'a été fourni. Cette fiche décrit les pièces reçues ; elle ne constitue pas une confirmation d'authenticité, de propriété ou d'autorisation d'exportation."
+                : "The submitted file includes an English property title concerning a royal chair and identity documents presented for the parties. No registration number in the relevant international servers is visible in the documents supplied. No collector card or equivalent proof was provided. This record describes the materials received; it is not confirmation of authenticity, ownership or export authorisation."}
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <p className="eyebrow">{isFr ? "Nature du document" : "Document type"}</p>
+              <p className="mt-1 text-sm">{isFr ? "Titre de propriété d'une chaise royale" : "Property title of a royal chair"}</p>
+            </div>
+            <div>
+              <p className="eyebrow">{isFr ? "Vendeur déclaré" : "Declared seller"}</p>
+              <p className="mt-1 text-sm">Mohamed Armando — {isFr ? "nationalité camerounaise, résidant au Cameroun" : "Cameroonian national, residing in Cameroon"}</p>
+            </div>
+            <div>
+              <p className="eyebrow">{isFr ? "Acquéreur déclaré" : "Declared buyer"}</p>
+              <p className="mt-1 text-sm">Peter Trevor David — {isFr ? "identité américaine présentée" : "US identity document presented"}</p>
+            </div>
+            <div>
+              <p className="eyebrow">{isFr ? "Origine indiquée" : "Stated origin"}</p>
+              <p className="mt-1 text-sm">{isFr ? "Région de Nkongam, chefferie ou tradition (mention du titre)" : "Nkongam region, chiefdom or tradition (as stated on the title)"}</p>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">{isFr ? "Statut de vérification" : "Verification status"}</p>
+            <ul className="mt-2 text-sm leading-relaxed list-disc pl-5 space-y-1">
+              <li>{isFr ? "Titre de propriété en anglais — présent au dossier." : "English property title — present in the file."}</li>
+              <li>{isFr ? "Permis de conduire du Texas présenté au nom de Peter Trevor David — recto et verso visibles." : "Texas driver's licence presented in the name of Peter Trevor David — front and back visible."}</li>
+              <li>{isFr ? "Chaise royale photographiée avec éléments associés — constat visuel présent." : "Royal chair photographed with associated elements — visual record present."}</li>
+              <li className="text-accent">{isFr ? "Enregistrement dans les serveurs internationaux — absent ou non démontré par les pièces transmises." : "Registration in the international servers — absent or not demonstrated by the submitted materials."}</li>
+              <li className="text-accent">{isFr ? "Carte de collectionneur — absente du dossier transmis." : "Collector card — absent from the submitted file."}</li>
+              <li className="text-accent">{isFr ? "Certificat de libre circulation internationale — non fourni." : "International free-circulation certificate — not provided."}</li>
+            </ul>
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">{isFr ? "Recommandation" : "Recommendation"}</p>
+            <p className="mt-2 text-sm leading-relaxed">
+              {isFr
+                ? "Avant toute transaction ou exportation, demander la vérification du titre auprès des autorités camerounaises compétentes, l'enregistrement de l'œuvre et de ses références dans les bases internationales, ainsi qu'une carte de collectionneur ou un justificatif officiel équivalent."
+                : "Before any transaction or export, request verification of the title from the competent Cameroonian authorities, registration of the object and its references in the international databases, and a collector card or equivalent official proof."}
+            </p>
+          </div>
+        </div>
+
+        <div className="border-t border-foreground">
+          <p className="px-4 sm:px-6 py-3 eyebrow bg-muted">{isFr ? "Titre de propriété" : "Property title"}</p>
+          <div className="bg-muted p-3 sm:p-6 flex justify-center">
+            <img src={ARMANDO_ASSETS.title} alt={isFr ? "Titre de propriété d'une chaise royale" : "Property title of a royal chair"} className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white" loading="lazy" />
+          </div>
+        </div>
+
+        {photos.map((photo) => (
+          <div key={photo.src} className="border-t border-foreground">
+            <div className="px-4 sm:px-6 py-3 bg-muted">
+              <p className="eyebrow">{photo.title}</p>
+              <p className="mt-1 text-xs text-muted-foreground leading-relaxed">{photo.body}</p>
+            </div>
+            <div className="bg-muted p-3 sm:p-6 flex justify-center">
+              <img src={photo.src} alt={photo.title} className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white" loading="lazy" />
+            </div>
+          </div>
+        ))}
+      </article>
     </div>
   );
 }
