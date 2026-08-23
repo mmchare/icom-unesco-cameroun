@@ -94,8 +94,13 @@ const JESSUA_ASSETS = {
 
 const ARMANDO_ASSETS = {
   title: "/documents/armando-ptd-2026/titre-propriete-chaise-royale.jpg",
+  idFront: "/documents/armando-ptd-2026/permis-texas-recto.jpg",
+  idBack: "/documents/armando-ptd-2026/permis-texas-verso.jpg",
   collection: "/documents/armando-ptd-2026/chaise-royale-ensemble.jpg",
   chairDetail: "/documents/armando-ptd-2026/chaise-royale-detail.jpg",
+  ngambeTitle: "/documents/armando-ptd-2026/titre-propriete-ngambe-tikar.jpg",
+  ngambeCollection: "/documents/armando-ptd-2026/collection-ngambe-tikar.jpg",
+  ngambeCollectionOutdoor: "/documents/armando-ptd-2026/collection-ngambe-tikar-exterieure.jpg",
 };
 
 export const Route = createFileRoute("/verification")({
@@ -2530,6 +2535,41 @@ function SpecialKoneOronResult({ lang }: { lang: "fr" | "en" }) {
 function SpecialArmandoResult({ lang }: { lang: "fr" | "en" }) {
   const isFr = lang === "fr";
   const photos = [
+    {
+      src: ARMANDO_ASSETS.idFront,
+      title: isFr ? "Pièce d'identité présentée — permis du Texas, recto" : "Identity document presented — Texas driver's licence, front",
+      body: isFr
+        ? "Reproduction du recto du permis de conduire du Texas présenté au nom de Peter Trevor David. Cette pièce est versée au dossier comme justificatif d'identité du déclarant acquéreur."
+        : "Reproduction of the front of the Texas driver's licence presented in the name of Peter Trevor David. This item is included as identity evidence for the declared buyer.",
+    },
+    {
+      src: ARMANDO_ASSETS.idBack,
+      title: isFr ? "Pièce d'identité présentée — permis du Texas, verso" : "Identity document presented — Texas driver's licence, back",
+      body: isFr
+        ? "Reproduction du verso du permis de conduire présenté. La pièce d'identité ne constitue pas une carte de collectionneur et ne démontre pas un enregistrement international de la collection."
+        : "Reproduction of the back of the presented driver's licence. The identity document is not a collector card and does not demonstrate international registration of the collection.",
+    },
+    {
+      src: ARMANDO_ASSETS.ngambeTitle,
+      title: isFr ? "Titre de propriété — collection de Ngambe Tikar" : "Property title — Ngambe Tikar collection",
+      body: isFr
+        ? "Titre de propriété en anglais attribuant à Peter Trevor David six statues en bois présentées comme originaires de Ngambe Tikar, avec une date d'effet indiquée au 19 décembre 2025. Le document affirme une autorisation de vente mondiale, sans fournir de preuve d'enregistrement international."
+        : "English property title assigning six wooden statues presented as originating from Ngambe Tikar to Peter Trevor David, with an effective date stated as 19 December 2025. The document asserts worldwide sale authorisation but provides no proof of international registration.",
+    },
+    {
+      src: ARMANDO_ASSETS.ngambeCollection,
+      title: isFr ? "Vue de la collection — six statues en bois" : "Collection view — six wooden statues",
+      body: isFr
+        ? "Vue de six figures sculptées en bois, disposées devant un mur en terre. Les formes, coiffes, ornements et objets tenus sont documentés comme constat photographique, sans conclusion d'authenticité matérielle."
+        : "View of six wooden carved figures arranged in front of an earthen wall. Forms, headdresses, ornaments and held objects are documented as a photographic record, without a conclusion on material authenticity.",
+    },
+    {
+      src: ARMANDO_ASSETS.ngambeCollectionOutdoor,
+      title: isFr ? "Vue extérieure — ensemble de statues" : "Outdoor view — group of statues",
+      body: isFr
+        ? "Vue extérieure d'un autre ensemble de figures sculptées, photographié sur un sol latéritique. Cette image est conservée comme élément de comparaison visuelle du dossier."
+        : "Outdoor view of another group of carved figures photographed on lateritic ground. This image is retained as a visual comparison item in the file.",
+    },
     {
       src: ARMANDO_ASSETS.collection,
       title: isFr ? "Vue d'ensemble — chaise royale et éléments associés" : "Overview — royal chair and associated elements",
