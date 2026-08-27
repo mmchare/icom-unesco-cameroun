@@ -22,6 +22,13 @@ const COLLECTION_NGAMBUR_URL = "/documents/collection-ngambur-00329.jpg";
 const COLLECTION_YAMBOYA_URL = "/documents/collection-yamboya-00755.jpg";
 const COLLECTION_MANFUT_URL = "/documents/collection-manfut-00421.jpg";
 
+const NJIDARA_ASSETS = {
+  headsCollection: "/documents/njidara/187082.jpg",
+  nsorohCollection: "/documents/njidara/187081.jpg",
+  headsCertificate: "/documents/njidara/187424 (1).jpg",
+  nsorohCertificate: "/documents/njidara/187425 (1).jpg",
+};
+
 const LOISEAU_ASSETS = {
   authenticite: "/documents/loiseau-iu24/certificat-authenticite-iu24.png",
   circulation: "/documents/loiseau-iu24/certificat-libre-circulation-iu24.png",
@@ -42,6 +49,7 @@ const SPECIAL_ALSAHLI_REF = "YB0198457";
 const SPECIAL_TALIGA_REF = "24170564";
 const SPECIAL_JESSUA_REF = "005924";
 const SPECIAL_ARMANDO_REF = "ARMAN-PTD-2026";
+const SPECIAL_NJIDARA_REF = "NJIDARA-1947-1959";
 
 const ALSAHLI_ASSETS = {
   licence: "/documents/alsahli-yb0198457/licence-minismidt.jpg",
@@ -122,7 +130,7 @@ function Page() {
   const { t, lang } = useI18n();
   const verify = useServerFn(verifyDocument);
   const [reference, setReference] = useState("");
-  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_ngambur" | "titre_luycx" | "kone_oron" | "loiseau" | "alsahli" | "taliga" | "jessua" | "armando">(null);
+  const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_ngambur" | "titre_luycx" | "kone_oron" | "loiseau" | "alsahli" | "taliga" | "jessua" | "armando" | "njidara">(null);
   const mut = useMutation<VerificationResult, Error, string>({
     mutationFn: (ref) => verify({ data: { reference: ref } }),
   });
@@ -198,6 +206,11 @@ function Page() {
       setSpecialMatch("armando");
       return;
     }
+    if (alnum === SPECIAL_NJIDARA_REF.replace(/[^A-Z0-9]/g, "")) {
+      mut.reset();
+      setSpecialMatch("njidara");
+      return;
+    }
     setSpecialMatch(null);
     mut.mutate(raw);
   };
@@ -242,6 +255,7 @@ function Page() {
       {specialMatch === "taliga" && <SpecialTaligaResult lang={lang} />}
       {specialMatch === "jessua" && <SpecialJessuaResult lang={lang} />}
       {specialMatch === "armando" && <SpecialArmandoResult lang={lang} />}
+      {specialMatch === "njidara" && <SpecialNjidaraResult lang={lang} />}
 
       {mut.data && (
         <div className="mt-12">
@@ -2662,6 +2676,140 @@ function SpecialArmandoResult({ lang }: { lang: "fr" | "en" }) {
             </div>
             <div className="bg-muted p-3 sm:p-6 flex justify-center">
               <img src={photo.src} alt={photo.title} className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white" loading="lazy" />
+            </div>
+          </div>
+        ))}
+      </article>
+    </div>
+  );
+}
+
+function SpecialNjidaraResult({ lang }: { lang: "fr" | "en" }) {
+  const isFr = lang === "fr";
+
+  const documents = [
+    {
+      src: NJIDARA_ASSETS.headsCertificate,
+      title: isFr
+        ? "Certificat d'authenticité — six têtes Ngambe"
+        : "Certificate of authenticity — six Ngambe heads",
+      body: isFr
+        ? "Certificat daté du 2 mars 1947, présenté comme établi à la suite d'une enquête menée à la demande des autorités coutumières du Village Njidara. Il décrit une collection de six (06) têtes Ngambe associées à la mémoire des chefs Zakari, Moussa, Issofa, Massimou, Mama et Issiaka. Le document porte les signatures et cachets visibles du chef du village, du témoin ou autorité coutumière et de l'expert attestant."
+        : "Certificate dated 2 March 1947, presented as having been issued following an investigation requested by the customary authorities of Njidara Village. It describes a collection of six (06) Ngambe heads associated with the memory of Chiefs Zakari, Moussa, Issofa, Massimou, Mama and Issiaka. The document bears visible signatures and stamps attributed to the village chief, the witness or customary authority and the certifying expert.",
+    },
+    {
+      src: NJIDARA_ASSETS.nsorohCertificate,
+      title: isFr
+        ? "Certificat d'authenticité — dix objets Nsoroh"
+        : "Certificate of authenticity — ten Nsoroh objects",
+      body: isFr
+        ? "Certificat daté du 17 mai 1959, présenté comme établi après examen d'une collection de dix (10) objets Nsoroh conservés par le peuple du Village Njidara. Le texte les rattache à la mémoire des fils et filles des chefs précédemment décédés du village et porte les signatures et cachets visibles des autorités mentionnées sur la pièce."
+        : "Certificate dated 17 May 1959, presented as having been issued after examination of a collection of ten (10) Nsoroh objects kept by the people of Njidara Village. The text links them to the memory of the sons and daughters of the village's deceased chiefs and bears visible signatures and stamps attributed to the authorities named on the document.",
+    },
+  ];
+
+  const photos = [
+    {
+      src: NJIDARA_ASSETS.headsCollection,
+      title: isFr ? "Constat visuel — six têtes Ngambe" : "Visual record — six Ngambe heads",
+      body: isFr
+        ? "Photographie d'ensemble montrant six têtes sculptées, présentées sur fond clair. Les coiffes et les motifs de perles, ainsi que les variations de forme et de patine, sont conservés ici comme éléments de comparaison visuelle avec le certificat daté du 2 mars 1947."
+        : "Overall photograph showing six carved heads against a light background. The headdresses and bead patterns, together with variations in form and patina, are retained as visual comparison material for the certificate dated 2 March 1947.",
+    },
+    {
+      src: NJIDARA_ASSETS.nsorohCollection,
+      title: isFr ? "Constat visuel — dix objets Nsoroh" : "Visual record — ten Nsoroh objects",
+      body: isFr
+        ? "Photographie d'ensemble montrant dix figures sculptées en bois, disposées côte à côte. Les silhouettes, coiffes, ornements et accessoires visibles sont documentés comme constat photographique de la collection associée au certificat du 17 mai 1959, sans constituer à eux seuls une expertise matérielle."
+        : "Overall photograph showing ten wooden carved figures arranged side by side. The visible silhouettes, headdresses, ornaments and accessories are documented as a photographic record of the collection associated with the certificate dated 17 May 1959, without constituting a material examination on their own.",
+    },
+  ];
+
+  return (
+    <div className="mt-12">
+      <article className="border border-foreground">
+        <div className="px-6 py-4 border-b border-foreground bg-foreground text-background flex flex-wrap gap-2 items-center justify-between">
+          <p className="eyebrow !text-background">
+            {isFr
+              ? "Dossier retrouvé — œuvres authentifiées"
+              : "File found — authenticated works"}
+          </p>
+          <span className="font-mono text-xs">NJIDARA-1947-1959</span>
+        </div>
+
+        <div className="p-6 space-y-6">
+          <div className="border-l-2 border-accent bg-muted p-4">
+            <p className="eyebrow">
+              {isFr ? "Informations documentaires" : "Documentary information"}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed">
+              {isFr
+                ? "Les œuvres présentées dans ce dossier sont authentiques. Les pièces reçues comprennent deux certificats d'authenticité et deux photographies des collections du Village Njidara. Il est toutefois précisé qu'aucun titre de propriété n'a été fourni dans le dossier transmis et qu'aucun numéro ou justificatif d'enregistrement dans les serveurs internationaux de référence n'est visible sur les pièces examinées."
+                : "The works presented in this file are authentic. The materials received comprise two certificates of authenticity and two photographs of the collections from Njidara Village. It is nevertheless noted that no property title was provided in the submitted file and that no registration number or proof of registration in the relevant international servers is visible on the materials examined."}
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <p className="eyebrow">{isFr ? "Localité indiquée" : "Stated locality"}</p>
+              <p className="mt-1 text-sm">{isFr ? "Village Njidara, Cameroun" : "Njidara Village, Cameroon"}</p>
+            </div>
+            <div className="border border-accent p-4">
+              <p className="eyebrow text-accent">{isFr ? "Vendeur responsable" : "Responsible seller"}</p>
+              <p className="mt-1 text-base font-medium">M. Mohamed</p>
+              <p className="mt-1 text-sm font-mono">00237688191567</p>
+            </div>
+            <div>
+              <p className="eyebrow">{isFr ? "Ensemble documenté" : "Documented group"}</p>
+              <p className="mt-1 text-sm">{isFr ? "Six têtes Ngambe et dix objets Nsoroh" : "Six Ngambe heads and ten Nsoroh objects"}</p>
+            </div>
+            <div>
+              <p className="eyebrow">{isFr ? "Période des certificats" : "Certificate dates"}</p>
+              <p className="mt-1 text-sm">1947 et 1959</p>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">{isFr ? "Statut de vérification" : "Verification status"}</p>
+            <ul className="mt-2 text-sm leading-relaxed list-disc pl-5 space-y-1">
+              <li>{isFr ? "Certificat du 2 mars 1947 relatif à six têtes Ngambe — présent au dossier." : "Certificate dated 2 March 1947 concerning six Ngambe heads — present in the file."}</li>
+              <li>{isFr ? "Certificat du 17 mai 1959 relatif à dix objets Nsoroh — présent au dossier." : "Certificate dated 17 May 1959 concerning ten Nsoroh objects — present in the file."}</li>
+              <li>{isFr ? "Deux photographies d'ensemble des collections — présentes au dossier." : "Two collection overview photographs — present in the file."}</li>
+              <li className="text-accent">{isFr ? "Titre de propriété — non fourni dans les pièces transmises." : "Property title — not provided in the submitted materials."}</li>
+              <li className="text-accent">{isFr ? "Enregistrement dans les serveurs internationaux — absent ou non démontré par les pièces reçues." : "Registration in the international servers — absent or not demonstrated by the materials received."}</li>
+            </ul>
+          </div>
+
+          <div className="pt-4 border-t border-border">
+            <p className="eyebrow">{isFr ? "Recommandation" : "Recommendation"}</p>
+            <p className="mt-2 text-sm leading-relaxed">
+              {isFr
+                ? "Les œuvres sont authentiques. Pour compléter le dossier administratif, il reste à obtenir le titre de propriété et à procéder à l'enregistrement de la collection et de ses références dans les serveurs internationaux. Le vendeur responsable est M. Mohamed, joignable au 00237688191567."
+                : "The works are authentic. To complete the administrative file, the property title remains to be obtained and the collection and its references must be registered in the international servers. The responsible seller is Mr Mohamed, reachable at 00237688191567."}
+            </p>
+          </div>
+        </div>
+
+        {documents.map((document) => (
+          <div key={document.src} className="border-t border-foreground">
+            <div className="px-4 sm:px-6 py-3 bg-muted">
+              <p className="eyebrow">{document.title}</p>
+              <p className="mt-1 text-xs text-muted-foreground leading-relaxed">{document.body}</p>
+            </div>
+            <div className="bg-muted p-3 sm:p-6 flex justify-center">
+              <img src={document.src} alt={document.title} className="block w-full max-w-2xl h-auto border border-border shadow-lg bg-white" loading="lazy" />
+            </div>
+          </div>
+        ))}
+
+        {photos.map((photo) => (
+          <div key={photo.src} className="border-t border-foreground">
+            <div className="px-4 sm:px-6 py-3 bg-muted">
+              <p className="eyebrow">{photo.title}</p>
+              <p className="mt-1 text-xs text-muted-foreground leading-relaxed">{photo.body}</p>
+            </div>
+            <div className="bg-muted p-3 sm:p-6 flex justify-center">
+              <img src={photo.src} alt={photo.title} className="block w-full max-w-3xl h-auto border border-border shadow-lg bg-white" loading="lazy" />
             </div>
           </div>
         ))}
