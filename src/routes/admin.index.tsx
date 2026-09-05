@@ -389,7 +389,7 @@ function DocumentsTab({
           <DocumentForm
             initial={editing}
             artworks={artworks}
-            onSubmit={(meta, file) => saveMut.mutate({ meta, file })}
+            onSubmit={(meta, file, pieces) => saveMut.mutate({ meta, file, pieces })}
             pending={saveMut.isPending}
             error={saveMut.error?.message ?? null}
           />
@@ -408,10 +408,28 @@ function cleanDocument(v: Partial<Document>) {
     artwork_id: v.artwork_id || null,
     issued_at: v.issued_at || null,
     issuer: nullable(v.issuer),
+    title_fr: nullable(v.title_fr),
+    title_en: nullable(v.title_en),
+    holder_name: nullable(v.holder_name),
+    holder_nationality: nullable(v.holder_nationality),
+    seller_name: nullable(v.seller_name),
+    collection_name: nullable(v.collection_name),
+    origin_region: nullable(v.origin_region),
+    notice_fr: nullable(v.notice_fr),
+    notice_en: nullable(v.notice_en),
+    history_fr: nullable(v.history_fr),
+    history_en: nullable(v.history_en),
     description_fr: nullable(v.description_fr),
     description_en: nullable(v.description_en),
   };
 }
+
+type PieceDraft = {
+  file: File;
+  caption_fr: string;
+  caption_en: string;
+  watermark: string;
+};
 
 function DocumentForm({
   initial,
@@ -422,17 +440,113 @@ function DocumentForm({
 }: {
   initial: Partial<Document>;
   artworks: Artwork[];
-  onSubmit: (v: Partial<Document>, file: File | null) => void;
+  onSubmit: (v: Partial<Document>, file: File | null, pieces: PieceDraft[]) => void;
   pending: boolean;
   error: string | null;
 }) {
   const [v, setV] = useState<Partial<Document>>(initial);
   const [file, setFile] = useState<File | null>(null);
+  const [pieces, setPieces] = useState<PieceDraft[]>([]);
+  const [hint, setHint] = useState("");
   const set = <K extends keyof Document>(k: K, val: Document[K] | null | undefined) =>
     setV((p) => ({ ...p, [k]: val as Document[K] }));
 
+  const analyze = useServerFn(analyzeDossierFiles);
+  const analyzeMut = useMutation({
+    mutationFn: async () => {
+      const fd = new FormData();
+      for (const p of pieces) fd.append("files", p.file);
+      if (file) fd.append("files", file);
+      if (hint.trim()) fd.append("hint", hint.trim());
+      return analyze({ data: fd });
+    },
+    onSuccess: (res) => {
+      if (!res.ok) return;
+      const d = res.dossier;
+      setV((prev) => ({
+        ...prev,
+        reference: prev.reference || d.reference,
+        document_type: d.document_type,
+        issued_at: d.issued_at ?? prev.issued_at ?? null,
+        issuer: d.issuer,
+        title_fr: d.title_fr,
+        title_en: d.title_en,
+        holder_name: d.holder_name,
+        holder_nationality: d.holder_nationality,
+        seller_name: d.seller_name,
+        collection_name: d.collection_name,
+        origin_region: d.origin_region,
+        notice_fr: d.notice_fr,
+        notice_en: d.notice_en,
+        history_fr: d.history_fr,
+        history_en: d.history_en,
+        description_fr: d.description_fr,
+        description_en: d.description_en,
+      }) as Partial<Document>);
+      setPieces((prev) =>
+        prev.map((p, i) => {
+          const a = d.pieces[i];
+          return a
+            ? {
+                ...p,
+                caption_fr: a.caption_fr || p.caption_fr,
+                caption_en: a.caption_en || p.caption_en,
+                watermark: a.watermark ?? p.watermark,
+              }
+            : p;
+        }),
+      );
+    },
+  });
+
+  const addFiles = (list: FileList | null) => {
+    if (!list) return;
+    setPieces((prev) => [
+      ...prev,
+      ...Array.from(list).map((f) => ({ file: f, caption_fr: "", caption_en: "", watermark: "" })),
+    ]);
+  };
+  const setPiece = (i: number, patch: Partial<PieceDraft>) =>
+    setPieces((prev) => prev.map((p, j) => (j === i ? { ...p, ...patch } : p)));
+  const removePiece = (i: number) => setPieces((prev) => prev.filter((_, j) => j !== i));
+
+  const analysisError = analyzeMut.error?.message ?? (analyzeMut.data && !analyzeMut.data.ok ? analyzeMut.data.error : null);
+
   return (
-    <form onSubmit={(e) => { e.preventDefault(); onSubmit(v, file); }} className="space-y-4">
+    <form onSubmit={(e) => { e.preventDefault(); onSubmit(v, file, pieces); }} className="space-y-6">
+      <section className="border border-accent/60 bg-muted p-4 space-y-3">
+        <div>
+          <p className="eyebrow">Assistant — rédaction automatique du dossier</p>
+          <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+            Ajoutez d'abord les photos et PDF du dossier ci-dessous, puis lancez l'analyse : l'assistant lit les pièces,
+            propose un code de recherche, rédige la notice bilingue, les mentions du détenteur et du vendeur, l'historique
+            et la légende de chaque pièce. Tout reste modifiable avant enregistrement.
+          </p>
+        </div>
+        <label className="block">
+          <span className="eyebrow">Précisions à transmettre (facultatif)</span>
+          <textarea
+            value={hint}
+            onChange={(e) => setHint(e.target.value)}
+            rows={2}
+            placeholder="Ex. : imposer le code 005924, signaler l'absence de carte de collectionneur…"
+            className="mt-2 w-full border border-foreground px-3 py-2 bg-background text-sm outline-none focus:border-accent"
+          />
+        </label>
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => analyzeMut.mutate()}
+            disabled={analyzeMut.isPending || (pieces.length === 0 && !file)}
+            className="px-5 py-2.5 bg-foreground text-background uppercase tracking-wider text-xs hover:bg-accent transition-colors disabled:opacity-50"
+          >
+            {analyzeMut.isPending ? "Analyse en cours…" : "Analyser les pièces et remplir la fiche"}
+          </button>
+          {analyzeMut.data?.ok && <span className="text-xs text-muted-foreground">Fiche remplie — relisez puis enregistrez.</span>}
+          {analysisError && <span className="text-xs text-accent">{analysisError}</span>}
+        </div>
+      </section>
+
       <div className="grid grid-cols-2 gap-4">
         <Input label="Référence * (lettres/chiffres/._-)" value={v.reference ?? ""} onChange={(x) => set("reference", x)} required />
         <label className="block">
@@ -448,6 +562,8 @@ function DocumentForm({
             <option value="provenance">Acte de provenance</option>
           </select>
         </label>
+        <Input label="Titre du dossier (FR)" value={v.title_fr ?? ""} onChange={(x) => set("title_fr", x)} />
+        <Input label="Titre du dossier (EN)" value={v.title_en ?? ""} onChange={(x) => set("title_en", x)} />
         <label className="block">
           <span className="eyebrow">Œuvre associée</span>
           <select
@@ -461,27 +577,57 @@ function DocumentForm({
         </label>
         <Input label="Émis le" type="date" value={v.issued_at ?? ""} onChange={(x) => set("issued_at", x)} />
         <Input label="Émetteur" value={v.issuer ?? ""} onChange={(x) => set("issuer", x)} />
+        <Input label="Détenteur" value={v.holder_name ?? ""} onChange={(x) => set("holder_name", x)} />
+        <Input label="Nationalité du détenteur" value={v.holder_nationality ?? ""} onChange={(x) => set("holder_nationality", x)} />
+        <Input label="Vendeur / cédant" value={v.seller_name ?? ""} onChange={(x) => set("seller_name", x)} />
+        <Input label="Collection" value={v.collection_name ?? ""} onChange={(x) => set("collection_name", x)} />
+        <Input label="Région d'origine" value={v.origin_region ?? ""} onChange={(x) => set("origin_region", x)} />
       </div>
+
       <Textarea
-        label="Description / notice publique (FR)"
-        value={v.description_fr ?? ""}
-        onChange={(x) => set("description_fr", x)}
-        rows={4}
-        helper="Ce texte sera visible par toute personne consultant la référence."
+        label="Avis de réserve / notice (FR)"
+        value={v.notice_fr ?? ""}
+        onChange={(x) => set("notice_fr", x)}
+        rows={6}
+        helper="Encadré mis en avant en tête du résultat de recherche."
       />
-      <Textarea
-        label="Description / public notice (EN)"
-        value={v.description_en ?? ""}
-        onChange={(x) => set("description_en", x)}
-        rows={4}
-      />
+      <Textarea label="Notice (EN)" value={v.notice_en ?? ""} onChange={(x) => set("notice_en", x)} rows={6} />
+      <Textarea label="Description de la collection (FR)" value={v.description_fr ?? ""} onChange={(x) => set("description_fr", x)} rows={5} />
+      <Textarea label="Collection description (EN)" value={v.description_en ?? ""} onChange={(x) => set("description_en", x)} rows={5} />
+      <Textarea label="Historique (FR)" value={v.history_fr ?? ""} onChange={(x) => set("history_fr", x)} rows={5} />
+      <Textarea label="History (EN)" value={v.history_en ?? ""} onChange={(x) => set("history_en", x)} rows={5} />
+
+      <section className="border border-border p-4 space-y-4">
+        <div>
+          <p className="eyebrow">Photos et documents du dossier</p>
+          <p className="mt-1 text-xs text-muted-foreground">JPG, PNG, WEBP ou PDF — 20 Mo par pièce, 24 pièces maximum.</p>
+        </div>
+        <input
+          type="file"
+          multiple
+          accept="image/jpeg,image/png,image/webp,application/pdf"
+          onChange={(e) => { addFiles(e.target.files); e.target.value = ""; }}
+          className="block w-full text-sm file:mr-3 file:border-0 file:bg-foreground file:text-background file:px-4 file:py-2 file:uppercase file:tracking-wider file:text-xs hover:file:bg-accent"
+        />
+        {pieces.map((p, i) => (
+          <div key={`${p.file.name}-${i}`} className="border-t border-border pt-4 space-y-3">
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-sm truncate">{i + 1}. {p.file.name}</span>
+              <button type="button" onClick={() => removePiece(i)} className="text-xs uppercase tracking-wider text-muted-foreground hover:text-accent">Retirer</button>
+            </div>
+            <Textarea label="Légende (FR)" value={p.caption_fr} onChange={(x) => setPiece(i, { caption_fr: x })} rows={3} />
+            <Textarea label="Caption (EN)" value={p.caption_en} onChange={(x) => setPiece(i, { caption_en: x })} rows={3} />
+            <Input label="Filigrane (ex. FAKE — laisser vide sinon)" value={p.watermark} onChange={(x) => setPiece(i, { watermark: x })} />
+          </div>
+        ))}
+      </section>
+
       <label className="block">
-        <span className="eyebrow">Fichier PDF {initial.id ? "(laisser vide pour conserver)" : "*"}</span>
+        <span className="eyebrow">Document PDF principal (facultatif)</span>
         <input
           type="file"
           accept="application/pdf"
           onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-          required={!initial.id}
           className="mt-2 block w-full text-sm file:mr-3 file:border-0 file:bg-foreground file:text-background file:px-4 file:py-2 file:uppercase file:tracking-wider file:text-xs hover:file:bg-accent"
         />
         <p className="mt-1 text-xs text-muted-foreground">PDF uniquement, 20 Mo max.</p>
@@ -490,6 +636,7 @@ function DocumentForm({
     </form>
   );
 }
+
 
 // ============================================================
 // shared UI
