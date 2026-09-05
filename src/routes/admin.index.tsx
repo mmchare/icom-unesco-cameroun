@@ -331,14 +331,26 @@ function DocumentsTab({
   const del = useServerFn(deleteSecuredDocument);
 
   const saveMut = useMutation({
-    mutationFn: (payload: { meta: Partial<Document>; file: File | null }) => {
+    mutationFn: (payload: { meta: Partial<Document>; file: File | null; pieces: PieceDraft[] }) => {
       const fd = new FormData();
       fd.append("meta", JSON.stringify(cleanDocument(payload.meta)));
       if (payload.file) fd.append("file", payload.file);
+      for (const p of payload.pieces) fd.append("pieces", p.file);
+      fd.append(
+        "pieces_meta",
+        JSON.stringify(
+          payload.pieces.map((p) => ({
+            caption_fr: nullable(p.caption_fr),
+            caption_en: nullable(p.caption_en),
+            watermark: nullable(p.watermark),
+          })),
+        ),
+      );
       return save({ data: fd });
     },
     onSuccess: () => { setEditing(null); onChange(); },
   });
+
   const delMut = useMutation({
     mutationFn: (id: string) => del({ data: { id } }),
     onSuccess: onChange,
