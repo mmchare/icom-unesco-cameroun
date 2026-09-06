@@ -48,22 +48,24 @@ export type AnalyzeResult =
 
 const analysisSchema = z.object({
   reference: z.string().trim().min(3).max(64),
-  document_type: z.enum(["contract", "certificate", "deed", "provenance"]),
+  document_type: z
+    .enum(["contract", "certificate", "deed", "provenance"])
+    .default("certificate"),
   issued_at: z
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/)
     .nullable()
     .optional(),
   issuer: z.string().trim().max(160).nullable().optional(),
-  title_fr: z.string().trim().max(240),
-  title_en: z.string().trim().max(240),
+  title_fr: z.string().trim().max(240).default(""),
+  title_en: z.string().trim().max(240).default(""),
   holder_name: z.string().trim().max(200).nullable().optional(),
   holder_nationality: z.string().trim().max(120).nullable().optional(),
   seller_name: z.string().trim().max(200).nullable().optional(),
   collection_name: z.string().trim().max(200).nullable().optional(),
   origin_region: z.string().trim().max(160).nullable().optional(),
-  notice_fr: z.string().trim().max(6000),
-  notice_en: z.string().trim().max(6000),
+  notice_fr: z.string().trim().max(6000).default(""),
+  notice_en: z.string().trim().max(6000).default(""),
   history_fr: z.string().trim().max(12000).nullable().optional(),
   history_en: z.string().trim().max(12000).nullable().optional(),
   description_fr: z.string().trim().max(12000).nullable().optional(),
@@ -92,7 +94,12 @@ Règles impératives :
 5. "history_fr" / "history_en" : le contexte historique, coutumier et ethnographique lorsque les pièces en fournissent, sinon null.
 6. Signale dans la notice toute incohérence relevée (dates contradictoires, nombres d'objets divergents, champ d'enregistrement laissé vide, mention non corroborée).
 7. "pieces" : un objet par fichier reçu, DANS L'ORDRE EXACT des fichiers, avec le "filename" fourni. "caption_fr" / "caption_en" décrivent précisément la pièce (nature de l'acte, autorité émettrice, numéro, date, signataires, ou pour une photo : objets visibles, dimensions, matériaux, patine, style). "watermark" vaut null sauf si la pièce est manifestement contrefaite, auquel cas "FAKE".
-8. Réponds UNIQUEMENT par un objet JSON valide, sans texte autour et sans balises de code.`;
+8. Réponds UNIQUEMENT par un objet JSON valide, sans texte autour et sans balises de code.
+
+L'objet JSON doit contenir TOUTES ces clés, sans exception (valeur null quand l'information est absente des pièces) :
+"reference" (string), "document_type" ("contract" | "certificate" | "deed" | "provenance"), "issued_at" (string "AAAA-MM-JJ" ou null), "issuer" (string ou null), "title_fr" (string), "title_en" (string), "holder_name" (string ou null), "holder_nationality" (string ou null), "seller_name" (string ou null), "collection_name" (string ou null), "origin_region" (string ou null), "notice_fr" (string), "notice_en" (string), "history_fr" (string ou null), "history_en" (string ou null), "description_fr" (string ou null), "description_en" (string ou null), "pieces" (tableau d'objets { "filename", "caption_fr", "caption_en", "watermark" }).
+
+"title_fr" / "title_en" : intitulé court du dossier (type d'acte + collection + détenteur).`;
 
 async function assertAdmin() {
   const session = await getSession<AdminSession>(getAdminSessionConfig());
