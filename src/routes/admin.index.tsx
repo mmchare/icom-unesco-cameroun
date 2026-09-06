@@ -11,6 +11,7 @@ import {
   saveSecuredDocument,
   deleteSecuredDocument,
 } from "@/lib/admin.functions";
+import { analyzeDossierFiles } from "@/lib/dossier-ai.functions";
 
 export const Route = createFileRoute("/admin/")({
   component: Page,
