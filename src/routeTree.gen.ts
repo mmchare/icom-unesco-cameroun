@@ -21,6 +21,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as OeuvresSlugRouteImport } from './routes/oeuvres.$slug'
 import { Route as MuseesSlugRouteImport } from './routes/musees.$slug'
+import { Route as ApiPublicAdminLoginRouteImport } from './routes/api/public/admin-login'
 
 const VerificationRoute = VerificationRouteImport.update({
   id: '/verification',
@@ -82,6 +83,11 @@ const MuseesSlugRoute = MuseesSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => MuseesRoute,
 } as any)
+const ApiPublicAdminLoginRoute = ApiPublicAdminLoginRouteImport.update({
+  id: '/api/public/admin-login',
+  path: '/api/public/admin-login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -96,6 +102,7 @@ export interface FileRoutesByFullPath {
   '/musees/$slug': typeof MuseesSlugRoute
   '/oeuvres/$slug': typeof OeuvresSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/api/public/admin-login': typeof ApiPublicAdminLoginRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -109,6 +116,7 @@ export interface FileRoutesByTo {
   '/musees/$slug': typeof MuseesSlugRoute
   '/oeuvres/$slug': typeof OeuvresSlugRoute
   '/admin': typeof AdminIndexRoute
+  '/api/public/admin-login': typeof ApiPublicAdminLoginRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -124,6 +132,7 @@ export interface FileRoutesById {
   '/musees/$slug': typeof MuseesSlugRoute
   '/oeuvres/$slug': typeof OeuvresSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/api/public/admin-login': typeof ApiPublicAdminLoginRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -140,6 +149,7 @@ export interface FileRouteTypes {
     | '/musees/$slug'
     | '/oeuvres/$slug'
     | '/admin/'
+    | '/api/public/admin-login'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -153,6 +163,7 @@ export interface FileRouteTypes {
     | '/musees/$slug'
     | '/oeuvres/$slug'
     | '/admin'
+    | '/api/public/admin-login'
   id:
     | '__root__'
     | '/'
@@ -167,6 +178,7 @@ export interface FileRouteTypes {
     | '/musees/$slug'
     | '/oeuvres/$slug'
     | '/admin/'
+    | '/api/public/admin-login'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -179,6 +191,7 @@ export interface RootRouteChildren {
   OeuvresRoute: typeof OeuvresRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   VerificationRoute: typeof VerificationRoute
+  ApiPublicAdminLoginRoute: typeof ApiPublicAdminLoginRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -267,6 +280,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MuseesSlugRouteImport
       parentRoute: typeof MuseesRoute
     }
+    '/api/public/admin-login': {
+      id: '/api/public/admin-login'
+      path: '/api/public/admin-login'
+      fullPath: '/api/public/admin-login'
+      preLoaderRoute: typeof ApiPublicAdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -312,6 +332,7 @@ const rootRouteChildren: RootRouteChildren = {
   OeuvresRoute: OeuvresRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   VerificationRoute: VerificationRoute,
+  ApiPublicAdminLoginRoute: ApiPublicAdminLoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
