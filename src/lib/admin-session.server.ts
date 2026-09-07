@@ -15,6 +15,7 @@ export function getAdminSessionConfig(): SessionConfig {
       // rejected there and the successful login immediately looks logged out.
       sameSite: "none",
       secure: true,
+      partitioned: true,
       path: "/",
     },
   };
