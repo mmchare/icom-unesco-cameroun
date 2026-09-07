@@ -11,8 +11,11 @@ export function getAdminSessionConfig(): SessionConfig {
     maxAge: 60 * 60 * 8, // 8h
     cookie: {
       httpOnly: true,
-      sameSite: "lax",
+      // The preview is embedded on a different site, so `lax` cookies are
+      // rejected there and the successful login immediately looks logged out.
+      sameSite: "none",
       secure: true,
+      partitioned: true,
       path: "/",
     },
   };
