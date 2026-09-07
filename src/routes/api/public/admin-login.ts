@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useSession } from "@tanstack/react-start/server";
+import { createHash, timingSafeEqual } from "node:crypto";
 
 import {
   getAdminSessionConfig,
@@ -29,6 +30,12 @@ function back(reason: string) {
   });
 }
 
+function passwordMatches(input: string, expected: string) {
+  const inputHash = createHash("sha256").update(input, "utf8").digest();
+  const expectedHash = createHash("sha256").update(expected, "utf8").digest();
+  return timingSafeEqual(inputHash, expectedHash);
+}
+
 export const Route = createFileRoute("/api/public/admin-login")({
   server: {
     handlers: {
@@ -40,7 +47,7 @@ export const Route = createFileRoute("/api/public/admin-login")({
 
         const expected = process.env["ADMIN_PASSWORD"];
         if (!expected) return back("config");
-        if (password !== expected) return back("bad_password");
+        if (!passwordMatches(password, expected)) return back("bad_password");
 
         const session = await useSession<AdminSession>(getAdminSessionConfig());
         await session.update({ authenticated: true, loggedAt: Date.now() });

@@ -1,19 +1,12 @@
 import type { SessionConfig } from "@tanstack/react-start/server";
-import { createHash } from "crypto";
 
-// Encrypted cookie config used by the admin area. We derive the cookie
-// encryption key from ADMIN_PASSWORD (SHA-256 hex = 64 chars) so the user
-// only needs to configure a single simple password.
 export function getAdminSessionConfig(): SessionConfig {
-  const adminPassword = process.env.ADMIN_PASSWORD;
-  if (!adminPassword) {
-    throw new Error("ADMIN_PASSWORD must be set");
+  const sessionSecret = process.env["ADMIN_SESSION_SECRET"];
+  if (!sessionSecret || sessionSecret.length < 32) {
+    throw new Error("ADMIN_SESSION_SECRET must contain at least 32 characters");
   }
-  const password = createHash("sha256")
-    .update(`icom-admin-session::${adminPassword}`)
-    .digest("hex");
   return {
-    password,
+    password: sessionSecret,
     name: "icom_admin",
     maxAge: 60 * 60 * 8, // 8h
     cookie: {
