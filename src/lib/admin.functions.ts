@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getSession, useSession } from "@tanstack/react-start/server";
+import { createHash, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 
 import {
@@ -32,6 +33,12 @@ function checkLoginRate(key: string) {
   return cur.count <= LOGIN_MAX;
 }
 
+function passwordMatches(input: string, expected: string) {
+  const inputHash = createHash("sha256").update(input, "utf8").digest();
+  const expectedHash = createHash("sha256").update(expected, "utf8").digest();
+  return timingSafeEqual(inputHash, expectedHash);
+}
+
 // ---------- auth ----------
 
 export const adminLogin = createServerFn({ method: "POST" })
@@ -47,7 +54,7 @@ export const adminLogin = createServerFn({ method: "POST" })
       console.error("[adminLogin] ADMIN_PASSWORD not set");
       return { ok: false as const, error: "config" as const };
     }
-    if (data.password !== expected) {
+    if (!passwordMatches(data.password, expected)) {
       return { ok: false as const, error: "bad_password" as const };
     }
     const session = await useSession<AdminSession>(getAdminSessionConfig());
