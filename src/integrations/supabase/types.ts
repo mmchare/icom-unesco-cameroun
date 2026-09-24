@@ -181,6 +181,57 @@ export type Database = {
         }
         Relationships: []
       }
+      payment_options: {
+        Row: {
+          active: boolean
+          amount: number | null
+          created_at: string
+          currency: string
+          description_en: string | null
+          description_fr: string | null
+          id: string
+          kind: string
+          label_en: string | null
+          label_fr: string
+          payment_url: string
+          reference_key: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          amount?: number | null
+          created_at?: string
+          currency?: string
+          description_en?: string | null
+          description_fr?: string | null
+          id?: string
+          kind?: string
+          label_en?: string | null
+          label_fr: string
+          payment_url: string
+          reference_key: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          amount?: number | null
+          created_at?: string
+          currency?: string
+          description_en?: string | null
+          description_fr?: string | null
+          id?: string
+          kind?: string
+          label_en?: string | null
+          label_fr?: string
+          payment_url?: string
+          reference_key?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       secured_document_files: {
         Row: {
           caption_en: string | null
