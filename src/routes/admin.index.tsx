@@ -12,12 +12,13 @@ import {
   deleteSecuredDocument,
 } from "@/lib/admin.functions";
 import { analyzeDossierFiles } from "@/lib/dossier-ai.functions";
+import { PaymentsTab } from "@/components/admin/PaymentsTab";
 
 export const Route = createFileRoute("/admin/")({
   component: Page,
 });
 
-type Tab = "museums" | "artworks" | "documents";
+type Tab = "museums" | "artworks" | "documents" | "payments";
 
 function Page() {
   const fetchAll = useServerFn(listAllAdminData);
@@ -40,6 +41,7 @@ function Page() {
     { id: "museums", label: "Musées", count: data.museums.length },
     { id: "artworks", label: "Œuvres", count: data.artworks.length },
     { id: "documents", label: "Documents sécurisés", count: data.documents.length },
+    { id: "payments", label: "Paiements", count: 0 },
   ];
 
   return (
@@ -71,6 +73,7 @@ function Page() {
             onChange={refresh}
           />
         )}
+        {tab === "payments" && <PaymentsTab />}
       </div>
     </div>
   );
