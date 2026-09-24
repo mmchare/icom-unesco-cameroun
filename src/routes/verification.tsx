@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
+import { PaymentOptions } from "@/components/PaymentOptions";
 import { verifyDocument, type VerificationResult } from "@/lib/verification.functions";
 import { useI18n } from "@/lib/i18n";
 const CONTRAT_IMAGE_URL = "/documents/contrat-4-23-45.jpg";
@@ -130,6 +131,7 @@ function Page() {
   const { t, lang } = useI18n();
   const verify = useServerFn(verifyDocument);
   const [reference, setReference] = useState("");
+  const [submittedRef, setSubmittedRef] = useState("");
   const [specialMatch, setSpecialMatch] = useState<null | "contract" | "certificat" | "certificat_ngambe" | "certificat_yamboya" | "certificat_manfut" | "certificat_ngambur" | "titre_luycx" | "kone_oron" | "loiseau" | "alsahli" | "taliga" | "jessua" | "armando" | "njidara">(null);
   const mut = useMutation<VerificationResult, Error, string>({
     mutationFn: (ref) => verify({ data: { reference: ref } }),
@@ -139,6 +141,7 @@ function Page() {
     e.preventDefault();
     const raw = reference.trim();
     if (raw.length < 3) return;
+    setSubmittedRef(raw);
     const digits = raw.replace(/\D/g, "");
     const alnum = raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (alnum === SPECIAL_ALSAHLI_REF || alnum.endsWith(SPECIAL_ALSAHLI_REF)) {
@@ -256,11 +259,15 @@ function Page() {
       {specialMatch === "jessua" && <SpecialJessuaResult lang={lang} />}
       {specialMatch === "armando" && <SpecialArmandoResult lang={lang} />}
       {specialMatch === "njidara" && <SpecialNjidaraResult lang={lang} />}
+      {specialMatch && <PaymentOptions refs={[submittedRef]} lang={lang} />}
 
       {mut.data && (
         <div className="mt-12">
           {mut.data.ok ? (
-            <ResultCard result={mut.data} typeLabel={typeLabel} t={t} lang={lang} />
+            <>
+              <ResultCard result={mut.data} typeLabel={typeLabel} t={t} lang={lang} />
+              <PaymentOptions refs={[submittedRef, mut.data.reference]} lang={lang} />
+            </>
           ) : (
             <div className="border border-foreground p-6">
               <p className="eyebrow text-accent">✕ {mut.data.error === "rate_limited" ? t("verify.tooMany") : t("verify.notFound")}</p>
