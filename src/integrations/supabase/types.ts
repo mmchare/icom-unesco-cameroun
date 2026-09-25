@@ -232,6 +232,54 @@ export type Database = {
         }
         Relationships: []
       }
+      payments: {
+        Row: {
+          amount: number | null
+          created_at: string
+          currency: string | null
+          id: string
+          payer_email: string | null
+          payer_name: string | null
+          payer_phone: string | null
+          provider: string
+          raw_payload: Json | null
+          reference_key: string | null
+          status: string
+          transaction_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          amount?: number | null
+          created_at?: string
+          currency?: string | null
+          id?: string
+          payer_email?: string | null
+          payer_name?: string | null
+          payer_phone?: string | null
+          provider?: string
+          raw_payload?: Json | null
+          reference_key?: string | null
+          status?: string
+          transaction_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          amount?: number | null
+          created_at?: string
+          currency?: string | null
+          id?: string
+          payer_email?: string | null
+          payer_name?: string | null
+          payer_phone?: string | null
+          provider?: string
+          raw_payload?: Json | null
+          reference_key?: string | null
+          status?: string
+          transaction_id?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       secured_document_files: {
         Row: {
           caption_en: string | null
