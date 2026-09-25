@@ -21,6 +21,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as OeuvresSlugRouteImport } from './routes/oeuvres.$slug'
 import { Route as MuseesSlugRouteImport } from './routes/musees.$slug'
+import { Route as ApiPublicSaspayWebhookRouteImport } from './routes/api/public/saspay-webhook'
 import { Route as ApiPublicAdminLoginRouteImport } from './routes/api/public/admin-login'
 
 const VerificationRoute = VerificationRouteImport.update({
@@ -83,6 +84,11 @@ const MuseesSlugRoute = MuseesSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => MuseesRoute,
 } as any)
+const ApiPublicSaspayWebhookRoute = ApiPublicSaspayWebhookRouteImport.update({
+  id: '/api/public/saspay-webhook',
+  path: '/api/public/saspay-webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAdminLoginRoute = ApiPublicAdminLoginRouteImport.update({
   id: '/api/public/admin-login',
   path: '/api/public/admin-login',
@@ -103,6 +109,7 @@ export interface FileRoutesByFullPath {
   '/oeuvres/$slug': typeof OeuvresSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/api/public/admin-login': typeof ApiPublicAdminLoginRoute
+  '/api/public/saspay-webhook': typeof ApiPublicSaspayWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -117,6 +124,7 @@ export interface FileRoutesByTo {
   '/oeuvres/$slug': typeof OeuvresSlugRoute
   '/admin': typeof AdminIndexRoute
   '/api/public/admin-login': typeof ApiPublicAdminLoginRoute
+  '/api/public/saspay-webhook': typeof ApiPublicSaspayWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -133,6 +141,7 @@ export interface FileRoutesById {
   '/oeuvres/$slug': typeof OeuvresSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/api/public/admin-login': typeof ApiPublicAdminLoginRoute
+  '/api/public/saspay-webhook': typeof ApiPublicSaspayWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -150,6 +159,7 @@ export interface FileRouteTypes {
     | '/oeuvres/$slug'
     | '/admin/'
     | '/api/public/admin-login'
+    | '/api/public/saspay-webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -164,6 +174,7 @@ export interface FileRouteTypes {
     | '/oeuvres/$slug'
     | '/admin'
     | '/api/public/admin-login'
+    | '/api/public/saspay-webhook'
   id:
     | '__root__'
     | '/'
@@ -179,6 +190,7 @@ export interface FileRouteTypes {
     | '/oeuvres/$slug'
     | '/admin/'
     | '/api/public/admin-login'
+    | '/api/public/saspay-webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -192,6 +204,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   VerificationRoute: typeof VerificationRoute
   ApiPublicAdminLoginRoute: typeof ApiPublicAdminLoginRoute
+  ApiPublicSaspayWebhookRoute: typeof ApiPublicSaspayWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -280,6 +293,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MuseesSlugRouteImport
       parentRoute: typeof MuseesRoute
     }
+    '/api/public/saspay-webhook': {
+      id: '/api/public/saspay-webhook'
+      path: '/api/public/saspay-webhook'
+      fullPath: '/api/public/saspay-webhook'
+      preLoaderRoute: typeof ApiPublicSaspayWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/admin-login': {
       id: '/api/public/admin-login'
       path: '/api/public/admin-login'
@@ -333,6 +353,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   VerificationRoute: VerificationRoute,
   ApiPublicAdminLoginRoute: ApiPublicAdminLoginRoute,
+  ApiPublicSaspayWebhookRoute: ApiPublicSaspayWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
