@@ -1,0 +1,1 @@
+CREATE POLICY "No direct public access" ON public.payments FOR SELECT USING (false);
