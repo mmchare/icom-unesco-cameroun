@@ -41,7 +41,7 @@ export function PaymentOptions({ refs, lang }: { refs: string[]; lang: "fr" | "e
               <li key={o.id} className="border border-foreground p-5 flex flex-col">
                 <h3 className="text-lg">{label}</h3>
                 {desc && <p className="mt-2 text-sm text-muted-foreground whitespace-pre-line">{desc}</p>}
-                {o.amount != null && (
+                {o.amount != null && o.show_amount !== false && (
                   <p className="mt-3 font-mono text-xl">{fmt(Number(o.amount), o.currency)}</p>
                 )}
                 <a
