@@ -195,6 +195,7 @@ export type Database = {
           label_fr: string
           payment_url: string
           reference_key: string
+          show_amount: boolean
           sort_order: number
           updated_at: string
         }
@@ -211,6 +212,7 @@ export type Database = {
           label_fr: string
           payment_url: string
           reference_key: string
+          show_amount?: boolean
           sort_order?: number
           updated_at?: string
         }
@@ -227,6 +229,7 @@ export type Database = {
           label_fr?: string
           payment_url?: string
           reference_key?: string
+          show_amount?: boolean
           sort_order?: number
           updated_at?: string
         }

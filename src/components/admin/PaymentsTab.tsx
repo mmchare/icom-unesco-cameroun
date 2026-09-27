@@ -43,6 +43,7 @@ const empty = (ref = ""): Draft => ({
   currency: "USD",
   payment_url: "",
   active: true,
+  show_amount: true,
   sort_order: 0,
 });
 
@@ -204,6 +205,10 @@ export function PaymentsTab() {
               <label className="flex items-center gap-2 text-sm">
                 <input type="checkbox" checked={editing.active} onChange={(e) => set("active", e.target.checked)} />
                 Afficher le bouton « Payer » sur la page de vérification
+              </label>
+              <label className="flex items-center gap-2 text-sm">
+                <input type="checkbox" checked={editing.show_amount} onChange={(e) => set("show_amount", e.target.checked)} />
+                Afficher le prix sur le site (décocher pour masquer le montant)
               </label>
               <div className="pt-4 border-t border-border flex items-center justify-between">
                 {err ? <p className="text-sm text-accent">{err}</p> : <span />}

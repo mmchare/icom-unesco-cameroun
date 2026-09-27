@@ -25,6 +25,7 @@ export type PaymentOption = {
   currency: string;
   payment_url: string;
   active: boolean;
+  show_amount: boolean;
   sort_order: number;
 };
 
@@ -38,7 +39,7 @@ async function assertAdmin() {
 }
 
 const COLS =
-  "id, reference_key, kind, label_fr, label_en, description_fr, description_en, amount, currency, payment_url, active, sort_order";
+  "id, reference_key, kind, label_fr, label_en, description_fr, description_en, amount, currency, payment_url, active, show_amount, sort_order";
 
 // Public: active options for one or more search codes.
 export const listPaymentOptionsForRefs = createServerFn({ method: "POST" })
@@ -102,6 +103,7 @@ const optionSchema = z.object({
     .max(2000)
     .refine((u) => u.startsWith("https://"), "Lien https:// requis"),
   active: z.boolean().default(true),
+  show_amount: z.boolean().default(true),
   sort_order: z.number().int().min(0).max(999).default(0),
 });
 
