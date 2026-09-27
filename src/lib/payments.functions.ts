@@ -48,8 +48,17 @@ export const listPaymentOptionsForRefs = createServerFn({ method: "POST" })
   .handler(async ({ data }): Promise<PaymentOption[]> => {
     const keys = [...new Set(data.refs.map(normalizeRef).filter((k) => k.length >= 3))];
     if (keys.length === 0) return [];
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: rows, error } = await (supabaseAdmin as any)
+    // Public client (works on any host, incl. Vercel, without the service key).
+    const { createClient } = await import("@supabase/supabase-js");
+    const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || import.meta.env.VITE_SUPABASE_URL;
+    const key =
+      process.env.SUPABASE_PUBLISHABLE_KEY ||
+      process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+      import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+    const client = createClient(url!, key!, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    const { data: rows, error } = await (client as any)
       .from("payment_options")
       .select(COLS)
       .in("reference_key", keys)
