@@ -1,0 +1,1 @@
+ALTER TABLE public.payment_options ADD COLUMN IF NOT EXISTS show_amount boolean NOT NULL DEFAULT true;
