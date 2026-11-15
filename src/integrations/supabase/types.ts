@@ -418,6 +418,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      can_read_verification_file: { Args: { _path: string }; Returns: boolean }
       verify_document: {
         Args: { _reference: string }
         Returns: {
@@ -446,6 +447,17 @@ export type Database = {
           storage_path: string
           title_en: string
           title_fr: string
+        }[]
+      }
+      verify_document_files: {
+        Args: { _reference: string }
+        Returns: {
+          caption_en: string
+          caption_fr: string
+          kind: string
+          sort_order: number
+          storage_path: string
+          watermark: string
         }[]
       }
     }

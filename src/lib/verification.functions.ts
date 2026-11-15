@@ -81,11 +81,21 @@ export const verifyDocument = createServerFn({ method: "POST" })
       return { ok: false, error: "rate_limited" };
     }
 
-    const supabase = createClient<Database>(
-      process.env.SUPABASE_URL!,
-      process.env.SUPABASE_PUBLISHABLE_KEY!,
-      { auth: { storage: undefined, persistSession: false, autoRefreshToken: false } },
-    );
+    const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || import.meta.env.VITE_SUPABASE_URL;
+    const key = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+    if (!url || !key) throw new Error("Document verification is not configured");
+    const supabase = createClient<Database>(url, key, {
+      auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
+      global: {
+        headers: { "x-document-reference": data.reference },
+        fetch: (input, init) => {
+          const headers = new Headers(init?.headers);
+          if (key.startsWith("sb_") && headers.get("Authorization") === `Bearer ${key}`) headers.delete("Authorization");
+          headers.set("apikey", key);
+          return fetch(input, { ...init, headers });
+        },
+      },
+    });
 
     const { data: rows, error } = await supabase.rpc("verify_document", {
       _reference: data.reference,
@@ -96,28 +106,33 @@ export const verifyDocument = createServerFn({ method: "POST" })
     }
     const row = rows[0];
 
-    // Signed URLs — generated via the admin client (service role) so they work
-    // even though the bucket is private and the caller is anonymous.
+    // Exact-reference storage access works on every host with only the public key.
+    // The bucket stays private; unrelated paths cannot be signed with this reference.
     const expiresInSeconds = 300; // 5 min, per cahier des charges
     let signedUrl: string | null = null;
     let pieces: VerificationPiece[] = [];
 
     try {
-      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       const sign = async (path: string) => {
-        const { data: signed } = await supabaseAdmin.storage
+        const { data: signed, error: signError } = await supabase.storage
           .from("secured-documents")
           .createSignedUrl(path, expiresInSeconds);
-        return signed?.signedUrl ?? null;
+        if (signError) throw signError;
+        if (!signed?.signedUrl) return null;
+        const publicUrl = process.env.VITE_SUPABASE_URL || import.meta.env.VITE_SUPABASE_URL || url;
+        const browserUrl = new URL(signed.signedUrl);
+        const publicBase = new URL(publicUrl);
+        browserUrl.protocol = publicBase.protocol;
+        browserUrl.host = publicBase.host;
+        return browserUrl.toString();
       };
 
       if (row.storage_path) signedUrl = await sign(row.storage_path);
 
-      const { data: fileRows } = await supabaseAdmin
-        .from("secured_document_files")
-        .select("*")
-        .eq("document_id", row.document_id)
-        .order("sort_order");
+      const { data: fileRows, error: filesError } = await supabase.rpc("verify_document_files", {
+        _reference: data.reference,
+      });
+      if (filesError) throw filesError;
 
       pieces = await Promise.all(
         (fileRows ?? []).map(async (f) => ({

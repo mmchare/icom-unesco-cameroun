@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794786917602,
+      "tag": "0000_reference_scoped_document_pdf_access",
+      "breakpoints": true
+    }
+  ]
+}
