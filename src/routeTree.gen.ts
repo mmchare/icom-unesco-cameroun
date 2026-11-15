@@ -9,54 +9,24 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as VerificationRouteImport } from './routes/verification'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as OeuvresRouteImport } from './routes/oeuvres'
-import { Route as MuseesRouteImport } from './routes/musees'
-import { Route as AdminConnexionRouteImport } from './routes/admin-connexion'
-import { Route as AdminRouteImport } from './routes/admin'
-import { Route as ActualitesRouteImport } from './routes/actualites'
-import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AProposRouteImport } from './routes/a-propos'
+import { Route as ActualitesRouteImport } from './routes/actualites'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AdminConnexionRouteImport } from './routes/admin-connexion'
+import { Route as MuseesRouteImport } from './routes/musees'
+import { Route as OeuvresRouteImport } from './routes/oeuvres'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as VerificationRouteImport } from './routes/verification'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
-import { Route as OeuvresSlugRouteImport } from './routes/oeuvres.$slug'
 import { Route as MuseesSlugRouteImport } from './routes/musees.$slug'
-import { Route as ApiPublicSaspayWebhookRouteImport } from './routes/api/public/saspay-webhook'
+import { Route as OeuvresSlugRouteImport } from './routes/oeuvres.$slug'
 import { Route as ApiPublicAdminLoginRouteImport } from './routes/api/public/admin-login'
+import { Route as ApiPublicSaspayWebhookRouteImport } from './routes/api/public/saspay-webhook'
 
-const VerificationRoute = VerificationRouteImport.update({
-  id: '/verification',
-  path: '/verification',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OeuvresRoute = OeuvresRouteImport.update({
-  id: '/oeuvres',
-  path: '/oeuvres',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MuseesRoute = MuseesRouteImport.update({
-  id: '/musees',
-  path: '/musees',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminConnexionRoute = AdminConnexionRouteImport.update({
-  id: '/admin-connexion',
-  path: '/admin-connexion',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ActualitesRoute = ActualitesRouteImport.update({
-  id: '/actualites',
-  path: '/actualites',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AProposRoute = AProposRouteImport.update({
@@ -64,9 +34,39 @@ const AProposRoute = AProposRouteImport.update({
   path: '/a-propos',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ActualitesRoute = ActualitesRouteImport.update({
+  id: '/actualites',
+  path: '/actualites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminConnexionRoute = AdminConnexionRouteImport.update({
+  id: '/admin-connexion',
+  path: '/admin-connexion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MuseesRoute = MuseesRouteImport.update({
+  id: '/musees',
+  path: '/musees',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OeuvresRoute = OeuvresRouteImport.update({
+  id: '/oeuvres',
+  path: '/oeuvres',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VerificationRoute = VerificationRouteImport.update({
+  id: '/verification',
+  path: '/verification',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -74,24 +74,24 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
-const OeuvresSlugRoute = OeuvresSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => OeuvresRoute,
-} as any)
 const MuseesSlugRoute = MuseesSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
   getParentRoute: () => MuseesRoute,
 } as any)
-const ApiPublicSaspayWebhookRoute = ApiPublicSaspayWebhookRouteImport.update({
-  id: '/api/public/saspay-webhook',
-  path: '/api/public/saspay-webhook',
-  getParentRoute: () => rootRouteImport,
+const OeuvresSlugRoute = OeuvresSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => OeuvresRoute,
 } as any)
 const ApiPublicAdminLoginRoute = ApiPublicAdminLoginRouteImport.update({
   id: '/api/public/admin-login',
   path: '/api/public/admin-login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSaspayWebhookRoute = ApiPublicSaspayWebhookRouteImport.update({
+  id: '/api/public/saspay-webhook',
+  path: '/api/public/saspay-webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -209,53 +209,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/verification': {
-      id: '/verification'
-      path: '/verification'
-      fullPath: '/verification'
-      preLoaderRoute: typeof VerificationRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/oeuvres': {
-      id: '/oeuvres'
-      path: '/oeuvres'
-      fullPath: '/oeuvres'
-      preLoaderRoute: typeof OeuvresRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/musees': {
-      id: '/musees'
-      path: '/musees'
-      fullPath: '/musees'
-      preLoaderRoute: typeof MuseesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin-connexion': {
-      id: '/admin-connexion'
-      path: '/admin-connexion'
-      fullPath: '/admin-connexion'
-      preLoaderRoute: typeof AdminConnexionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/actualites': {
-      id: '/actualites'
-      path: '/actualites'
-      fullPath: '/actualites'
-      preLoaderRoute: typeof ActualitesRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/a-propos': {
@@ -265,11 +223,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AProposRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/actualites': {
+      id: '/actualites'
+      path: '/actualites'
+      fullPath: '/actualites'
+      preLoaderRoute: typeof ActualitesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin-connexion': {
+      id: '/admin-connexion'
+      path: '/admin-connexion'
+      fullPath: '/admin-connexion'
+      preLoaderRoute: typeof AdminConnexionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/musees': {
+      id: '/musees'
+      path: '/musees'
+      fullPath: '/musees'
+      preLoaderRoute: typeof MuseesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oeuvres': {
+      id: '/oeuvres'
+      path: '/oeuvres'
+      fullPath: '/oeuvres'
+      preLoaderRoute: typeof OeuvresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/verification': {
+      id: '/verification'
+      path: '/verification'
+      fullPath: '/verification'
+      preLoaderRoute: typeof VerificationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -279,13 +279,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/oeuvres/$slug': {
-      id: '/oeuvres/$slug'
-      path: '/$slug'
-      fullPath: '/oeuvres/$slug'
-      preLoaderRoute: typeof OeuvresSlugRouteImport
-      parentRoute: typeof OeuvresRoute
-    }
     '/musees/$slug': {
       id: '/musees/$slug'
       path: '/$slug'
@@ -293,18 +286,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MuseesSlugRouteImport
       parentRoute: typeof MuseesRoute
     }
-    '/api/public/saspay-webhook': {
-      id: '/api/public/saspay-webhook'
-      path: '/api/public/saspay-webhook'
-      fullPath: '/api/public/saspay-webhook'
-      preLoaderRoute: typeof ApiPublicSaspayWebhookRouteImport
-      parentRoute: typeof rootRouteImport
+    '/oeuvres/$slug': {
+      id: '/oeuvres/$slug'
+      path: '/$slug'
+      fullPath: '/oeuvres/$slug'
+      preLoaderRoute: typeof OeuvresSlugRouteImport
+      parentRoute: typeof OeuvresRoute
     }
     '/api/public/admin-login': {
       id: '/api/public/admin-login'
       path: '/api/public/admin-login'
       fullPath: '/api/public/admin-login'
       preLoaderRoute: typeof ApiPublicAdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/saspay-webhook': {
+      id: '/api/public/saspay-webhook'
+      path: '/api/public/saspay-webhook'
+      fullPath: '/api/public/saspay-webhook'
+      preLoaderRoute: typeof ApiPublicSaspayWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
   }

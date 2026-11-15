@@ -3,6 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { PaymentOptions } from "@/components/PaymentOptions";
+import { PdfViewer } from "@/components/PdfViewer";
 import { verifyDocument, type VerificationResult } from "@/lib/verification.functions";
 import { useI18n } from "@/lib/i18n";
 const CONTRAT_IMAGE_URL = "/documents/contrat-4-23-45.jpg";
@@ -117,8 +118,10 @@ export const Route = createFileRoute("/verification")({
     meta: [
       { title: "Vérification documentaire — ICOM UNESCO Cameroun" },
       { name: "description", content: "Authentifiez les contrats, certificats et actes de provenance liés aux œuvres du patrimoine camerounais." },
-      { property: "og:title", content: "Vérification documentaire" },
+      { property: "og:title", content: "Vérification documentaire — ICOM UNESCO Cameroun" },
       { property: "og:description", content: "Service public d'authentification des documents officiels liés aux œuvres d'art." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { property: "og:url", content: "https://icom-unesco-cameroun.lovable.app/verification" },
       { name: "robots", content: "noindex" },
     ],
@@ -404,7 +407,7 @@ function ResultCard({
               <figure key={i} className="border border-border">
                 <div className="relative bg-muted">
                   <img
-                    src={p.signedUrl!}
+                    src={p.signedUrl ?? undefined}
                     alt={(isFr ? p.caption_fr : p.caption_en) ?? `${result.reference} — ${i + 1}`}
                     className="w-full h-auto"
                     loading="lazy"
@@ -433,17 +436,17 @@ function ResultCard({
           <p className="px-6 py-3 eyebrow bg-muted">
             {(isFr ? p.caption_fr : p.caption_en) ?? t("verify.field.viewer")}
           </p>
-          <iframe src={p.signedUrl!} title={`PDF ${result.reference} ${i}`} className="w-full h-[80vh] bg-muted" />
+          {p.signedUrl && <PdfViewer src={p.signedUrl} title={`PDF ${result.reference} ${i}`} lang={lang} />}
         </div>
       ))}
 
       {result.signedUrl && (
         <div className="border-t border-foreground">
           <p className="px-6 py-3 eyebrow bg-muted">{t("verify.field.viewer")}</p>
-          <iframe
+          <PdfViewer
             src={result.signedUrl}
             title={`PDF ${result.reference}`}
-            className="w-full h-[80vh] bg-muted"
+            lang={lang}
           />
         </div>
       )}
@@ -3015,7 +3018,7 @@ function SpecialJessuaResult({ lang }: { lang: "fr" | "en" }) {
               <p className="eyebrow">{d.title}</p>
               <p className="mt-1 text-xs text-muted-foreground leading-relaxed">{d.body}</p>
             </div>
-            <iframe src={d.src} title={d.title} className="w-full h-[80vh] bg-muted" />
+            <PdfViewer src={d.src} title={d.title} lang={lang} />
           </div>
         ))}
       </article>
