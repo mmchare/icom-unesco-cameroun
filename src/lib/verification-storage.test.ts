@@ -1,4 +1,5 @@
-import { expect, test } from "bun:test";
+import { test } from "node:test";
+import assert from "node:assert/strict";
 import { createClient } from "@supabase/supabase-js";
 
 test("0346781026 PDF can be signed with only the public key and its exact reference", async () => {
@@ -19,12 +20,12 @@ test("0346781026 PDF can be signed with only the public key and its exact refere
   });
   const allowed = client("0346781026");
   const { data: rows, error } = await allowed.rpc("verify_document", { _reference: "0346781026" });
-  expect(error).toBeNull();
+  assert.equal(error, null);
   const path = rows?.[0]?.storage_path;
   if (!path) throw new Error("The requested dossier must contain a PDF");
   const signed = await allowed.storage.from("secured-documents").createSignedUrl(path, 300);
-  expect(signed.error).toBeNull();
-  expect(signed.data?.signedUrl).toBeTruthy();
+  assert.equal(signed.error, null);
+  assert.ok(signed.data?.signedUrl);
 });
 
 test("a different reference cannot sign the PDF belonging to 0346781026", async () => {
@@ -40,6 +41,6 @@ test("a different reference cannot sign the PDF belonging to 0346781026", async 
     global: { headers: { "x-document-reference": "NONEXISTENT-0346781026" } },
   });
   const result = await denied.storage.from("secured-documents").createSignedUrl(path, 300);
-  expect(result.error).not.toBeNull();
-  expect(result.data?.signedUrl).toBeFalsy();
+  assert.ok(result.error);
+  assert.equal(result.data, null);
 });
