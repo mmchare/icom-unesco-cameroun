@@ -85,6 +85,7 @@ const dict: Dict = {
   "verify.type.certificate": { fr: "Certificat d'authenticité", en: "Certificate of authenticity" },
   "verify.type.deed": { fr: "Acte de cession", en: "Deed of transfer" },
   "verify.type.provenance": { fr: "Acte de provenance", en: "Provenance record" },
+  "verify.type.collector_card": { fr: "Carte de collectionneur", en: "Collector card" },
   "verify.field.reference": { fr: "Référence", en: "Reference" },
   "verify.field.type": { fr: "Type de document", en: "Document type" },
   "verify.field.issued": { fr: "Date d'émission", en: "Issue date" },

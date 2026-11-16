@@ -564,6 +564,7 @@ function DocumentForm({
             <option value="contract">Contrat</option>
             <option value="deed">Acte de cession</option>
             <option value="provenance">Acte de provenance</option>
+            <option value="collector_card">Carte de collectionneur</option>
           </select>
         </label>
         <Input label="Titre du dossier (FR)" value={v.title_fr ?? ""} onChange={(x) => set("title_fr", x)} />
