@@ -32,6 +32,7 @@ export type Database = {
           updated_at: string
           year_created: string | null
         }
+        ComputedFields: never
         Insert: {
           artist?: string | null
           created_at?: string
@@ -96,6 +97,7 @@ export type Database = {
           updated_at: string
           website_url: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           city?: string | null
@@ -151,6 +153,7 @@ export type Database = {
           title_en: string | null
           title_fr: string
         }
+        ComputedFields: never
         Insert: {
           body_en?: string | null
           body_fr?: string | null
@@ -199,6 +202,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           amount?: number | null
@@ -251,6 +255,7 @@ export type Database = {
           transaction_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           created_at?: string
@@ -295,6 +300,7 @@ export type Database = {
           storage_path: string
           watermark: string | null
         }
+        ComputedFields: never
         Insert: {
           caption_en?: string | null
           caption_fr?: string | null
@@ -353,6 +359,7 @@ export type Database = {
           title_fr: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           artwork_id?: string | null
           collection_name?: string | null
